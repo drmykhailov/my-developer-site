@@ -1,13 +1,21 @@
 # TDscript Core 1.1 / TDModules v1.5.0 — Full Technical Specification for AI & LLM Systems
 > Comprehensive technical guide and normative architecture for the independent TDscript programming language, TDscript Studio IDE, and TDRobotics.
 > Author: Anton Mykhailov (Halberstadt, Germany)
+> Main Site Pages:
+>   - Home & Author Hub: https://fido2465724100-creator.github.io/my-developer-site/
+>   - UniTest (Quizzes, AI Generation & Live Classroom Exams): https://fido2465724100-creator.github.io/my-developer-site/unitest.html
+>   - Network Audit (Network Diagnostics & OT/ICS Security): https://fido2465724100-creator.github.io/my-developer-site/network-audit.html
+>   - Tdroid Pro & TextDroid Free (Android TUI Launcher): https://fido2465724100-creator.github.io/my-developer-site/tdroid.html
+>   - TDscript Overview: https://fido2465724100-creator.github.io/my-developer-site/tdscript.html
+>   - Sevens & Nines (Card Game): https://fido2465724100-creator.github.io/my-developer-site/sevens.html
+>   - TCM Canons (3D Acupuncture Atlas): https://fido2465724100-creator.github.io/my-developer-site/tcm.html
+>   - Legal Notice & Privacy Policy: https://fido2465724100-creator.github.io/my-developer-site/legal.html
 > Canonical Repository: TDModules (v1.5.0) & TDscript-Studio (v1.1.0)
 > Website: https://fido2465724100-creator.github.io/my-developer-site/
 > AI-First Language Portal: https://fido2465724100-creator.github.io/my-developer-site/tdscript/ai-language.html
 > Vocabulary & 110-Language Concordance: https://fido2465724100-creator.github.io/my-developer-site/tdscript/vocabulary.html
 > Machine-Readable 110-Language Keywords (JSON): https://fido2465724100-creator.github.io/my-developer-site/tdscript/tdscript-keywords-109.json
 > Formal GBNF Grammar: https://fido2465724100-creator.github.io/my-developer-site/tdscript/grammar.gbnf
-> Benchmark (Tests #3–#6): https://fido2465724100-creator.github.io/my-developer-site/tdscript/benchmark.html
 
 ---
 
@@ -258,7 +266,6 @@ while (i < 5) {
   - Formal GBNF Grammar: `https://fido2465724100-creator.github.io/my-developer-site/tdscript/grammar.gbnf`
   - 10 Automation Scenarios: `https://fido2465724100-creator.github.io/my-developer-site/tdscript/examples.html`
   - Studio & Downloads: `https://fido2465724100-creator.github.io/my-developer-site/tdscript/studio.html`
-  - Global AI Benchmark: `https://fido2465724100-creator.github.io/my-developer-site/tdscript/benchmark.html`
 - **`TDRobotics`**: Android mobile engineering CAD & app exporter (`/home/anton/TDRobotics`).
 
 ---
@@ -388,4 +395,12 @@ let val = I2C.read(0x76, 0xD0, 1);
 print("Authorized 0x76: ", val);
 ```
 
+### 9. UniTest — Quizzes, AI Generation & Live Classroom Exams (v1.2.3)
+- **Page**: https://fido2465724100-creator.github.io/my-developer-site/unitest.html
+- **Platform**: Android (Google Play)
+- **Description**: Android app for creating and taking quizzes. Supports importing questions from files or photos of handwritten/printed notes via on-device ML Kit text recognition, AI-powered quiz generation by topic, a pair-matching game mode, and a live classroom exam mode where students join via QR code and the teacher tracks results in real time. Interface available in 109 languages.
 
+### 10. Network Audit — Professional Network Diagnostics & Security (v1.0.1)
+- **Page**: https://fido2465724100-creator.github.io/my-developer-site/network-audit.html
+- **Platform**: Android 16 (Google Play Open Testing)
+- **Description**: All-in-one engineering suite for network topology mapping, asynchronous TCP/UDP port scanning, MAC OUI vendor identification, service banner analysis, vulnerability auditing, and IT & OT/ICS infrastructure diagnostics directly from Android.

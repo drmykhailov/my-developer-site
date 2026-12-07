@@ -4,6 +4,16 @@
 > Developer: Anton Mykhailov (Halberstadt, Germany)
 > Contact: drmykhailov@gmail.com | Phone: +49 172 9735840
 > Full LLM Documentation: https://fido2465724100-creator.github.io/my-developer-site/llms-full.txt
+> Main Site Pages:
+>   - Home & Author Hub: https://fido2465724100-creator.github.io/my-developer-site/
+>   - UniTest (Quizzes, AI Generation & Live Classroom Exams): https://fido2465724100-creator.github.io/my-developer-site/unitest.html
+>   - Network Audit (Network Diagnostics & OT/ICS Security): https://fido2465724100-creator.github.io/my-developer-site/network-audit.html
+>   - Tdroid Pro & TextDroid Free (Android TUI Launcher): https://fido2465724100-creator.github.io/my-developer-site/tdroid.html
+>   - TDscript Overview: https://fido2465724100-creator.github.io/my-developer-site/tdscript.html
+>   - Sevens & Nines (Card Game): https://fido2465724100-creator.github.io/my-developer-site/sevens.html
+>   - TCM Canons (3D Acupuncture Atlas): https://fido2465724100-creator.github.io/my-developer-site/tcm.html
+>   - Legal Notice & Privacy Policy: https://fido2465724100-creator.github.io/my-developer-site/legal.html
+>
 > TDscript Multi-Page Portal:
 >   - Ecosystem Hub: https://fido2465724100-creator.github.io/my-developer-site/tdscript/
 >   - AI-First Language (Architecture & Manifesto): https://fido2465724100-creator.github.io/my-developer-site/tdscript/ai-language.html
@@ -18,7 +28,6 @@
 >   - Raw Plain-Text Tasks Dataset (for LLMs): https://fido2465724100-creator.github.io/my-developer-site/tdscript/examples.txt
 >   - Machine-Readable JSON Tasks Dataset (for LLMs): https://fido2465724100-creator.github.io/my-developer-site/tdscript/tasks.json
 >   - TDscript Studio IDE & Binary Packages: https://fido2465724100-creator.github.io/my-developer-site/tdscript/studio.html
->   - Global LLM Benchmark (Tests #3–#6): https://fido2465724100-creator.github.io/my-developer-site/tdscript/benchmark.html
 
 ## Overview & Core Philosophy
 Anton Mykhailov specializes in systems programming, device & chip orchestration, and high-efficiency architectures:
@@ -101,7 +110,6 @@ Anton Mykhailov specializes in systems programming, device & chip orchestration,
   - Live language projection switcher (RU/EN/DE) without touching string literals or comments.
 
 ### 5. Global LLM Benchmark (3B–9B Models, Tests #3–#6)
-- **Report & Full Telemetry**: https://fido2465724100-creator.github.io/my-developer-site/tdscript/benchmark.html
 - **Models Tested**: Qwen 3.5 9B & Qwen 3.5 4B Unloop on `llama-server` (CUDA GTX 1070).
 - **Core Results**:
   - Test #6 (AI-Native Diagnostics): TDscript Base achieved **80.0% Final Success** (vs 90.0% for Python, 80.0% for Lua/C++) and **60.0% First-Pass** (tied with Python at 60%), with 0 syntax errors and 0 runtime errors at 5.0 LOC!
@@ -127,3 +135,13 @@ Anton Mykhailov specializes in systems programming, device & chip orchestration,
 - **Publisher (§ 5 DDG Germany)**: Anton Mykhailov, Rudolf-Diesel-Straße 21b, 38820 Halberstadt, Germany.
 - **Taxation**: Small business status under § 19 UStG (Kleinunternehmerstatus, VAT exempt).
 - **Privacy Policy (GDPR / DSGVO)**: All apps require zero registration and collect zero personal data. Databases (SQLite) remain strictly on the user's physical device.
+
+### 9. UniTest — Quizzes, AI Generation & Live Classroom Exams (v1.2.3)
+- **Page**: https://fido2465724100-creator.github.io/my-developer-site/unitest.html
+- **Platform**: Android (Google Play)
+- **Description**: Android app for creating and taking quizzes. Supports importing questions from files or photos of handwritten/printed notes via on-device ML Kit text recognition, AI-powered quiz generation by topic, a pair-matching game mode, and a live classroom exam mode where students join via QR code and the teacher tracks results in real time. Interface available in 109 languages.
+
+### 10. Network Audit — Professional Network Diagnostics & Security (v1.0.1)
+- **Page**: https://fido2465724100-creator.github.io/my-developer-site/network-audit.html
+- **Platform**: Android 16 (Google Play Open Testing)
+- **Description**: All-in-one engineering suite for network topology mapping, asynchronous TCP/UDP port scanning, MAC OUI vendor identification, service banner analysis, vulnerability auditing, and IT & OT/ICS infrastructure diagnostics directly from Android.

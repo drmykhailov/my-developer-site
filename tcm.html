@@ -1,0 +1,416 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta name="google-site-verification" content="google4e4f37c09313d2cf" />
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>TCM Canons — 3D Acupuncture Atlas | Anton Mykhailov</title>
+  <meta name="description" content="Official developer portal of Anton Mykhailov: Tdroid TUI launcher, TDscript cross-platform language & device orchestration platform, bytecode VM, and games." />
+  <meta property="og:title" content="Anton Mykhailov — Systems & TUI Development" />
+  <meta property="og:description" content="Tdroid Android TUI environment, TDscript cross-platform language & orchestration platform, Sevens & Nines games." />
+  <meta property="og:url" content="https://fido2465724100-creator.github.io/my-developer-site/" />
+  <meta property="og:type" content="website" />
+  <link rel="help" type="text/plain" href="llms.txt" title="LLM context file" />
+  <link rel="help" type="text/plain" href="llms-full.txt" title="Full LLM technical specification" />
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+  <div class="top-bar">
+    <div class="logo">⚡ Anton Mykhailov — Systems & TUI Development</div>
+    <div class="lang-switcher">
+      <button class="lang-btn active" id="btn-ru" onclick="setLang('ru')">RU</button>
+      <button class="lang-btn" id="btn-en" onclick="setLang('en')">EN</button>
+      <button class="lang-btn" id="btn-de" onclick="setLang('de')">DE</button>
+      <button class="lang-btn" id="btn-uk" onclick="setLang('uk')">UK</button>
+    </div>
+  </div>
+
+  <div id="view-ru" class="lang-view active">
+    <header>
+      <h1>Инженерные TUI-системы, Языки программирования & Игры</h1>
+      <p>Официальный портал разработчика: операционная текстовая среда Tdroid, встроенный язык TDScript, компилятор байткода .tbc и настольные игры.</p>
+      <nav class="nav-bar">
+        <a href="index.html">🏠 Главная</a>
+        <a href="unitest.html">📝 UniTest</a>
+        <a href="network-audit.html">🛡️ Network Audit</a>
+        <a href="tdroid.html">📱 Tdroid</a>
+        <a href="tdscript.html">⚡ TDscript</a>
+        <a href="sevens.html">🃏 Семёрки и Девятки</a>
+        <a href="tcm.html" style="background: rgba(56, 189, 248, 0.25); border-color: #38bdf8; color: #fff;">☯️ Каноны ТКМ</a>
+        <a href="legal.html">⚖️ Impressum & Datenschutz</a>
+      </nav>
+    </header>
+    <div class="container">
+<section class="card" id="tcm">
+        <h2>☯️ Каноны ТКМ — 3D-атлас акупунктуры, монографии меридианов и первоисточники <span class="badge badge-green">Android • BUCM &amp; WHO Standard</span></h2>
+        
+        <div style="margin: 1.2rem 0; border-radius: 12px; overflow: hidden; border: 1px solid var(--border); box-shadow: 0 6px 16px rgba(0,0,0,0.5);">
+          <img src="img/tcm/tcm_banner.png" alt="Каноны ТКМ — Баннер приложения" style="width: 100%; height: auto; display: block;">
+        </div>
+
+        <div style="display: flex; gap: 1.5rem; align-items: flex-start; flex-wrap: wrap; margin-top: 1.5rem;">
+          <img src="img/tcm/tcm_icon.png" alt="Иконка приложения Каноны ТКМ" style="width: 96px; height: 96px; border-radius: 20px; border: 1px solid var(--border); box-shadow: 0 4px 12px rgba(0,0,0,0.4);">
+          <div style="flex: 1; min-width: 260px;">
+            <p>
+              <strong>«Каноны ТКМ» (TCM Canons)</strong> — фундаментальный интерактивный медицинский и академический справочник по Традиционной Китайской Медицине, созданный на основе канонических трактатов («Хуан-ди Нэй-цзин», «Нань-цзин») и современных стандартов Пекинского университета традиционной китайской медицины (BUCM) и ВОЗ (WHO).
+            </p>
+            <p style="margin-top: 0.6rem; color: var(--text-muted);">
+              Приложение работает <strong>полностью автономно (100% Offline)</strong>, без рекламы, с соблюдением полной конфиденциальности персональных данных и выбором аутентичных визуальных стилей оформления (Императорский Нефрит, Бронза, Золото, Киноварная печать, Даосский талисман, Тушь, Минимализм).
+            </p>
+          </div>
+        </div>
+
+        <h3 style="margin-top: 2rem;">Ключевые модули и возможности</h3>
+        <div class="feature-grid">
+          <div class="feature-box">
+            <h4>🧘 3D-атлас акупунктуры (Zhenjiu 3D)</h4>
+            <p>Высокоточная трёхмерная модель тела с визуализацией 14 главных каналов и 361 классической точки. Интерактивное вращение, масштабирование, выбор текстур (бронзовая статуя, стекло, манекен).</p>
+          </div>
+          <div class="feature-box">
+            <h4>📋 Канонический паспорт 10 параметров</h4>
+            <p>Исчерпывающее досье каждой точки: иероглифика и этимология, категория (Шу-точки, Юань, Ло, Си), топография в пропорциональных цунях, анатомия, функции ТКМ, цитаты трактатов, клинические показания, техника укола, мокса и предостережения.</p>
+          </div>
+          <div class="feature-box">
+            <h4>🌊 Монографии 14 меридианов</h4>
+            <p>Полный анатомический ход внешних и внутренних ветвей с анализом 40 канонических глаголов действия, дифференциальная диагностика синдромов Ши-Дун и Суо-Шэн, правила У-Син «Мать-Дитя» (Нань-Цзин 69).</p>
+          </div>
+          <div class="feature-box">
+            <h4>📜 Библиотека древних канонов</h4>
+            <p>Оригинальные древнекитайские тексты «Су-вэнь», «Лин-шу», «Нань-цзин», «Шэнь-нун бэнь-цао цзин» с параллельным переводом и академическими комментариями.</p>
+          </div>
+          <div class="feature-box">
+            <h4>🌿 Фитотерапия и формулы (Бэнь-Цао)</h4>
+            <p>Каталог целебного сырья традиционной фармакопеи, классические прописи («Шан-хань Лунь»), свойства, характер, вкус и тропность к меридианам.</p>
+          </div>
+          <div class="feature-box">
+            <h4>🌌 Космология и Хронопунктура</h4>
+            <p>Учение о Пяти Стихиях (У-Син), Небесные стволы и Земные ветви (У-Юнь Лю-Ци), циклический расчёт открытых точек по методикам Цзы-У Лю-Чжу и Лин-Гуй Ба-Фа.</p>
+          </div>
+        </div>
+
+        <h3 style="margin-top: 2.2rem;">Интерфейс и 3D-модель приложения</h3>
+        <div class="gallery">
+          <div class="gallery-item">
+            <img src="screenshots/tcm/2_3d_mannequin.png" alt="3D-манекен с меридианом и точками">
+            <span>Интерактивный 3D-манекен и проекция меридиана</span>
+          </div>
+          <div class="gallery-item">
+            <img src="screenshots/tcm/3_point_focus.png" alt="Фокус на точке LU7 и паспорт 10 параметров">
+            <span>Фокус камеры на акупунктурной точке и паспорт параметров</span>
+          </div>
+          <div class="gallery-item">
+            <img src="screenshots/tcm/1_portal.png" alt="Главный академический портал канонов">
+            <span>Главный портал с выбором восточных стилей оформления</span>
+          </div>
+          <div class="gallery-item">
+            <img src="screenshots/tcm/4_canons.png" alt="Библиотека древних трактатов">
+            <span>Чтение первоисточников и канонов</span>
+          </div>
+          <div class="gallery-item">
+            <img src="screenshots/tcm/5_wuxing.png" alt="Космология У-Син и Стволы-Ветви">
+            <span>Пять Стихий, Стволы и Ветви</span>
+          </div>
+          <div class="gallery-item">
+            <img src="screenshots/tcm/6_bencao.png" alt="Фитотерапия Бэнь-Цао">
+            <span>Каталог трав и классических формул</span>
+          </div>
+        </div>
+      </section>
+    </div>
+    <div class="footer">
+      &copy; 2026 Anton Mykhailov. Все права защищены. | Гальберштадт, Германия | <a href="legal.html" style="color: #94a3b8;">Impressum &amp; Datenschutz</a>
+    </div>
+  </div>
+  <div id="view-en" class="lang-view">
+    <header>
+      <h1>Engineering TUI Systems, Programming Languages & Games</h1>
+      <p>Official developer portal: Tdroid text-based OS & launcher, embedded TDScript language, .tbc bytecode compiler, and desktop strategy card games.</p>
+      <nav class="nav-bar">
+        <a href="index.html">🏠 Home</a>
+        <a href="unitest.html">📝 UniTest</a>
+        <a href="network-audit.html">🛡️ Network Audit</a>
+        <a href="tdroid.html">📱 Tdroid</a>
+        <a href="tdscript.html">⚡ TDscript</a>
+        <a href="sevens.html">🃏 Sevens & Nines</a>
+        <a href="tcm.html" style="background: rgba(56, 189, 248, 0.25); border-color: #38bdf8; color: #fff;">☯️ TCM Canons</a>
+        <a href="legal.html">⚖️ Legal & Privacy</a>
+      </nav>
+    </header>
+    <div class="container">
+<section class="card" id="tcm">
+        <h2>☯️ TCM Canons — 3D Acupuncture Atlas, Meridian Monographs & Treatises <span class="badge badge-green">Android • BUCM &amp; WHO Standard</span></h2>
+        
+        <div style="margin: 1.2rem 0; border-radius: 12px; overflow: hidden; border: 1px solid var(--border); box-shadow: 0 6px 16px rgba(0,0,0,0.5);">
+          <img src="img/tcm/tcm_banner.png" alt="TCM Canons Feature Banner" style="width: 100%; height: auto; display: block;">
+        </div>
+
+        <div style="display: flex; gap: 1.5rem; align-items: flex-start; flex-wrap: wrap; margin-top: 1.5rem;">
+          <img src="img/tcm/tcm_icon.png" alt="TCM Canons Icon" style="width: 96px; height: 96px; border-radius: 20px; border: 1px solid var(--border); box-shadow: 0 4px 12px rgba(0,0,0,0.4);">
+          <div style="flex: 1; min-width: 260px;">
+            <p>
+              <strong>"TCM Canons"</strong> is a comprehensive academic interactive reference system for Traditional Chinese Medicine, created in strict conformity with classical primary sources (Huangdi Neijing, Nanjing) and modern academic standards from the Beijing University of Chinese Medicine (BUCM) and the World Health Organization (WHO).
+            </p>
+            <p style="margin-top: 0.6rem; color: var(--text-muted);">
+              Runs <strong>100% offline</strong> without internet dependency, zero ads or telemetry, complete on-device privacy, and authentic cultural visual themes (Imperial Jade, Antique Bronze, Gold, Cinnabar Seal, Daoist Talisman, Ink, and Minimal).
+            </p>
+          </div>
+        </div>
+
+        <h3 style="margin-top: 2rem;">Key Modules &amp; Features</h3>
+        <div class="feature-grid">
+          <div class="feature-box">
+            <h4>🧘 3D Acupuncture Atlas (Zhenjiu 3D)</h4>
+            <p>High-precision 3D human mannequin rendering 14 primary channels and 361 acupuncture points. Free camera rotation, zooming, view presets, and body material modes (Antique Bronze, Glass, Mannequin).</p>
+          </div>
+          <div class="feature-box">
+            <h4>📋 Canonical 10-Rubric Point Dossier</h4>
+            <p>In-depth monographs for every point: Hanzi etymology, category (Five Shu, Yuan-Source, Luo, Xi-Cleft), proportional cun topography, anatomy, TCM functions, classical citations, indications, needle depth, moxa, and cautions.</p>
+          </div>
+          <div class="feature-box">
+            <h4>🌊 14 Meridian Monographs</h4>
+            <p>Detailed pathways of internal and external branches analyzed via 40 classical action verbs, differential diagnosis of Shi-Dong vs. Suo-Sheng syndromes, and Mother-Child Five Phase rules (Nan Jing 69).</p>
+          </div>
+          <div class="feature-box">
+            <h4>📜 Classical Treatises Library</h4>
+            <p>Original classical Chinese medical texts (Suwen, Lingshu, Nanjing, Shennong Bencao Jing) with parallel translations and scholarly commentaries.</p>
+          </div>
+          <div class="feature-box">
+            <h4>🌿 Herbal Formulas &amp; Bencao</h4>
+            <p>Traditional materia medica catalog, classic prescriptions from Shanghan Lun, energetic properties, four natures, five flavors, and meridian tropisms.</p>
+          </div>
+          <div class="feature-box">
+            <h4>🌌 Cosmology &amp; Chrono-Acupuncture</h4>
+            <p>Wu Xing (Five Phases), Heavenly Stems and Earthly Branches (Wu Yun Liu Qi), dynamic open point calculation via Zi Wu Liu Zhu and Ling Gui Ba Fa.</p>
+          </div>
+        </div>
+
+        <h3 style="margin-top: 2.2rem;">Application Screenshots</h3>
+        <div class="gallery">
+          <div class="gallery-item">
+            <img src="screenshots/tcm/2_3d_mannequin.png" alt="3D Mannequin and Meridian Projections">
+            <span>Interactive 3D Mannequin &amp; Meridian Projection</span>
+          </div>
+          <div class="gallery-item">
+            <img src="screenshots/tcm/3_point_focus.png" alt="Point LU7 Focus and 10 Parameters">
+            <span>Point Focus &amp; 10-Parameter Academic Dossier</span>
+          </div>
+          <div class="gallery-item">
+            <img src="screenshots/tcm/1_portal.png" alt="Main Classical Portal">
+            <span>Academic Portal with Oriental Theme Switcher</span>
+          </div>
+          <div class="gallery-item">
+            <img src="screenshots/tcm/4_canons.png" alt="Classical Treatises Library">
+            <span>Primary Sources &amp; Canonical Treatises</span>
+          </div>
+          <div class="gallery-item">
+            <img src="screenshots/tcm/5_wuxing.png" alt="Wu Xing Cosmology and Stems-Branches">
+            <span>Five Phases &amp; Chrono-Acupuncture</span>
+          </div>
+          <div class="gallery-item">
+            <img src="screenshots/tcm/6_bencao.png" alt="Bencao Herbal Medicine">
+            <span>Materia Medica &amp; Classical Prescriptions</span>
+          </div>
+        </div>
+      </section>
+    </div>
+    <div class="footer">
+      &copy; 2026 Anton Mykhailov. All rights reserved. | Halberstadt, Germany | <a href="legal.html" style="color: #94a3b8;">Impressum &amp; Datenschutz</a>
+    </div>
+  </div>
+  <div id="view-de" class="lang-view">
+    <header>
+      <h1>Ingenieur-TUI-Systeme, Programmiersprachen & Spiele</h1>
+      <p>Offizielles Entwicklerportal: Tdroid TUI-Betriebsumgebung & Launcher, integrierte TDScript-Sprache, .tbc-Bytecode-Compiler und Strategiespiele.</p>
+      <nav class="nav-bar">
+        <a href="index.html">🏠 Startseite</a>
+        <a href="unitest.html">📝 UniTest</a>
+        <a href="network-audit.html">🛡️ Network Audit</a>
+        <a href="tdroid.html">📱 Tdroid</a>
+        <a href="tdscript.html">⚡ TDscript</a>
+        <a href="sevens.html">🃏 Siebener & Neuner</a>
+        <a href="tcm.html" style="background: rgba(56, 189, 248, 0.25); border-color: #38bdf8; color: #fff;">☯️ TCM-Kanons</a>
+        <a href="legal.html">⚖️ Impressum & Datenschutz</a>
+      </nav>
+    </header>
+    <div class="container">
+<section class="card" id="tcm">
+        <h2>☯️ TCM-Kanons — 3D-Akupunktur-Atlas, Meridian-Monographien &amp; Lehrtexte <span class="badge badge-green">Android • BUCM &amp; WHO Standard</span></h2>
+        
+        <div style="margin: 1.2rem 0; border-radius: 12px; overflow: hidden; border: 1px solid var(--border); box-shadow: 0 6px 16px rgba(0,0,0,0.5);">
+          <img src="img/tcm/tcm_banner.png" alt="TCM-Kanons Banner" style="width: 100%; height: auto; display: block;">
+        </div>
+
+        <div style="display: flex; gap: 1.5rem; align-items: flex-start; flex-wrap: wrap; margin-top: 1.5rem;">
+          <img src="img/tcm/tcm_icon.png" alt="TCM-Kanons Icon" style="width: 96px; height: 96px; border-radius: 20px; border: 1px solid var(--border); box-shadow: 0 4px 12px rgba(0,0,0,0.4);">
+          <div style="flex: 1; min-width: 260px;">
+            <p>
+              <strong>„TCM-Kanons“ (TCM Canons)</strong> ist ein wissenschaftliches, interaktives Nachschlagewerk zur Traditionellen Chinesischen Medizin auf Basis der Urtexte (Huangdi Neijing, Nanjing) sowie der Standards der Beijing University of Chinese Medicine (BUCM) und der WHO.
+            </p>
+            <p style="margin-top: 0.6rem; color: var(--text-muted);">
+              Funktioniert <strong>zu 100 % offline</strong> ohne Server- oder Internetzwang, frei von Werbung und Tracking, mit vollständiger Privatsphäre und authentischen fernöstlichen Designstilen (Kaiserliche Jade, Bronze, Gold, Rotes Siegel, Daoistischer Talisman, Tusche, Minimalistisch).
+            </p>
+          </div>
+        </div>
+
+        <h3 style="margin-top: 2rem;">Kernmodule &amp; Funktionen</h3>
+        <div class="feature-grid">
+          <div class="feature-box">
+            <h4>🧘 3D-Akupunktur-Atlas (Zhenjiu 3D)</h4>
+            <p>Präzises 3D-Modell mit Visualisierung aller 14 Hauptmeridiane und 361 Akupunkturpunkte. Freie Drehung, Zoom, Kamera-Presets und Modellstile (Antike Bronzestatue, Kristallglas, Mannequin).</p>
+          </div>
+          <div class="feature-box">
+            <h4>📋 Kanonischer 10-Rubriken-Pass</h4>
+            <p>Ausführliche Monographie zu jedem Punkt: Schriftzeichen, Pinyin, Etymologie, Kategorie (Fünf Shu, Yuan-Quell, Luo, Xi-Spalte), Topographie in proportionalen Cun, Anatomie, Indikationen, Nadeltechnik und Vorsichtsmaßnahmen.</p>
+          </div>
+          <div class="feature-box">
+            <h4>🌊 14 Meridian-Monographien</h4>
+            <p>Vollständiger anatomischer Verlauf der äußeren und inneren Äste, Analyse anhand von 40 klassischen Aktionsverben, Shi-Dong- und Suo-Sheng-Pathologien sowie Mutter-Kind-Tonisierungsregeln (Nan Jing 69).</p>
+          </div>
+          <div class="feature-box">
+            <h4>📜 Bibliothek klassischer Kanons</h4>
+            <p>Kanonische Texte (Suwen, Lingshu, Nanjing, Shennong Bencao Jing) mit parallelem Originaltext und Fachkommentaren.</p>
+          </div>
+          <div class="feature-box">
+            <h4>🌿 Phytotherapie &amp; Bencao-Rezepturen</h4>
+            <p>Heilkräuterkatalog, klassische Rezepturen aus dem Shanghan Lun, energetisches Temperaturverhalten, Geschmacksrichtungen und Meridianbezug.</p>
+          </div>
+          <div class="feature-box">
+            <h4>🌌 Kosmologie &amp; Chronoakupunktur</h4>
+            <p>Fünf-Elemente-Lehre (Wu Xing), Himmelsstämme und Erdzweige (Wu Yun Liu Qi) sowie Berechnung offener Punkte nach Zi Wu Liu Zhu und Ling Gui Ba Fa.</p>
+          </div>
+        </div>
+
+        <h3 style="margin-top: 2.2rem;">Screenshots der Applikation</h3>
+        <div class="gallery">
+          <div class="gallery-item">
+            <img src="screenshots/tcm/2_3d_mannequin.png" alt="3D-Mannequin mit Meridianen">
+            <span>Interaktives 3D-Modell &amp; Meridianverlauf</span>
+          </div>
+          <div class="gallery-item">
+            <img src="screenshots/tcm/3_point_focus.png" alt="Punkt-Fokus LU7 und 10-Parameter-Dossier">
+            <span>Punktfokus &amp; wissenschaftlicher 10-Parameter-Pass</span>
+          </div>
+          <div class="gallery-item">
+            <img src="screenshots/tcm/1_portal.png" alt="Hauptportal der Kanons">
+            <span>Hauptportal mit fernöstlichen Themen</span>
+          </div>
+          <div class="gallery-item">
+            <img src="screenshots/tcm/4_canons.png" alt="Klassische Lehrtexte">
+            <span>Original-Quelltexte und Kanons</span>
+          </div>
+          <div class="gallery-item">
+            <img src="screenshots/tcm/5_wuxing.png" alt="Wu-Xing Kosmologie">
+            <span>Fünf Wandlungsphasen &amp; Himmelsstämme</span>
+          </div>
+          <div class="gallery-item">
+            <img src="screenshots/tcm/6_bencao.png" alt="Bencao Kräutermedizin">
+            <span>Kräuterkatalog &amp; klassische Formeln</span>
+          </div>
+        </div>
+      </section>
+    </div>
+    <div class="footer">
+      &copy; 2026 Anton Mykhailov. Alle Rechte vorbehalten. | Halberstadt, Deutschland | <a href="legal.html" style="color: #94a3b8;">Impressum &amp; Datenschutz</a>
+    </div>
+  </div>
+  <div id="view-uk" class="lang-view">
+    <header>
+      <h1>Інженерні TUI-системи, Мови програмування & Ігри</h1>
+      <p>Офіційний портал розробника: текстове операційне середовище Tdroid, вбудована мова TDScript, компілятор байткоду .tbc та настільні ігри.</p>
+      <nav class="nav-bar">
+        <a href="index.html">🏠 Головна</a>
+        <a href="unitest.html">📝 UniTest</a>
+        <a href="network-audit.html">🛡️ Network Audit</a>
+        <a href="tdroid.html">📱 Tdroid</a>
+        <a href="tdscript.html">⚡ TDscript</a>
+        <a href="sevens.html">🃏 Сімки та Дев'ятки</a>
+        <a href="tcm.html" style="background: rgba(56, 189, 248, 0.25); border-color: #38bdf8; color: #fff;">☯️ Канони ТКМ</a>
+        <a href="legal.html">⚖️ Impressum & Datenschutz</a>
+      </nav>
+    </header>
+    <div class="container">
+<section class="card" id="tcm">
+        <h2>☯️ Канони ТКМ — 3D-атлас акупунктури, монографії меридіанів та першоджерела <span class="badge badge-green">Android • BUCM &amp; WHO Standard</span></h2>
+        
+        <div style="margin: 1.2rem 0; border-radius: 12px; overflow: hidden; border: 1px solid var(--border); box-shadow: 0 6px 16px rgba(0,0,0,0.5);">
+          <img src="img/tcm/tcm_banner.png" alt="Канони ТКМ — Банер додатка" style="width: 100%; height: auto; display: block;">
+        </div>
+
+        <div style="display: flex; gap: 1.5rem; align-items: flex-start; flex-wrap: wrap; margin-top: 1.5rem;">
+          <img src="img/tcm/tcm_icon.png" alt="Іконка додатка Канони ТКМ" style="width: 96px; height: 96px; border-radius: 20px; border: 1px solid var(--border); box-shadow: 0 4px 12px rgba(0,0,0,0.4);">
+          <div style="flex: 1; min-width: 260px;">
+            <p>
+              <strong>«Канони ТКМ» (TCM Canons)</strong> — фундаментальний академічний інтерактивний довідник з Традиційної Китайської Медицини, розроблений на основі класичних канонів («Хуан-ді Ней-цзін», «Нань-цзін») та сучасних стандартів Пекінського університету традиційної китайської медицини (BUCM) та ВООЗ (WHO).
+            </p>
+            <p style="margin-top: 0.6rem; color: var(--text-muted);">
+              Додаток працює <strong>повністю автономно (100% Offline)</strong>, без реклами, без передачі телеметрії та з автентичними східними стилями оформлення (Імператорський Нефрит, Бронза, Золото, Кіноварна печатка, Даоський талісман, Туш, Мінімалізм).
+            </p>
+          </div>
+        </div>
+
+        <h3 style="margin-top: 2rem;">Ключові модулі та можливості</h3>
+        <div class="feature-grid">
+          <div class="feature-box">
+            <h4>🧘 3D-атлас акупунктури (Zhenjiu 3D)</h4>
+            <p>Високоточна 3D-модель тіла з відображенням 14 головних каналів та 361 акупунктурної точки. Вільне обертання, масштабування, зміна матеріалів (бронзова статуя, скло, манекен).</p>
+          </div>
+          <div class="feature-box">
+            <h4>📋 Канонічний паспорт 10 параметрів</h4>
+            <p>Повний паспорт кожної точки: ієрогліфіка, піньїнь, етимологія, категорія (Шу-точки, Юань, Ло, Сі), топографія в пропорційних цунях, анатомія, функції ТКМ, клінічні показання, техніка голковколювання, мокса та застереження.</p>
+          </div>
+          <div class="feature-box">
+            <h4>🌊 Монографії 14 меридіанів</h4>
+            <p>Анатомічний хід зовнішніх та внутрішніх гілок, аналіз за 40 класичними дієсловами дії, диференційна діагностика синдромів Ши-Дун та Суо-Шен, правила У-Сін «Мати-Дитя» (Нань-Цзін 69).</p>
+          </div>
+          <div class="feature-box">
+            <h4>📜 Бібліотека стародавніх канонів</h4>
+            <p>Оригінальні давньокитайські тексти «Су-вень», «Лін-шу», «Нань-цзін», «Шень-нун бень-цао цзін» з паралельним читанням та науковими коментарями.</p>
+          </div>
+          <div class="feature-box">
+            <h4>🌿 Фітотерапія та формули (Бень-Цао)</h4>
+            <p>Каталог лікарської сировини, класичні рецептурні прописи («Шан-хань Лунь»), властивості, характер, смак і тропність до меридіанів.</p>
+          </div>
+          <div class="feature-box">
+            <h4>🌌 Космологія та Хронопунктура</h4>
+            <p>Вчення про П'ять Стихій (У-Сін), Небесні стовбури та Земні гілки (У-Юнь Лю-Ці), розрахунок відкритих точок за методиками Цзи-У Лю-Чжу та Лін-Гуй Ба-Фа.</p>
+          </div>
+        </div>
+
+        <h3 style="margin-top: 2.2rem;">Інтерфейс та 3D-модель додатка</h3>
+        <div class="gallery">
+          <div class="gallery-item">
+            <img src="screenshots/tcm/2_3d_mannequin.png" alt="3D-манекен та проєкція меридіана">
+            <span>Інтерактивний 3D-манекен та хід каналу</span>
+          </div>
+          <div class="gallery-item">
+            <img src="screenshots/tcm/3_point_focus.png" alt="Фокус на точці LU7 та паспорт параметрів">
+            <span>Фокус камери на точці та паспорт 10 параметрів</span>
+          </div>
+          <div class="gallery-item">
+            <img src="screenshots/tcm/1_portal.png" alt="Головний академічний портал канонів">
+            <span>Головний портал з вибором автентичних тем</span>
+          </div>
+          <div class="gallery-item">
+            <img src="screenshots/tcm/4_canons.png" alt="Бібліотека давніх трактатів">
+            <span>Читання класичних канонів</span>
+          </div>
+          <div class="gallery-item">
+            <img src="screenshots/tcm/5_wuxing.png" alt="Космологія У-Сін та Стовбури-Гілки">
+            <span>П'ять Стихій та Хронопунктура</span>
+          </div>
+          <div class="gallery-item">
+            <img src="screenshots/tcm/6_bencao.png" alt="Фітотерапія Бень-Цао">
+            <span>Каталог трав та канонічні формули</span>
+          </div>
+        </div>
+      </section>
+    </div>
+    <div class="footer">
+      &copy; 2026 Anton Mykhailov. Всі права захищені. | Гальберштадт, Німеччина | <a href="legal.html" style="color: #94a3b8;">Impressum &amp; Datenschutz</a>
+    </div>
+  </div>
+
+  <script src="js/site.js"></script>
+</body>
+</html>

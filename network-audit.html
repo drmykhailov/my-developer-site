@@ -1,0 +1,304 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta name="google-site-verification" content="google4e4f37c09313d2cf" />
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Network Audit — Network Diagnostics | Anton Mykhailov</title>
+  <meta name="description" content="Official developer portal of Anton Mykhailov: Tdroid TUI launcher, TDscript cross-platform language & device orchestration platform, bytecode VM, and games." />
+  <meta property="og:title" content="Anton Mykhailov — Systems & TUI Development" />
+  <meta property="og:description" content="Tdroid Android TUI environment, TDscript cross-platform language & orchestration platform, Sevens & Nines games." />
+  <meta property="og:url" content="https://fido2465724100-creator.github.io/my-developer-site/" />
+  <meta property="og:type" content="website" />
+  <link rel="help" type="text/plain" href="llms.txt" title="LLM context file" />
+  <link rel="help" type="text/plain" href="llms-full.txt" title="Full LLM technical specification" />
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+  <div class="top-bar">
+    <div class="logo">⚡ Anton Mykhailov — Systems & TUI Development</div>
+    <div class="lang-switcher">
+      <button class="lang-btn active" id="btn-ru" onclick="setLang('ru')">RU</button>
+      <button class="lang-btn" id="btn-en" onclick="setLang('en')">EN</button>
+      <button class="lang-btn" id="btn-de" onclick="setLang('de')">DE</button>
+      <button class="lang-btn" id="btn-uk" onclick="setLang('uk')">UK</button>
+    </div>
+  </div>
+
+  <div id="view-ru" class="lang-view active">
+    <header>
+      <h1>Инженерные TUI-системы, Языки программирования & Игры</h1>
+      <p>Официальный портал разработчика: операционная текстовая среда Tdroid, встроенный язык TDScript, компилятор байткода .tbc и настольные игры.</p>
+      <nav class="nav-bar">
+        <a href="index.html">🏠 Главная</a>
+        <a href="unitest.html">📝 UniTest</a>
+        <a href="network-audit.html" style="background: rgba(56, 189, 248, 0.25); border-color: #38bdf8; color: #fff;">🛡️ Network Audit</a>
+        <a href="tdroid.html">📱 Tdroid</a>
+        <a href="tdscript.html">⚡ TDscript</a>
+        <a href="sevens.html">🃏 Семёрки и Девятки</a>
+        <a href="tcm.html">☯️ Каноны ТКМ</a>
+        <a href="legal.html">⚖️ Impressum & Datenschutz</a>
+      </nav>
+    </header>
+    <div class="container">
+<section class="card" id="network-audit" style="border: 1px solid #d4af37;">
+        <h2>🛡️ Network Audit — Профессиональный аудит и диагностика сетей <span class="badge" style="background:#d4af37; color:#090d16; font-weight:bold;">v1.0.1 • Android 16 • Открытое тестирование</span></h2>
+        
+        <div style="display: flex; gap: 1.5rem; align-items: flex-start; flex-wrap: wrap; margin-bottom: 1.2rem;">
+          <img src="img/network-audit-icon.png" alt="Иконка Network Audit" style="width: 110px; height: 110px; border-radius: 24px; border: 2px solid #d4af37; box-shadow: 0 4px 15px rgba(212,175,55,0.3);">
+          <div style="flex: 1; min-width: 280px;">
+            <p>
+              <strong>Network Audit</strong> — универсальный инженерный комплекс для сканирования, картографирования и тестирования безопасности локальных (IT) и промышленных (OT / ICS) сетей прямо со смартфона или планшета Android.
+            </p>
+            <div style="margin-top: 1rem; display: flex; gap: 0.8rem; flex-wrap: wrap;">
+              <a href="https://play.google.com/apps/testing/network.audit" target="_blank" rel="noopener noreferrer" class="btn" style="background: linear-gradient(135deg, #d4af37, #f59e0b); color: #090d16; font-weight: bold; padding: 0.65rem 1.2rem; border-radius: 8px; text-decoration: none; display: inline-flex; align-items: center; gap: 0.5rem; box-shadow: 0 4px 12px rgba(245, 158, 11, 0.35);">
+                🧪 Присоединиться к открытому тестированию в Google Play
+              </a>
+              <a href="https://play.google.com/store/apps/details?id=network.audit" target="_blank" rel="noopener noreferrer" class="btn" style="background: #1e293b; color: #38bdf8; border: 1px solid #38bdf8; padding: 0.65rem 1.2rem; border-radius: 8px; text-decoration: none; display: inline-flex; align-items: center; gap: 0.5rem;">
+                📥 Страница приложения в Google Play
+              </a>
+            </div>
+          </div>
+        </div>
+
+        <div style="margin: 1.5rem 0; text-align: center;">
+          <img src="screenshots/network_audit_banner.png" alt="Баннер Network Audit" style="max-width: 100%; border-radius: 12px; border: 1px solid var(--border); box-shadow: 0 6px 20px rgba(0,0,0,0.5);">
+        </div>
+
+        <h3>⚡ Ключевые возможности и протоколы</h3>
+        <div class="feature-grid">
+          <div class="feature-box">
+            <h4>🔍 Сканирование узлов и портов</h4>
+            <p>Многопоточный поиск активных устройств в подсети, определение открытых портов (TCP/UDP), распознавание вендоров оборудования по MAC OUI и баннеров служб.</p>
+          </div>
+          <div class="feature-box">
+            <h4>🗺️ Интерактивная карта топологии</h4>
+            <p>Визуализация сетевой инфраструктуры с автоматической группировкой шлюзов, коммутаторов, серверов и рабочих станций с ручной расстановкой и экспортом схем.</p>
+          </div>
+          <div class="feature-box">
+            <h4>🏭 Промышленный аудит (OT / ICS)</h4>
+            <p>Инспекция ПЛК и промышленных протоколов: Modbus TCP, PROFINET, диагностика регистров, опрос датчиков и контроллеров автоматизации.</p>
+          </div>
+          <div class="feature-box">
+            <h4>🐕 Непрерывный мониторинг (Watchdog Daemon)</h4>
+            <p>Фоновая служба мониторинга задержки (ping), контроль стабильности критических узлов и обнаружение аномалий (включая защиту от ARP-spoofing) с уведомлениями.</p>
+          </div>
+        </div>
+
+        <h3 style="margin-top: 1.8rem;">📸 Интерфейс Network Audit</h3>
+        <div class="gallery" style="display: flex; gap: 1rem; flex-wrap: wrap; justify-content: center; margin-top: 1rem;">
+          <img src="screenshots/network_audit_topology.png" alt="Топология сети Network Audit" style="max-width: 48%; min-width: 280px; border-radius: 8px; border: 1px solid var(--border);">
+          <img src="screenshots/network_audit_tools.png" alt="Инструменты аудита" style="max-width: 48%; min-width: 280px; border-radius: 8px; border: 1px solid var(--border);">
+        </div>
+      </section>
+    </div>
+    <div class="footer">
+      &copy; 2026 Anton Mykhailov. Все права защищены. | Гальберштадт, Германия | <a href="legal.html" style="color: #94a3b8;">Impressum &amp; Datenschutz</a>
+    </div>
+  </div>
+  <div id="view-en" class="lang-view">
+    <header>
+      <h1>Engineering TUI Systems, Programming Languages & Games</h1>
+      <p>Official developer portal: Tdroid text-based OS & launcher, embedded TDScript language, .tbc bytecode compiler, and desktop strategy card games.</p>
+      <nav class="nav-bar">
+        <a href="index.html">🏠 Home</a>
+        <a href="unitest.html">📝 UniTest</a>
+        <a href="network-audit.html" style="background: rgba(56, 189, 248, 0.25); border-color: #38bdf8; color: #fff;">🛡️ Network Audit</a>
+        <a href="tdroid.html">📱 Tdroid</a>
+        <a href="tdscript.html">⚡ TDscript</a>
+        <a href="sevens.html">🃏 Sevens & Nines</a>
+        <a href="tcm.html">☯️ TCM Canons</a>
+        <a href="legal.html">⚖️ Legal & Privacy</a>
+      </nav>
+    </header>
+    <div class="container">
+<section class="card" id="network-audit" style="border: 1px solid #d4af37;">
+        <h2>🛡️ Network Audit — Professionelle Netzwerkdiagnose & Sicherheit <span class="badge" style="background:#d4af37; color:#090d16; font-weight:bold;">v1.0.1 • Android 16 • Offener Test</span></h2>
+        
+        <div style="display: flex; gap: 1.5rem; align-items: flex-start; flex-wrap: wrap; margin-bottom: 1.2rem;">
+          <img src="img/network-audit-icon.png" alt="Network Audit App Icon" style="width: 110px; height: 110px; border-radius: 24px; border: 2px solid #d4af37; box-shadow: 0 4px 15px rgba(212,175,55,0.3);">
+          <div style="flex: 1; min-width: 280px;">
+            <p>
+              <strong>Network Audit</strong> ist eine moderne All-in-One-Ingenieurssuite für Netzwerktopologie-Mapping, Port-Audits, Schwachstellenanalyse und Diagnose von IT- und OT/ICS-Infrastrukturen direkt von Ihrem Android-Gerät.
+            </p>
+            <div style="margin-top: 1rem; display: flex; gap: 0.8rem; flex-wrap: wrap;">
+              <a href="https://play.google.com/apps/testing/network.audit" target="_blank" rel="noopener noreferrer" class="btn" style="background: linear-gradient(135deg, #d4af37, #f59e0b); color: #090d16; font-weight: bold; padding: 0.65rem 1.2rem; border-radius: 8px; text-decoration: none; display: inline-flex; align-items: center; gap: 0.5rem; box-shadow: 0 4px 12px rgba(245, 158, 11, 0.35);">
+                🧪 Am offenen Test bei Google Play teilnehmen
+              </a>
+              <a href="https://play.google.com/store/apps/details?id=network.audit" target="_blank" rel="noopener noreferrer" class="btn" style="background: #1e293b; color: #38bdf8; border: 1px solid #38bdf8; padding: 0.65rem 1.2rem; border-radius: 8px; text-decoration: none; display: inline-flex; align-items: center; gap: 0.5rem;">
+                📥 Im Google Play Store ansehen
+              </a>
+            </div>
+          </div>
+        </div>
+
+        <div style="margin: 1.5rem 0; text-align: center;">
+          <img src="screenshots/network_audit_banner.png" alt="Network Audit Banner" style="max-width: 100%; border-radius: 12px; border: 1px solid var(--border); box-shadow: 0 6px 20px rgba(0,0,0,0.5);">
+        </div>
+
+        <h3>⚡ Kernfunktionen und Protokolle</h3>
+        <div class="feature-grid">
+          <div class="feature-box">
+            <h4>🔍 Subnetz- & Portscanner</h4>
+            <p>Asynchrones Auffinden aktiver Geräte, TCP/UDP-Port-Mapping, MAC OUI-Herstellererkennung und Service-Banner-Analyse.</p>
+          </div>
+          <div class="feature-box">
+            <h4>🗺️ Visuelles Topologie-Mapping</h4>
+            <p>Interaktive Netzwerkdiagramme mit automatischer Gruppierung von Gateways, Switches, Servern und IoT-Knoten.</p>
+          </div>
+          <div class="feature-box">
+            <h4>🏭 Industrielle OT / ICS-Inspektion</h4>
+            <p>Unterstützung für Modbus TCP und industrielle Automatisierungsprotokolle, Register-Diagnose und SPS-Prüfung.</p>
+          </div>
+          <div class="feature-box">
+            <h4>🐕 Watchdog-Daemon-Dienst</h4>
+            <p>Hintergrunddienst für kontinuierliche Latenzüberwachung, Routenstabilität und Erkennung von ARP-Spoofing-Angriffen.</p>
+          </div>
+        </div>
+      </section>
+    </div>
+    <div class="footer">
+      &copy; 2026 Anton Mykhailov. All rights reserved. | Halberstadt, Germany | <a href="legal.html" style="color: #94a3b8;">Impressum &amp; Datenschutz</a>
+    </div>
+  </div>
+  <div id="view-de" class="lang-view">
+    <header>
+      <h1>Ingenieur-TUI-Systeme, Programmiersprachen & Spiele</h1>
+      <p>Offizielles Entwicklerportal: Tdroid TUI-Betriebsumgebung & Launcher, integrierte TDScript-Sprache, .tbc-Bytecode-Compiler und Strategiespiele.</p>
+      <nav class="nav-bar">
+        <a href="index.html">🏠 Startseite</a>
+        <a href="unitest.html">📝 UniTest</a>
+        <a href="network-audit.html" style="background: rgba(56, 189, 248, 0.25); border-color: #38bdf8; color: #fff;">🛡️ Network Audit</a>
+        <a href="tdroid.html">📱 Tdroid</a>
+        <a href="tdscript.html">⚡ TDscript</a>
+        <a href="sevens.html">🃏 Siebener & Neuner</a>
+        <a href="tcm.html">☯️ TCM-Kanons</a>
+        <a href="legal.html">⚖️ Impressum & Datenschutz</a>
+      </nav>
+    </header>
+    <div class="container">
+<section class="card" id="network-audit" style="border: 1px solid #d4af37;">
+        <h2>🛡️ Network Audit — Professionelle Netzwerkdiagnose & Sicherheit <span class="badge" style="background:#d4af37; color:#090d16; font-weight:bold;">v1.0.1 • Android 16 • Offener Test</span></h2>
+        
+        <div style="display: flex; gap: 1.5rem; align-items: flex-start; flex-wrap: wrap; margin-bottom: 1.2rem;">
+          <img src="img/network-audit-icon.png" alt="Network Audit App Icon" style="width: 110px; height: 110px; border-radius: 24px; border: 2px solid #d4af37; box-shadow: 0 4px 15px rgba(212,175,55,0.3);">
+          <div style="flex: 1; min-width: 280px;">
+            <p>
+              <strong>Network Audit</strong> ist eine moderne All-in-One-Ingenieurssuite für Netzwerktopologie-Mapping, Port-Audits, Schwachstellenanalyse und Diagnose von IT- und OT/ICS-Infrastrukturen direkt von Ihrem Android-Gerät.
+            </p>
+            <div style="margin-top: 1rem; display: flex; gap: 0.8rem; flex-wrap: wrap;">
+              <a href="https://play.google.com/apps/testing/network.audit" target="_blank" rel="noopener noreferrer" class="btn" style="background: linear-gradient(135deg, #d4af37, #f59e0b); color: #090d16; font-weight: bold; padding: 0.65rem 1.2rem; border-radius: 8px; text-decoration: none; display: inline-flex; align-items: center; gap: 0.5rem; box-shadow: 0 4px 12px rgba(245, 158, 11, 0.35);">
+                🧪 Am offenen Test bei Google Play teilnehmen
+              </a>
+              <a href="https://play.google.com/store/apps/details?id=network.audit" target="_blank" rel="noopener noreferrer" class="btn" style="background: #1e293b; color: #38bdf8; border: 1px solid #38bdf8; padding: 0.65rem 1.2rem; border-radius: 8px; text-decoration: none; display: inline-flex; align-items: center; gap: 0.5rem;">
+                📥 Im Google Play Store ansehen
+              </a>
+            </div>
+          </div>
+        </div>
+
+        <div style="margin: 1.5rem 0; text-align: center;">
+          <img src="screenshots/network_audit_banner.png" alt="Network Audit Banner" style="max-width: 100%; border-radius: 12px; border: 1px solid var(--border); box-shadow: 0 6px 20px rgba(0,0,0,0.5);">
+        </div>
+
+        <h3>⚡ Kernfunktionen und Protokolle</h3>
+        <div class="feature-grid">
+          <div class="feature-box">
+            <h4>🔍 Subnetz- & Portscanner</h4>
+            <p>Asynchrones Auffinden aktiver Geräte, TCP/UDP-Port-Mapping, MAC OUI-Herstellererkennung und Service-Banner-Analyse.</p>
+          </div>
+          <div class="feature-box">
+            <h4>🗺️ Visuelles Topologie-Mapping</h4>
+            <p>Interaktive Netzwerkdiagramme mit automatischer Gruppierung von Gateways, Switches, Servern und IoT-Knoten.</p>
+          </div>
+          <div class="feature-box">
+            <h4>🏭 Industrielle OT / ICS-Inspektion</h4>
+            <p>Unterstützung für Modbus TCP und industrielle Automatisierungsprotokolle, Register-Diagnose und SPS-Prüfung.</p>
+          </div>
+          <div class="feature-box">
+            <h4>🐕 Watchdog-Daemon-Dienst</h4>
+            <p>Hintergrunddienst für kontinuierliche Latenzüberwachung, Routenstabilität und Erkennung von ARP-Spoofing-Angriffen.</p>
+          </div>
+        </div>
+      </section>
+    </div>
+    <div class="footer">
+      &copy; 2026 Anton Mykhailov. Alle Rechte vorbehalten. | Halberstadt, Deutschland | <a href="legal.html" style="color: #94a3b8;">Impressum &amp; Datenschutz</a>
+    </div>
+  </div>
+  <div id="view-uk" class="lang-view">
+    <header>
+      <h1>Інженерні TUI-системи, Мови програмування & Ігри</h1>
+      <p>Офіційний портал розробника: текстове операційне середовище Tdroid, вбудована мова TDScript, компілятор байткоду .tbc та настільні ігри.</p>
+      <nav class="nav-bar">
+        <a href="index.html">🏠 Головна</a>
+        <a href="unitest.html">📝 UniTest</a>
+        <a href="network-audit.html" style="background: rgba(56, 189, 248, 0.25); border-color: #38bdf8; color: #fff;">🛡️ Network Audit</a>
+        <a href="tdroid.html">📱 Tdroid</a>
+        <a href="tdscript.html">⚡ TDscript</a>
+        <a href="sevens.html">🃏 Сімки та Дев'ятки</a>
+        <a href="tcm.html">☯️ Канони ТКМ</a>
+        <a href="legal.html">⚖️ Impressum & Datenschutz</a>
+      </nav>
+    </header>
+    <div class="container">
+<section class="card" id="network-audit" style="border: 1px solid #d4af37;">
+        <h2>🛡️ Network Audit — Профессиональный аудит и диагностика сетей <span class="badge" style="background:#d4af37; color:#090d16; font-weight:bold;">v1.0.1 • Android 16 • Открытое тестирование</span></h2>
+        
+        <div style="display: flex; gap: 1.5rem; align-items: flex-start; flex-wrap: wrap; margin-bottom: 1.2rem;">
+          <img src="img/network-audit-icon.png" alt="Иконка Network Audit" style="width: 110px; height: 110px; border-radius: 24px; border: 2px solid #d4af37; box-shadow: 0 4px 15px rgba(212,175,55,0.3);">
+          <div style="flex: 1; min-width: 280px;">
+            <p>
+              <strong>Network Audit</strong> — универсальный инженерный комплекс для сканирования, картографирования и тестирования безопасности локальных (IT) и промышленных (OT / ICS) сетей прямо со смартфона или планшета Android.
+            </p>
+            <div style="margin-top: 1rem; display: flex; gap: 0.8rem; flex-wrap: wrap;">
+              <a href="https://play.google.com/apps/testing/network.audit" target="_blank" rel="noopener noreferrer" class="btn" style="background: linear-gradient(135deg, #d4af37, #f59e0b); color: #090d16; font-weight: bold; padding: 0.65rem 1.2rem; border-radius: 8px; text-decoration: none; display: inline-flex; align-items: center; gap: 0.5rem; box-shadow: 0 4px 12px rgba(245, 158, 11, 0.35);">
+                🧪 Присоединиться к открытому тестированию в Google Play
+              </a>
+              <a href="https://play.google.com/store/apps/details?id=network.audit" target="_blank" rel="noopener noreferrer" class="btn" style="background: #1e293b; color: #38bdf8; border: 1px solid #38bdf8; padding: 0.65rem 1.2rem; border-radius: 8px; text-decoration: none; display: inline-flex; align-items: center; gap: 0.5rem;">
+                📥 Страница приложения в Google Play
+              </a>
+            </div>
+          </div>
+        </div>
+
+        <div style="margin: 1.5rem 0; text-align: center;">
+          <img src="screenshots/network_audit_banner.png" alt="Баннер Network Audit" style="max-width: 100%; border-radius: 12px; border: 1px solid var(--border); box-shadow: 0 6px 20px rgba(0,0,0,0.5);">
+        </div>
+
+        <h3>⚡ Ключевые возможности и протоколы</h3>
+        <div class="feature-grid">
+          <div class="feature-box">
+            <h4>🔍 Сканирование узлов и портов</h4>
+            <p>Многопоточный поиск активных устройств в подсети, определение открытых портов (TCP/UDP), распознавание вендоров оборудования по MAC OUI и баннеров служб.</p>
+          </div>
+          <div class="feature-box">
+            <h4>🗺️ Интерактивная карта топологии</h4>
+            <p>Визуализация сетевой инфраструктуры с автоматической группировкой шлюзов, коммутаторов, серверов и рабочих станций с ручной расстановкой и экспортом схем.</p>
+          </div>
+          <div class="feature-box">
+            <h4>🏭 Промышленный аудит (OT / ICS)</h4>
+            <p>Инспекция ПЛК и промышленных протоколов: Modbus TCP, PROFINET, диагностика регистров, опрос датчиков и контроллеров автоматизации.</p>
+          </div>
+          <div class="feature-box">
+            <h4>🐕 Непрерывный мониторинг (Watchdog Daemon)</h4>
+            <p>Фоновая служба мониторинга задержки (ping), контроль стабильности критических узлов и обнаружение аномалий (включая защиту от ARP-spoofing) с уведомлениями.</p>
+          </div>
+        </div>
+
+        <h3 style="margin-top: 1.8rem;">📸 Интерфейс Network Audit</h3>
+        <div class="gallery" style="display: flex; gap: 1rem; flex-wrap: wrap; justify-content: center; margin-top: 1rem;">
+          <img src="screenshots/network_audit_topology.png" alt="Топология сети Network Audit" style="max-width: 48%; min-width: 280px; border-radius: 8px; border: 1px solid var(--border);">
+          <img src="screenshots/network_audit_tools.png" alt="Инструменты аудита" style="max-width: 48%; min-width: 280px; border-radius: 8px; border: 1px solid var(--border);">
+        </div>
+      </section>
+    </div>
+    <div class="footer">
+      &copy; 2026 Anton Mykhailov. Всі права захищені. | Гальберштадт, Німеччина | <a href="legal.html" style="color: #94a3b8;">Impressum &amp; Datenschutz</a>
+    </div>
+  </div>
+
+  <script src="js/site.js"></script>
+</body>
+</html>

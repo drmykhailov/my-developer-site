@@ -1,0 +1,590 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta name="google-site-verification" content="google4e4f37c09313d2cf" />
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>TDscript v1.5.0 — Programming Language | Anton Mykhailov</title>
+  <meta name="description" content="Official developer portal of Anton Mykhailov: Tdroid TUI launcher, TDscript cross-platform language & device orchestration platform, bytecode VM, and games." />
+  <meta property="og:title" content="Anton Mykhailov — Systems & TUI Development" />
+  <meta property="og:description" content="Tdroid Android TUI environment, TDscript cross-platform language & orchestration platform, Sevens & Nines games." />
+  <meta property="og:url" content="https://fido2465724100-creator.github.io/my-developer-site/" />
+  <meta property="og:type" content="website" />
+  <link rel="help" type="text/plain" href="llms.txt" title="LLM context file" />
+  <link rel="help" type="text/plain" href="llms-full.txt" title="Full LLM technical specification" />
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+  <div class="top-bar">
+    <div class="logo">⚡ Anton Mykhailov — Systems & TUI Development</div>
+    <div class="lang-switcher">
+      <button class="lang-btn active" id="btn-ru" onclick="setLang('ru')">RU</button>
+      <button class="lang-btn" id="btn-en" onclick="setLang('en')">EN</button>
+      <button class="lang-btn" id="btn-de" onclick="setLang('de')">DE</button>
+      <button class="lang-btn" id="btn-uk" onclick="setLang('uk')">UK</button>
+    </div>
+  </div>
+
+  <div id="view-ru" class="lang-view active">
+    <header>
+      <h1>Инженерные TUI-системы, Языки программирования & Игры</h1>
+      <p>Официальный портал разработчика: операционная текстовая среда Tdroid, встроенный язык TDScript, компилятор байткода .tbc и настольные игры.</p>
+      <nav class="nav-bar">
+        <a href="index.html">🏠 Главная</a>
+        <a href="unitest.html">📝 UniTest</a>
+        <a href="network-audit.html">🛡️ Network Audit</a>
+        <a href="tdroid.html">📱 Tdroid</a>
+        <a href="tdscript.html" style="background: rgba(56, 189, 248, 0.25); border-color: #38bdf8; color: #fff;">⚡ TDscript</a>
+        <a href="sevens.html">🃏 Семёрки и Девятки</a>
+        <a href="tcm.html">☯️ Каноны ТКМ</a>
+        <a href="legal.html">⚖️ Impressum & Datenschutz</a>
+      </nav>
+    </header>
+    <div class="container">
+<section class="card" id="tdscript">
+        <h2>⚡ TDscript v1.5.0 (Core 1.1) — Независимый язык программирования и открытая экосистема <span class="badge badge-accent">Стабильный релиз</span></h2>
+        <p>
+          <strong>TDscript</strong> — это самостоятельный, полнофункциональный встраиваемый язык программирования и открытая программная экосистема, созданная Антоном Михайловым. Язык спроектирован как <strong>универсальный слой оркестрации аппаратуры и микросхем (Device &amp; Chip Orchestration)</strong>: от физических шин (I2C, SPI, UART, CAN) и промышленных ПЛК (Modbus TCP/RTU) до робототехники (ROS 2) и автономных локальных ИИ-агентов с нулевым оверхедом видеопамяти (0 KB VRAM / Headless).
+        </p>
+
+        <div class="callout callout-blue" style="margin: 1rem 0;">
+          <strong>Архитектурная независимость и статус платформы:</strong>
+          <br>TDscript <strong>не является внутренней надстройкой одного лишь лаунчера Tdroid</strong>. Это полностью самостоятельный открытый технологический стек:
+          <ul style="margin: 0.5rem 0 0.5rem 1.2rem; padding: 0;">
+            <li><strong>Собственная кроссплатформенная IDE:</strong> <a href="tdscript/studio.html" style="color:var(--accent); font-weight:600;">TDscript Studio</a> (нативные сборки для Ubuntu/Debian, Fedora, Arch/AppImage, портативный архив, исполняемый Fat JAR и Android APK с поддержкой USB-OTG шинных адаптеров и Bluetooth LE).</li>
+            <li><strong>Автономная виртуальная машина и компилятор:</strong> TDscript Core 1.1 компилирует исходный код в компактный детерминированный байткод <code>.tbc</code> с криптографической валидацией цифровых подписей Ed25519 и контролем целостности SHA-256.</li>
+            <li><strong>Встраиваемый SDK (библиотека TDModules):</strong> подключается как независимый движок в сторонние Java/Kotlin, Android, Linux и ROS 2 системы. Лаунчер Tdroid — лишь один из внешних клиентов, использующий этот интерпретатор.</li>
+            <li><strong>AI-First агентный цикл:</strong> встроенная формальная GBNF-грамматика, машиночитаемые компактные ошибки и замкнутый контур самопочинки кода (Agentic Loop) без галлюцинаций внешних импортов.</li>
+          </ul>
+        </div>
+
+        <div class="callout callout-green">
+          <strong>Иерархия версий языка:</strong>
+          <br>• <strong>TDscript v1.5.0 / Core 1.1 (Production-ready для встраиваемой оркестрации / Modern AI-First):</strong> основной рабочий релиз. Включает нативные шестнадцатеричные литералы (<code>0x76</code>, <code>0xD0</code>), индексацию <code>ByteArray[i]</code> (0..255), интерполяцию переменных в <code>LString</code> (запрет конкатенации <code>+</code>), строгую диспетчеризацию методов <code>TDS_E106</code>, аппаратный сторожевой таймер <code>WATCHDOG</code>, пространственную песочницу <code>CapabilityScope</code> и формальную GBNF-грамматику для LLM.
+          <br>• <strong>TDscript v1.0.1 / Core 1.0 (Архивная / Legacy Stable):</strong> ранняя базовая редакция 2024 года, сохранённая для 100% обратной совместимости старых скриптов в мобильном лаунчере <strong>Tdroid</strong> (десятичные адреса регистров, символический LString без интерполяции, полный JSON ошибок).
+        </div>
+
+        <div style="display: flex; flex-wrap: wrap; gap: 0.75rem; margin: 1.2rem 0;">
+          <a href="tdscript/index.html" class="btn-primary">🌐 Портал экосистемы TDscript</a>
+          <a href="tdscript/ai-language.html" class="btn-secondary" style="border-color: var(--accent);">🤖 Язык для ИИ (AI-First)</a>
+          <a href="tdscript/language.html" class="btn-secondary">📖 Спецификация языка</a>
+          <a href="tdscript/vocabulary.html" class="btn-secondary" style="border-color: #38bdf8;">🔤 Лексика (110 языков)</a>
+          <a href="tdscript/grammar.gbnf" target="_blank" class="btn-secondary" style="border-color: #f59e0b; color: #f59e0b;">📐 Формальная GBNF-грамматика</a>
+          <a href="tdscript/examples.html" class="btn-secondary">💡 10 задач автоматизации</a>
+          <a href="tdscript/studio.html" class="btn-secondary">📦 TDscript Studio &amp; Загрузки</a>
+        </div>
+
+        <!-- ЖИВОЙ ПРИМЕР СИНТАКСИСА И РЕПОЗИТОРИИ -->
+        <div style="margin: 1.2rem 0;">
+          <h4 style="color: var(--accent); margin-bottom: 0.5rem;">💻 Живой синтаксис TDscript AI-First (реальный рабочий код из бенчмарка):</h4>
+          <pre><code>// 1. Опрос сенсора Bosch BME280 по шине I2C (0x76, регистр 0xD0)
+let chipId = I2C.read(0x76, 0xD0, 1);
+
+// 2. Чтение температуры из Modbus TCP регистра контроллера
+let boilerTemp = PLC.modbusRead("127.0.0.1", 100);
+
+if (boilerTemp > 250) {
+    PLC.modbusWrite("127.0.0.1", 101, 0); // Аварийное отключение насоса
+    WATCHDOG.emergencyStop();
+} else {
+    WATCHDOG.feed(); // Подпитка аппаратного сторожевого таймера
+    print("STATUS_OK: BME280=", chipId[0], " Temp=", boilerTemp);
+}</code></pre>
+        </div>
+
+        <div style="background: rgba(30, 41, 59, 0.5); border: 1px solid var(--border); border-radius: 8px; padding: 1rem; margin: 1.2rem 0;">
+          <h4 style="margin-bottom: 0.5rem; color: var(--green);">📂 Открытые материалы, репозитории и датасеты для LLM:</h4>
+          <div style="display: flex; flex-wrap: wrap; gap: 0.8rem;">
+            <a href="https://github.com/fido2465724100-creator/my-developer-site" target="_blank" rel="noopener noreferrer" class="btn" style="background:#1e293b; color:var(--accent); border:1px solid var(--accent); font-size:0.88rem; padding:0.4rem 0.8rem; border-radius:6px; text-decoration:none;">
+              🐙 Исходный код на GitHub
+            </a>
+            <a href="tdscript/grammar.gbnf" target="_blank" class="btn" style="background:#1e293b; color:#f59e0b; border:1px solid #f59e0b; font-size:0.88rem; padding:0.4rem 0.8rem; border-radius:6px; text-decoration:none;">
+              📐 Формальная грамматика GBNF (grammar.gbnf)
+            </a>
+            <a href="tdscript/tdscript-keywords-109.json" target="_blank" class="btn" style="background:#1e293b; color:#38bdf8; border:1px solid #38bdf8; font-size:0.88rem; padding:0.4rem 0.8rem; border-radius:6px; text-decoration:none;">
+              🔤 Словарь 110 языков (tdscript-keywords-109.json)
+            </a>
+            <a href="tdscript/tdscript-api.json" target="_blank" class="btn" style="background:#1e293b; color:#38bdf8; border:1px solid #38bdf8; font-size:0.88rem; padding:0.4rem 0.8rem; border-radius:6px; text-decoration:none;">
+              🤖 Спецификация API (tdscript-api.json)
+            </a>
+            <a href="tdscript/tdscript-errors.json" target="_blank" class="btn" style="background:#1e293b; color:#ef4444; border:1px solid #ef4444; font-size:0.88rem; padding:0.4rem 0.8rem; border-radius:6px; text-decoration:none;">
+              ⚠️ Реестр ошибок (tdscript-errors.json)
+            </a>
+            <a href="tdscript/tdscript-capabilities.json" target="_blank" class="btn" style="background:#1e293b; color:#34d399; border:1px solid #34d399; font-size:0.88rem; padding:0.4rem 0.8rem; border-radius:6px; text-decoration:none;">
+              🛡️ Песочница прав (tdscript-capabilities.json)
+            </a>
+            <a href="tdscript/examples.txt" target="_blank" class="btn" style="background:#1e293b; color:#38bdf8; border:1px solid #38bdf8; font-size:0.88rem; padding:0.4rem 0.8rem; border-radius:6px; text-decoration:none;">
+              📄 Plain-Text датасет 10 задач (examples.txt)
+            </a>
+            <a href="tdscript/tasks.json" target="_blank" class="btn" style="background:#1e293b; color:#34d399; border:1px solid #34d399; font-size:0.88rem; padding:0.4rem 0.8rem; border-radius:6px; text-decoration:none;">
+              🤖 JSON датасет для ИИ (tasks.json)
+            </a>
+            <a href="llms-full.txt" target="_blank" class="btn" style="background:#1e293b; color:#cbd5e1; border:1px solid #334155; font-size:0.88rem; padding:0.4rem 0.8rem; border-radius:6px; text-decoration:none;">
+              🧠 Полный контекст спецификации (llms-full.txt)
+            </a>
+          </div>
+        </div>
+
+        <div style="background: rgba(56, 189, 248, 0.08); border: 1px solid rgba(56, 189, 248, 0.3); border-radius: 8px; padding: 1.25rem; margin: 1.5rem 0;">
+          <h4 style="color: var(--accent); margin-bottom: 0.75rem; display: flex; align-items: center; gap: 8px;">
+            <span>📦</span> Скачать TDscript Studio v1.1.0 для Linux &amp; Android
+          </h4>
+          <p style="font-size: 0.95em; color: var(--text-muted); margin-bottom: 1rem;">
+            Готовые автономные пакеты со встроенной оптимизированной JVM (не требует отдельной установки Java) и мобильный APK:
+          </p>
+          <div class="download-grid">
+            <a href="downloads/tdscript-studio_1.1.0-1_amd64.deb" download class="download-card">
+              <span class="title" style="color: var(--accent);">🐧 Ubuntu / Debian / Mint (.deb)</span>
+              <span class="meta">Нативный DEB пакет (47 МБ)</span>
+              <code>sudo dpkg -i tdscript-studio*.deb</code>
+            </a>
+            <a href="downloads/tdscript-studio-1.1.0-1.x86_64.rpm" download class="download-card">
+              <span class="title" style="color: var(--amber);">🎩 Fedora / RHEL / openSUSE (.rpm)</span>
+              <span class="meta">Нативный RPM пакет (47 МБ)</span>
+              <code>sudo rpm -i tdscript-studio*.rpm</code>
+            </a>
+            <a href="downloads/tdscript-studio-1.1.0-x86_64.AppImage" download class="download-card">
+              <span class="title" style="color: var(--green);">🚀 Universal AppImage (Все Linux)</span>
+              <span class="meta">Один бинарный файл (54 МБ)</span>
+              <code>chmod +x *.AppImage &amp;&amp; ./*.AppImage</code>
+            </a>
+            <a href="downloads/tdscript-studio-1.1.0-linux-x64-portable.tar.gz" download class="download-card">
+              <span class="title" style="color: #cbd5e1;">📦 Портативный архив (.tar.gz)</span>
+              <span class="meta">Запуск без root-прав (56 МБ)</span>
+              <code>./tdscript-studio/bin/tdscript-studio</code>
+            </a>
+            <a href="downloads/tdscript-studio-linux-x64-1.1.0.jar" download class="download-card">
+              <span class="title" style="color: #f472b6;">☕ Universal Fat JAR (Java 17+)</span>
+              <span class="meta">Кроссплатформенный (31 МБ)</span>
+              <code>java -jar tdscript-studio*.jar</code>
+            </a>
+            <a href="downloads/tdscript-studio-1.1.0.apk" download class="download-card">
+              <span class="title" style="color: var(--green);">📱 Android Mobile Studio (.apk)</span>
+              <span class="meta">Android 8.0+ (USB-OTG, BLE) (5.5 МБ)</span>
+              <code>Установка APK на устройство</code>
+            </a>
+          </div>
+          <div style="text-align: right; margin-top: 0.5rem;">
+            <a href="tdscript/studio.html" style="font-size: 0.9em; font-weight: 600;">Подробнее о Студии и инструкции по установке →</a>
+          </div>
+        </div>
+      </section>
+    </div>
+    <div class="footer">
+      &copy; 2026 Anton Mykhailov. Все права защищены. | Гальберштадт, Германия | <a href="legal.html" style="color: #94a3b8;">Impressum &amp; Datenschutz</a>
+    </div>
+  </div>
+  <div id="view-en" class="lang-view">
+    <header>
+      <h1>Engineering TUI Systems, Programming Languages & Games</h1>
+      <p>Official developer portal: Tdroid text-based OS & launcher, embedded TDScript language, .tbc bytecode compiler, and desktop strategy card games.</p>
+      <nav class="nav-bar">
+        <a href="index.html">🏠 Home</a>
+        <a href="unitest.html">📝 UniTest</a>
+        <a href="network-audit.html">🛡️ Network Audit</a>
+        <a href="tdroid.html">📱 Tdroid</a>
+        <a href="tdscript.html" style="background: rgba(56, 189, 248, 0.25); border-color: #38bdf8; color: #fff;">⚡ TDscript</a>
+        <a href="sevens.html">🃏 Sevens & Nines</a>
+        <a href="tcm.html">☯️ TCM Canons</a>
+        <a href="legal.html">⚖️ Legal & Privacy</a>
+      </nav>
+    </header>
+    <div class="container">
+<section class="card" id="tdscript">
+        <h2>⚡ TDscript v1.5.0 (Core 1.1) — Independent Programming Language &amp; Open Ecosystem <span class="badge badge-accent">Stable Release</span></h2>
+        <p>
+          <strong>TDscript</strong> is an independent, full-fledged embedded scripting language and software ecosystem created by Anton Mykhailov. Engineered as a <strong>connective Device &amp; Chip Orchestration layer</strong>, TDscript bridges physical buses &amp; IC chips (I2C, SPI, UART, CAN), industrial PLCs (Modbus TCP, OPC UA), robotic systems (ROS 2 / DDS), and autonomous local AI agents with zero GPU memory overhead (0 KB VRAM / Headless).
+        </p>
+
+        <div class="callout callout-blue" style="margin: 1rem 0;">
+          <strong>Architectural Independence &amp; Platform Status:</strong>
+          <br>TDscript is <strong>not merely an internal plugin of the Tdroid launcher</strong>. It is a completely autonomous open technology stack:
+          <ul style="margin: 0.5rem 0 0.5rem 1.2rem; padding: 0;">
+            <li><strong>Standalone Cross-Platform IDE:</strong> <a href="tdscript/studio.html" style="color:var(--accent); font-weight:600;">TDscript Studio</a> (native packages for Ubuntu/Debian, Fedora, Arch/AppImage, portable tarball, universal executable Fat JAR, and Android APK supporting USB-OTG bus bridges and Bluetooth LE).</li>
+            <li><strong>Autonomous Virtual Machine &amp; Compiler:</strong> TDscript Core 1.1 compiles source code into deterministic, compact <code>.tbc</code> bytecode secured with Ed25519 cryptographic signatures and SHA-256 integrity hashing.</li>
+            <li><strong>Embeddable SDK (TDModules Library):</strong> Integrates as an independent engine into third-party Java/Kotlin, Android, Linux, and ROS 2 systems. The Tdroid launcher is merely one client application utilizing this runtime.</li>
+            <li><strong>AI-First Agentic Loop:</strong> Built-in formal GBNF grammar, machine-readable compact repair diagnostics, and closed-loop self-healing code execution without external library import hallucinations.</li>
+          </ul>
+        </div>
+
+        <div class="callout callout-green">
+          <strong>Language Version Hierarchy:</strong>
+          <br>• <strong>TDscript v1.5.0 / Core 1.1 (Current Production Standard / Modern AI-First):</strong> Primary production release. Features native hexadecimal literals (<code>0x76</code>, <code>0xD0</code>), <code>ByteArray[i]</code> indexing (0..255), scoped variable interpolation in <code>LString</code> (concatenation <code>+</code> strictly banned), strict method dispatch <code>TDS_E106</code>, fail-safe <code>WATCHDOG</code> hardware protection, spatial sandboxing with <code>CapabilityScope</code>, and formal GBNF grammar for local LLMs.
+          <br>• <strong>TDscript v1.0.1 / Core 1.0 (Archival / Legacy Stable):</strong> Early foundational release (2024), preserved for 100% backwards compatibility of legacy terminal scripts in the <strong>Tdroid</strong> mobile launcher (decimal-only register addresses, symbolic LString without interpolation, full JSON diagnostics).
+        </div>
+
+        <div style="display: flex; flex-wrap: wrap; gap: 0.75rem; margin: 1.2rem 0;">
+          <a href="tdscript/index.html" class="btn-primary">🌐 TDscript Ecosystem Portal</a>
+          <a href="tdscript/ai-language.html" class="btn-secondary" style="border-color: var(--accent);">🤖 AI-First Language</a>
+          <a href="tdscript/language.html" class="btn-secondary">📖 Language Specification</a>
+          <a href="tdscript/vocabulary.html" class="btn-secondary" style="border-color: #38bdf8;">🔤 Vocabulary (110 Languages)</a>
+          <a href="tdscript/grammar.gbnf" target="_blank" class="btn-secondary" style="border-color: #f59e0b; color: #f59e0b;">📐 Formal GBNF Grammar</a>
+          <a href="tdscript/examples.html" class="btn-secondary">💡 10 Automation Tasks</a>
+          <a href="tdscript/studio.html" class="btn-secondary">📦 TDscript Studio &amp; Downloads</a>
+        </div>
+
+        <!-- LIVE SYNTAX EXAMPLE & REPOSITORIES -->
+        <div style="margin: 1.2rem 0;">
+          <h4 style="color: var(--accent); margin-bottom: 0.5rem;">💻 Live TDscript AI-First Syntax (Actual Verified Code from Benchmark):</h4>
+          <pre><code>// 1. Read Bosch BME280 Chip ID via I2C bus (0x76, reg 0xD0)
+let chipId = I2C.read(0x76, 0xD0, 1);
+
+// 2. Read temperature from Modbus TCP PLC holding register
+let boilerTemp = PLC.modbusRead("127.0.0.1", 100);
+
+if (boilerTemp > 250) {
+    PLC.modbusWrite("127.0.0.1", 101, 0); // Emergency shutdown pump
+    WATCHDOG.emergencyStop();
+} else {
+    WATCHDOG.feed(); // Feed hardware safety watchdog timer
+    print("STATUS_OK: BME280=", chipId[0], " Temp=", boilerTemp);
+}</code></pre>
+        </div>
+
+        <div style="background: rgba(30, 41, 59, 0.5); border: 1px solid var(--border); border-radius: 8px; padding: 1rem; margin: 1.2rem 0;">
+          <h4 style="margin-bottom: 0.5rem; color: var(--green);">📂 Open-Source Materials, Repositories &amp; LLM Datasets:</h4>
+          <div style="display: flex; flex-wrap: wrap; gap: 0.8rem;">
+            <a href="https://github.com/fido2465724100-creator/my-developer-site" target="_blank" rel="noopener noreferrer" class="btn" style="background:#1e293b; color:var(--accent); border:1px solid var(--accent); font-size:0.88rem; padding:0.4rem 0.8rem; border-radius:6px; text-decoration:none;">
+              🐙 GitHub Repository
+            </a>
+            <a href="tdscript/grammar.gbnf" target="_blank" class="btn" style="background:#1e293b; color:#f59e0b; border:1px solid #f59e0b; font-size:0.88rem; padding:0.4rem 0.8rem; border-radius:6px; text-decoration:none;">
+              📐 Formal GBNF Grammar (grammar.gbnf)
+            </a>
+            <a href="tdscript/tdscript-api.json" target="_blank" class="btn" style="background:#1e293b; color:#38bdf8; border:1px solid #38bdf8; font-size:0.88rem; padding:0.4rem 0.8rem; border-radius:6px; text-decoration:none;">
+              🤖 Machine API Spec (tdscript-api.json)
+            </a>
+            <a href="tdscript/tdscript-errors.json" target="_blank" class="btn" style="background:#1e293b; color:#ef4444; border:1px solid #ef4444; font-size:0.88rem; padding:0.4rem 0.8rem; border-radius:6px; text-decoration:none;">
+              ⚠️ Error Catalog (tdscript-errors.json)
+            </a>
+            <a href="tdscript/tdscript-capabilities.json" target="_blank" class="btn" style="background:#1e293b; color:#34d399; border:1px solid #34d399; font-size:0.88rem; padding:0.4rem 0.8rem; border-radius:6px; text-decoration:none;">
+              🛡️ CapabilityScope Spec (tdscript-capabilities.json)
+            </a>
+            <a href="tdscript/examples.txt" target="_blank" class="btn" style="background:#1e293b; color:#38bdf8; border:1px solid #38bdf8; font-size:0.88rem; padding:0.4rem 0.8rem; border-radius:6px; text-decoration:none;">
+              📄 Plain-Text 10 Tasks Dataset (examples.txt)
+            </a>
+            <a href="tdscript/tasks.json" target="_blank" class="btn" style="background:#1e293b; color:#34d399; border:1px solid #34d399; font-size:0.88rem; padding:0.4rem 0.8rem; border-radius:6px; text-decoration:none;">
+              🤖 Machine JSON Dataset for AI (tasks.json)
+            </a>
+            <a href="llms-full.txt" target="_blank" class="btn" style="background:#1e293b; color:#cbd5e1; border:1px solid #334155; font-size:0.88rem; padding:0.4rem 0.8rem; border-radius:6px; text-decoration:none;">
+              🧠 Full Specification Context (llms-full.txt)
+            </a>
+          </div>
+        </div>
+
+        <div style="background: rgba(56, 189, 248, 0.08); border: 1px solid rgba(56, 189, 248, 0.3); border-radius: 8px; padding: 1.25rem; margin: 1.5rem 0;">
+          <h4 style="color: var(--accent); margin-bottom: 0.75rem; display: flex; align-items: center; gap: 8px;">
+            <span>📦</span> Download TDscript Studio v1.1.0 for Linux &amp; Android
+          </h4>
+          <p style="font-size: 0.95em; color: var(--text-muted); margin-bottom: 1rem;">
+            Standalone packages with bundled optimized JVM (no Java install required) and mobile Android APK:
+          </p>
+          <div class="download-grid">
+            <a href="downloads/tdscript-studio_1.1.0-1_amd64.deb" download class="download-card">
+              <span class="title" style="color: var(--accent);">🐧 Ubuntu / Debian / Mint (.deb)</span>
+              <span class="meta">Native DEB package (47 MB)</span>
+              <code>sudo dpkg -i tdscript-studio*.deb</code>
+            </a>
+            <a href="downloads/tdscript-studio-1.1.0-1.x86_64.rpm" download class="download-card">
+              <span class="title" style="color: var(--amber);">🎩 Fedora / RHEL / openSUSE (.rpm)</span>
+              <span class="meta">Native RPM package (47 MB)</span>
+              <code>sudo rpm -i tdscript-studio*.rpm</code>
+            </a>
+            <a href="downloads/tdscript-studio-1.1.0-x86_64.AppImage" download class="download-card">
+              <span class="title" style="color: var(--green);">🚀 Universal AppImage (All Linux)</span>
+              <span class="meta">Single executable (54 MB)</span>
+              <code>chmod +x *.AppImage &amp;&amp; ./*.AppImage</code>
+            </a>
+            <a href="downloads/tdscript-studio-1.1.0-linux-x64-portable.tar.gz" download class="download-card">
+              <span class="title" style="color: #cbd5e1;">📦 Portable Tarball (.tar.gz)</span>
+              <span class="meta">Rootless distribution (56 MB)</span>
+              <code>./tdscript-studio/bin/tdscript-studio</code>
+            </a>
+            <a href="downloads/tdscript-studio-linux-x64-1.1.0.jar" download class="download-card">
+              <span class="title" style="color: #f472b6;">☕ Universal Fat JAR (Java 17+)</span>
+              <span class="meta">Cross-platform bytecode (31 MB)</span>
+              <code>java -jar tdscript-studio*.jar</code>
+            </a>
+            <a href="downloads/tdscript-studio-1.1.0.apk" download class="download-card">
+              <span class="title" style="color: var(--green);">📱 Android Mobile Studio (.apk)</span>
+              <span class="meta">Android 8.0+ (USB-OTG, BLE) (5.5 MB)</span>
+              <code>Direct APK install</code>
+            </a>
+          </div>
+          <div style="text-align: right; margin-top: 0.5rem;">
+            <a href="tdscript/studio.html" style="font-size: 0.9em; font-weight: 600;">Studio Details &amp; Documentation →</a>
+          </div>
+        </div>
+      </section>
+    </div>
+    <div class="footer">
+      &copy; 2026 Anton Mykhailov. All rights reserved. | Halberstadt, Germany | <a href="legal.html" style="color: #94a3b8;">Impressum &amp; Datenschutz</a>
+    </div>
+  </div>
+  <div id="view-de" class="lang-view">
+    <header>
+      <h1>Ingenieur-TUI-Systeme, Programmiersprachen & Spiele</h1>
+      <p>Offizielles Entwicklerportal: Tdroid TUI-Betriebsumgebung & Launcher, integrierte TDScript-Sprache, .tbc-Bytecode-Compiler und Strategiespiele.</p>
+      <nav class="nav-bar">
+        <a href="index.html">🏠 Startseite</a>
+        <a href="unitest.html">📝 UniTest</a>
+        <a href="network-audit.html">🛡️ Network Audit</a>
+        <a href="tdroid.html">📱 Tdroid</a>
+        <a href="tdscript.html" style="background: rgba(56, 189, 248, 0.25); border-color: #38bdf8; color: #fff;">⚡ TDscript</a>
+        <a href="sevens.html">🃏 Siebener & Neuner</a>
+        <a href="tcm.html">☯️ TCM-Kanons</a>
+        <a href="legal.html">⚖️ Impressum & Datenschutz</a>
+      </nav>
+    </header>
+    <div class="container">
+<section class="card" id="tdscript">
+        <h2>⚡ TDscript v1.5.0 (Core 1.1) — Unabhängige Programmiersprache &amp; Offenes Ökosystem <span class="badge badge-accent">Stabiles Release</span></h2>
+        <p>
+          <strong>TDscript</strong> ist eine eigenständige, vollwertige eingebettete Programmiersprache und ein Software-Ökosystem von Anton Mykhailov für <strong>Geräte- und Chip-Orchestrierung</strong>: von I2C/SPI/UART/CAN-Mikrocontroller-Bussen und Modbus-SPS bis hin zu Robotik (ROS 2) und autonomen lokalen KI-Agenten mit 0 KB VRAM Overhead.
+        </p>
+
+        <div class="callout callout-blue" style="margin: 1rem 0;">
+          <strong>Architektonische Unabhängigkeit &amp; Plattformstatus:</strong>
+          <br>TDscript ist <strong>kein internes Plug-in des Tdroid-Launchers</strong>, sondern ein eigenständiger offener Technologie-Stack:
+          <ul style="margin: 0.5rem 0 0.5rem 1.2rem; padding: 0;">
+            <li><strong>Eigenständige plattformübergreifende IDE:</strong> <a href="tdscript/studio.html" style="color:var(--accent); font-weight:600;">TDscript Studio</a> (native Pakete für Ubuntu/Debian, Fedora, Arch/AppImage, portabler Tarball, ausführbares Fat JAR und Android APK mit USB-OTG Bus-Bridges und BLE).</li>
+            <li><strong>Autonome virtuelle Maschine &amp; Compiler:</strong> TDscript Core 1.1 kompiliert Quellcode in deterministischen Bytecode <code>.tbc</code> mit Ed25519-Signaturprüfung und SHA-256-Integritätskontrolle.</li>
+            <li><strong>Einbettbares SDK (TDModules-Bibliothek):</strong> Lässt sich als unabhängige Engine in Java/Kotlin-, Android-, Linux- und ROS 2-Systeme einbinden. Der Tdroid-Launcher ist lediglich ein Client, der diese Laufzeit nutzt.</li>
+            <li><strong>AI-First Agentic Loop:</strong> Integrierte formale GBNF-Grammatik, maschinenlesbare Reparaturzeilen und autonomer Selbstkorrekturzyklus ohne fehlerhafte Import-Halluzinationen.</li>
+          </ul>
+        </div>
+
+        <div class="callout callout-green">
+          <strong>Hierarchie der Sprachversionen:</strong>
+          <br>• <strong>TDscript v1.5.0 / Core 1.1 (Aktueller Industriestandard / Modern AI-First):</strong> Hauptproduktions-Release. Enthält native Hexadezimal-Literale (<code>0x76</code>, <code>0xD0</code>), <code>ByteArray[i]</code>-Indexierung (0..255), Variablen-Interpolation in <code>LString</code> (Verkettung mit <code>+</code> strikt verboten), strikte Methodenprüfung <code>TDS_E106</code>, Hardware-Watchdog <code>WATCHDOG</code>, <code>CapabilityScope</code>-Sandboxing und formale GBNF-Grammatik für lokale LLMs.
+          <br>• <strong>TDscript v1.0.1 / Core 1.0 (Archiviert / Legacy-Stabil):</strong> Frühe Basisversion (2024), aktiv im mobilen Launcher <strong>Tdroid</strong> für vollständige Abwärtskompatibilität (Dezimalregister, Standard-LString ohne Interpolation, vollständiges JSON-Fehlerformat).
+        </div>
+
+        <div style="display: flex; flex-wrap: wrap; gap: 0.75rem; margin: 1.2rem 0;">
+          <a href="tdscript/index.html" class="btn-primary">🌐 TDscript-Ökosystem-Portal</a>
+          <a href="tdscript/ai-language.html" class="btn-secondary" style="border-color: var(--accent);">🤖 Sprache für KI (AI-First)</a>
+          <a href="tdscript/language.html" class="btn-secondary">📖 Sprachspezifikation</a>
+          <a href="tdscript/vocabulary.html" class="btn-secondary" style="border-color: #38bdf8;">🔤 Vokabular (110 Sprachen)</a>
+          <a href="tdscript/grammar.gbnf" target="_blank" class="btn-secondary" style="border-color: #f59e0b; color: #f59e0b;">📐 Formale GBNF-Grammatik</a>
+          <a href="tdscript/examples.html" class="btn-secondary">💡 10 Automatisierungsaufgaben</a>
+          <a href="tdscript/studio.html" class="btn-secondary">📦 TDscript Studio &amp; Downloads</a>
+        </div>
+
+        <!-- LIVE-SYNTAX-BEISPIEL & QUELLEN -->
+        <div style="margin: 1.2rem 0;">
+          <h4 style="color: var(--accent); margin-bottom: 0.5rem;">💻 Live TDscript AI-First Syntax (Geprüfter Code aus dem Benchmark):</h4>
+          <pre><code>// 1. Bosch BME280 Chip-ID über I2C-Bus lesen (0x76, Register 0xD0)
+let chipId = I2C.read(0x76, 0xD0, 1);
+
+// 2. Temperatur aus Modbus-TCP-Halberegister der SPS lesen
+let boilerTemp = PLC.modbusRead("127.0.0.1", 100);
+
+if (boilerTemp > 250) {
+    PLC.modbusWrite("127.0.0.1", 101, 0); // Notabschaltung Pumpe
+    WATCHDOG.emergencyStop();
+} else {
+    WATCHDOG.feed(); // Hardware-Watchdog füttern
+    print("STATUS_OK: BME280=", chipId[0], " Temp=", boilerTemp);
+}</code></pre>
+        </div>
+
+        <div style="background: rgba(30, 41, 59, 0.5); border: 1px solid var(--border); border-radius: 8px; padding: 1rem; margin: 1.2rem 0;">
+          <h4 style="margin-bottom: 0.5rem; color: var(--green);">📂 Open-Source-Materialien, Repositorien &amp; LLM-Datensätze:</h4>
+          <div style="display: flex; flex-wrap: wrap; gap: 0.8rem;">
+            <a href="https://github.com/fido2465724100-creator/my-developer-site" target="_blank" rel="noopener noreferrer" class="btn" style="background:#1e293b; color:var(--accent); border:1px solid var(--accent); font-size:0.88rem; padding:0.4rem 0.8rem; border-radius:6px; text-decoration:none;">
+              🐙 GitHub-Repository
+            </a>
+            <a href="tdscript/grammar.gbnf" target="_blank" class="btn" style="background:#1e293b; color:#f59e0b; border:1px solid #f59e0b; font-size:0.88rem; padding:0.4rem 0.8rem; border-radius:6px; text-decoration:none;">
+              📐 Formale GBNF-Grammatik (grammar.gbnf)
+            </a>
+            <a href="tdscript/tdscript-api.json" target="_blank" class="btn" style="background:#1e293b; color:#38bdf8; border:1px solid #38bdf8; font-size:0.88rem; padding:0.4rem 0.8rem; border-radius:6px; text-decoration:none;">
+              🤖 Maschinen-API-Spezifikation (tdscript-api.json)
+            </a>
+            <a href="tdscript/tdscript-errors.json" target="_blank" class="btn" style="background:#1e293b; color:#ef4444; border:1px solid #ef4444; font-size:0.88rem; padding:0.4rem 0.8rem; border-radius:6px; text-decoration:none;">
+              ⚠️ Fehlerkatalog (tdscript-errors.json)
+            </a>
+            <a href="tdscript/tdscript-capabilities.json" target="_blank" class="btn" style="background:#1e293b; color:#34d399; border:1px solid #34d399; font-size:0.88rem; padding:0.4rem 0.8rem; border-radius:6px; text-decoration:none;">
+              🛡️ CapabilityScope-Spezifikation (tdscript-capabilities.json)
+            </a>
+            <a href="tdscript/examples.txt" target="_blank" class="btn" style="background:#1e293b; color:#38bdf8; border:1px solid #38bdf8; font-size:0.88rem; padding:0.4rem 0.8rem; border-radius:6px; text-decoration:none;">
+              📄 Plain-Text 10 Aufgaben Datensatz (examples.txt)
+            </a>
+            <a href="tdscript/tasks.json" target="_blank" class="btn" style="background:#1e293b; color:#34d399; border:1px solid #34d399; font-size:0.88rem; padding:0.4rem 0.8rem; border-radius:6px; text-decoration:none;">
+              🤖 JSON-Datensatz für KI (tasks.json)
+            </a>
+            <a href="llms-full.txt" target="_blank" class="btn" style="background:#1e293b; color:#cbd5e1; border:1px solid #334155; font-size:0.88rem; padding:0.4rem 0.8rem; border-radius:6px; text-decoration:none;">
+              🧠 Vollständiger Kontext (llms-full.txt)
+            </a>
+          </div>
+        </div>
+
+        <div style="background: rgba(56, 189, 248, 0.08); border: 1px solid rgba(56, 189, 248, 0.3); border-radius: 8px; padding: 1.25rem; margin: 1.5rem 0;">
+          <h4 style="color: var(--accent); margin-bottom: 0.75rem; display: flex; align-items: center; gap: 8px;">
+            <span>📦</span> TDscript Studio v1.1.0 für Linux &amp; Android herunterladen
+          </h4>
+          <div class="download-grid">
+            <a href="downloads/tdscript-studio_1.1.0-1_amd64.deb" download class="download-card">
+              <span class="title" style="color: var(--accent);">🐧 Ubuntu / Debian / Mint (.deb)</span>
+              <span class="meta">DEB-Paket (47 MB)</span>
+              <code>sudo dpkg -i tdscript-studio*.deb</code>
+            </a>
+            <a href="downloads/tdscript-studio-1.1.0-1.x86_64.rpm" download class="download-card">
+              <span class="title" style="color: var(--amber);">🎩 Fedora / RHEL / openSUSE (.rpm)</span>
+              <span class="meta">RPM-Paket (47 MB)</span>
+              <code>sudo rpm -i tdscript-studio*.rpm</code>
+            </a>
+            <a href="downloads/tdscript-studio-1.1.0-x86_64.AppImage" download class="download-card">
+              <span class="title" style="color: var(--green);">🚀 Universal AppImage (Alle Linux)</span>
+              <span class="meta">Einzelne Binärdatei (54 MB)</span>
+              <code>chmod +x *.AppImage &amp;&amp; ./*.AppImage</code>
+            </a>
+            <a href="downloads/tdscript-studio-1.1.0.apk" download class="download-card">
+              <span class="title" style="color: var(--green);">📱 Android Mobile Studio (.apk)</span>
+              <span class="meta">Android 8.0+ (USB-OTG, BLE) (5.5 MB)</span>
+              <code>Direkte APK-Installation</code>
+            </a>
+          </div>
+        </div>
+      </section>
+    </div>
+    <div class="footer">
+      &copy; 2026 Anton Mykhailov. Alle Rechte vorbehalten. | Halberstadt, Deutschland | <a href="legal.html" style="color: #94a3b8;">Impressum &amp; Datenschutz</a>
+    </div>
+  </div>
+  <div id="view-uk" class="lang-view">
+    <header>
+      <h1>Інженерні TUI-системи, Мови програмування & Ігри</h1>
+      <p>Офіційний портал розробника: текстове операційне середовище Tdroid, вбудована мова TDScript, компілятор байткоду .tbc та настільні ігри.</p>
+      <nav class="nav-bar">
+        <a href="index.html">🏠 Головна</a>
+        <a href="unitest.html">📝 UniTest</a>
+        <a href="network-audit.html">🛡️ Network Audit</a>
+        <a href="tdroid.html">📱 Tdroid</a>
+        <a href="tdscript.html" style="background: rgba(56, 189, 248, 0.25); border-color: #38bdf8; color: #fff;">⚡ TDscript</a>
+        <a href="sevens.html">🃏 Сімки та Дев'ятки</a>
+        <a href="tcm.html">☯️ Канони ТКМ</a>
+        <a href="legal.html">⚖️ Impressum & Datenschutz</a>
+      </nav>
+    </header>
+    <div class="container">
+<section class="card" id="tdscript">
+        <h2>⚡ TDscript v1.5.0 (Core 1.1) — Незалежна мова програмування та відкрита екосистема <span class="badge badge-accent">Стабільний реліз</span></h2>
+        <p>
+          <strong>TDscript</strong> — це самостійна, повнофункціональна вбудована мова програмування та відкрита програмна екосистема від Антона Михайлова. Вона спроектована як <strong>універсальний шар оркестрації апаратури та мікросхем (Device &amp; Chip Orchestration)</strong>: від фізичних шин (I2C, SPI, UART, CAN) та промислових ПЛК (Modbus TCP/RTU) до робототехніки (ROS 2) та автономних локальних ШІ-агентів з 0 КБ VRAM оверхедом.
+        </p>
+
+        <div class="callout callout-blue" style="margin: 1rem 0;">
+          <strong>Архітектурна незалежність та статус платформи:</strong>
+          <br>TDscript <strong>не є внутрішньою надбудовою одного лише лаунчера Tdroid</strong>. Це повністю автономний відкритий технологічний стек:
+          <ul style="margin: 0.5rem 0 0.5rem 1.2rem; padding: 0;">
+            <li><strong>Власна кросплатформна IDE:</strong> <a href="tdscript/studio.html" style="color:var(--accent); font-weight:600;">TDscript Studio</a> (готові пакунки для Ubuntu/Debian, Fedora, Arch/AppImage, портативний архів, Fat JAR та Android APK з підтримкою USB-OTG шинних адаптерів та Bluetooth LE).</li>
+            <li><strong>Автономна віртуальна машина та компілятор:</strong> TDscript Core 1.1 транслює код у детермінований байткод <code>.tbc</code> з перевіркою цифрових підписів Ed25519 та хешів SHA-256.</li>
+            <li><strong>Вбудований SDK (бібліотека TDModules):</strong> підключається як незалежний рушій у сторонні системи на Java/Kotlin, Android, Linux та ROS 2. Лаунчер Tdroid — лише один з клієнтів, що використовує цей рантайм.</li>
+            <li><strong>AI-First агентний цикл:</strong> вбудована формальна GBNF-граматика, машиночитні компактні помилки та замкнений цикл самовідновлення коду (Agentic Loop) без галюцинацій імпортів.</li>
+          </ul>
+        </div>
+
+        <div class="callout callout-green">
+          <strong>Ієрархія версій мови:</strong>
+          <br>• <strong>TDscript v1.5.0 / Core 1.1 (Поточний промисловий стандарт / Modern AI-First):</strong> головний робочий реліз. Включає нативні шістнадцяткові літерали (<code>0x76</code>, <code>0xD0</code>), індексацію <code>ByteArray[i]</code> (0..255), інтерполяцію змінних в <code>LString</code> (заборона конкатенації через <code>+</code>), строгу перевірку методів <code>TDS_E106</code>, сторожовий таймер <code>WATCHDOG</code>, пісочницю <code>CapabilityScope</code> та формальну GBNF-граматику для LLM.
+          <br>• <strong>TDscript v1.0.1 / Core 1.0 (Архівна / Legacy Stable):</strong> рання базова редакція 2024 року, збережена для 100% сумісності старих скриптів у мобільному лаунчері <strong>Tdroid</strong> (десяткові адреси регістрів, базовий LString без інтерполяції, повний JSON діагностик).
+        </div>
+
+        <div style="display: flex; flex-wrap: wrap; gap: 0.75rem; margin: 1.2rem 0;">
+          <a href="tdscript/index.html" class="btn-primary">🌐 Портал екосистеми TDscript</a>
+          <a href="tdscript/ai-language.html" class="btn-secondary" style="border-color: var(--accent);">🤖 Мова для ШІ (AI-First)</a>
+          <a href="tdscript/language.html" class="btn-secondary">📖 Специфікація мови</a>
+          <a href="tdscript/vocabulary.html" class="btn-secondary" style="border-color: #38bdf8;">🔤 Лексика (110 мов)</a>
+          <a href="tdscript/grammar.gbnf" target="_blank" class="btn-secondary" style="border-color: #f59e0b; color: #f59e0b;">📐 Формальна GBNF-граматика</a>
+          <a href="tdscript/examples.html" class="btn-secondary">💡 10 завдань автоматизації</a>
+          <a href="tdscript/studio.html" class="btn-secondary">📦 TDscript Studio &amp; Завантаження</a>
+        </div>
+
+        <!-- ЖИВИЙ ПРИКЛАД СИНТАКСИСУ ТА ВІДКРИТІ РЕСУРСИ -->
+        <div style="margin: 1.2rem 0;">
+          <h4 style="color: var(--accent); margin-bottom: 0.5rem;">💻 Живий синтаксис TDscript AI-First (реальний код з бенчмарка):</h4>
+          <pre><code>// 1. Опитування датчика Bosch BME280 по шині I2C (0x76, регістр 0xD0)
+let chipId = I2C.read(0x76, 0xD0, 1);
+
+// 2. Зчитування температури з Modbus TCP регістра контролера
+let boilerTemp = PLC.modbusRead("127.0.0.1", 100);
+
+if (boilerTemp > 250) {
+    PLC.modbusWrite("127.0.0.1", 101, 0); // Аварійне вимкнення насоса
+    WATCHDOG.emergencyStop();
+} else {
+    WATCHDOG.feed(); // Підживлення апаратного сторожа
+    print("STATUS_OK: BME280=", chipId[0], " Temp=", boilerTemp);
+}</code></pre>
+        </div>
+
+        <div style="background: rgba(30, 41, 59, 0.5); border: 1px solid var(--border); border-radius: 8px; padding: 1rem; margin: 1.2rem 0;">
+          <h4 style="margin-bottom: 0.5rem; color: var(--green);">📂 Відкриті матеріали, репозиторії та датасети для LLM:</h4>
+          <div style="display: flex; flex-wrap: wrap; gap: 0.8rem;">
+            <a href="https://github.com/fido2465724100-creator/my-developer-site" target="_blank" rel="noopener noreferrer" class="btn" style="background:#1e293b; color:var(--accent); border:1px solid var(--accent); font-size:0.88rem; padding:0.4rem 0.8rem; border-radius:6px; text-decoration:none;">
+              🐙 Сирцевий код на GitHub
+            </a>
+            <a href="tdscript/grammar.gbnf" target="_blank" class="btn" style="background:#1e293b; color:#f59e0b; border:1px solid #f59e0b; font-size:0.88rem; padding:0.4rem 0.8rem; border-radius:6px; text-decoration:none;">
+              📐 Формальна граматика GBNF (grammar.gbnf)
+            </a>
+            <a href="tdscript/tdscript-keywords-109.json" target="_blank" class="btn" style="background:#1e293b; color:#38bdf8; border:1px solid #38bdf8; font-size:0.88rem; padding:0.4rem 0.8rem; border-radius:6px; text-decoration:none;">
+              🔤 Словник 110 мов (tdscript-keywords-109.json)
+            </a>
+            <a href="tdscript/tdscript-api.json" target="_blank" class="btn" style="background:#1e293b; color:#38bdf8; border:1px solid #38bdf8; font-size:0.88rem; padding:0.4rem 0.8rem; border-radius:6px; text-decoration:none;">
+              🤖 Специфікація API (tdscript-api.json)
+            </a>
+            <a href="tdscript/tdscript-errors.json" target="_blank" class="btn" style="background:#1e293b; color:#ef4444; border:1px solid #ef4444; font-size:0.88rem; padding:0.4rem 0.8rem; border-radius:6px; text-decoration:none;">
+              ⚠️ Реєстр помилок (tdscript-errors.json)
+            </a>
+            <a href="tdscript/tdscript-capabilities.json" target="_blank" class="btn" style="background:#1e293b; color:#34d399; border:1px solid #34d399; font-size:0.88rem; padding:0.4rem 0.8rem; border-radius:6px; text-decoration:none;">
+              🛡️ Пісочниця прав (tdscript-capabilities.json)
+            </a>
+            <a href="tdscript/examples.txt" target="_blank" class="btn" style="background:#1e293b; color:#38bdf8; border:1px solid #38bdf8; font-size:0.88rem; padding:0.4rem 0.8rem; border-radius:6px; text-decoration:none;">
+              📄 Plain-Text датасет 10 задач (examples.txt)
+            </a>
+            <a href="tdscript/tasks.json" target="_blank" class="btn" style="background:#1e293b; color:#34d399; border:1px solid #34d399; font-size:0.88rem; padding:0.4rem 0.8rem; border-radius:6px; text-decoration:none;">
+              🤖 JSON датасет для ШІ (tasks.json)
+            </a>
+            <a href="llms-full.txt" target="_blank" class="btn" style="background:#1e293b; color:#cbd5e1; border:1px solid #334155; font-size:0.88rem; padding:0.4rem 0.8rem; border-radius:6px; text-decoration:none;">
+              🧠 Повний контекст специфікації (llms-full.txt)
+            </a>
+          </div>
+        </div>
+
+        <div style="background: rgba(56, 189, 248, 0.08); border: 1px solid rgba(56, 189, 248, 0.3); border-radius: 8px; padding: 1.25rem; margin: 1.5rem 0;">
+          <h4 style="color: var(--accent); margin-bottom: 0.75rem; display: flex; align-items: center; gap: 8px;">
+            <span>📦</span> Завантажити TDscript Studio v1.1.0 для Linux &amp; Android
+          </h4>
+          <div class="download-grid">
+            <a href="downloads/tdscript-studio_1.1.0-1_amd64.deb" download class="download-card">
+              <span class="title" style="color: var(--accent);">🐧 Ubuntu / Debian / Mint (.deb)</span>
+              <span class="meta">DEB пакунок (47 МБ)</span>
+              <code>sudo dpkg -i tdscript-studio*.deb</code>
+            </a>
+            <a href="downloads/tdscript-studio-1.1.0-1.x86_64.rpm" download class="download-card">
+              <span class="title" style="color: var(--amber);">🎩 Fedora / RHEL / openSUSE (.rpm)</span>
+              <span class="meta">RPM пакунок (47 МБ)</span>
+              <code>sudo rpm -i tdscript-studio*.rpm</code>
+            </a>
+            <a href="downloads/tdscript-studio-1.1.0-x86_64.AppImage" download class="download-card">
+              <span class="title" style="color: var(--green);">🚀 Universal AppImage (Всі Linux)</span>
+              <span class="meta">Один файл без встановлення (54 МБ)</span>
+              <code>chmod +x *.AppImage &amp;&amp; ./*.AppImage</code>
+            </a>
+            <a href="downloads/tdscript-studio-1.1.0.apk" download class="download-card">
+              <span class="title" style="color: var(--green);">📱 Android Mobile Studio (.apk)</span>
+              <span class="meta">Android 8.0+ (USB-OTG, BLE) (5.5 МБ)</span>
+              <code>Встановлення APK</code>
+            </a>
+          </div>
+        </div>
+      </section>
+    </div>
+    <div class="footer">
+      &copy; 2026 Anton Mykhailov. Всі права захищені. | Гальберштадт, Німеччина | <a href="legal.html" style="color: #94a3b8;">Impressum &amp; Datenschutz</a>
+    </div>
+  </div>
+
+  <script src="js/site.js"></script>
+</body>
+</html>

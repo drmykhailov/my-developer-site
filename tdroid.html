@@ -1,0 +1,420 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta name="google-site-verification" content="google4e4f37c09313d2cf" />
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Tdroid — Text-based TUI Launcher | Anton Mykhailov</title>
+  <meta name="description" content="Official developer portal of Anton Mykhailov: Tdroid TUI launcher, TDscript cross-platform language & device orchestration platform, bytecode VM, and games." />
+  <meta property="og:title" content="Anton Mykhailov — Systems & TUI Development" />
+  <meta property="og:description" content="Tdroid Android TUI environment, TDscript cross-platform language & orchestration platform, Sevens & Nines games." />
+  <meta property="og:url" content="https://fido2465724100-creator.github.io/my-developer-site/" />
+  <meta property="og:type" content="website" />
+  <link rel="help" type="text/plain" href="llms.txt" title="LLM context file" />
+  <link rel="help" type="text/plain" href="llms-full.txt" title="Full LLM technical specification" />
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+  <div class="top-bar">
+    <div class="logo">⚡ Anton Mykhailov — Systems & TUI Development</div>
+    <div class="lang-switcher">
+      <button class="lang-btn active" id="btn-ru" onclick="setLang('ru')">RU</button>
+      <button class="lang-btn" id="btn-en" onclick="setLang('en')">EN</button>
+      <button class="lang-btn" id="btn-de" onclick="setLang('de')">DE</button>
+      <button class="lang-btn" id="btn-uk" onclick="setLang('uk')">UK</button>
+    </div>
+  </div>
+
+  <div id="view-ru" class="lang-view active">
+    <header>
+      <h1>Инженерные TUI-системы, Языки программирования & Игры</h1>
+      <p>Официальный портал разработчика: операционная текстовая среда Tdroid, встроенный язык TDScript, компилятор байткода .tbc и настольные игры.</p>
+      <nav class="nav-bar">
+        <a href="index.html">🏠 Главная</a>
+        <a href="unitest.html">📝 UniTest</a>
+        <a href="network-audit.html">🛡️ Network Audit</a>
+        <a href="tdroid.html" style="background: rgba(56, 189, 248, 0.25); border-color: #38bdf8; color: #fff;">📱 Tdroid</a>
+        <a href="tdscript.html">⚡ TDscript</a>
+        <a href="sevens.html">🃏 Семёрки и Девятки</a>
+        <a href="tcm.html">☯️ Каноны ТКМ</a>
+        <a href="legal.html">⚖️ Impressum & Datenschutz</a>
+      </nav>
+    </header>
+    <div class="container">
+<section class="card" id="tdroid">
+        <h2>📱 Tdroid — Текстовый ретро-лаунчер для Android <span class="badge badge-green">v1.0.8 • 3.1–3.4 МБ</span></h2>
+        <p>
+          <strong>Tdroid</strong> — это сверхлегкий текстовый ретро-лаунчер для Android в стиле Turbo Vision / DOS / VT100, созданный Антоном Михайловым. Он спроектирован на монохромном TUI-движке с нулевыми тяжелыми графическими библиотеками (0 KB VRAM) и рекордным потреблением памяти: всего <strong>9–25 МБ ОЗУ</strong> (в 15–20 раз меньше обычных графических оболочек). Превращает смартфон в быстрый рабочий терминал инженера, системного администратора и любителя цифрового минимализма.
+        </p>
+
+        <!-- Сравнение редакций Free и Pro -->
+        <h3 style="margin-top: 1.8rem;">📦 Редакции приложения: Free и Pro</h3>
+        <div class="feature-grid">
+          <div class="feature-box">
+            <h4>📱 TextDroid Free <span class="badge badge-green">Бесплатно • 3.1 МБ</span></h4>
+            <p style="margin-bottom:0.6rem; color:var(--text-muted);">Идеально для повседневного использования без цифрового шума:</p>
+            <ul>
+              <li><strong>Минималистичный текстовый интерфейс</strong>: нулевая нагрузка на GPU (0 KB VRAM).</li>
+              <li><strong>Мгновенный запуск приложений</strong>: быстрый поиск и чистый алфавитный каталог.</li>
+              <li><strong>Псевдографика и значки</strong>: 60+ символов для аккуратного оформления.</li>
+              <li><strong>Виджеты первой необходимости</strong>: часы, уровень заряда, системный монитор, базовые заметки.</li>
+              <li><strong>100% On-Device приватность</strong>: без рекламы, аналитики и сетевых трекеров.</li>
+            </ul>
+          </div>
+          <div class="feature-box" style="border: 1px solid var(--accent);">
+            <h4>💎 Tdroid Pro <span class="badge">Полная версия</span></h4>
+            <p style="margin-bottom:0.6rem; color:var(--text-muted);">Расширенный лаунчер и среда для инженеров:</p>
+            <ul>
+              <li><strong>Искусственный интеллект и LLM (3 режима свободы)</strong>:
+                <br>• <em>Встроенный быстрый ИИ</em>: мгновенные ответы и генерация тестов «из коробки» без ключей.
+                <br>• <em>Свои API-ключи</em>: прямое подключение Google Gemini, OpenAI ChatGPT, Claude, DeepSeek, OpenRouter.
+                <br>• <em>Локальные LLM (100% приватность)</em>: подключение к домашнему серверу Ollama или LM Studio по Wi-Fi без выхода в интернет.</li>
+              <li><strong>Двухпанельный Т-Командер (T-Commander)</strong>: файловый менеджер (память телефона, SD-карты, USB-OTG, FTP и WebDAV).</li>
+              <li><strong>Интеграция с TDscript</strong>: запуск скриптов классического ядра TDscript v1.0.1 (Legacy) непосредственно из терминала лаунчера (для полноценной разработки создана отдельная IDE <a href="#tdscript">TDscript Studio</a>).</li>
+              <li><strong>Компиляция и экспорт</strong>: сборка автономных APK, Linux-пакетов (.sh/.desktop), Windows (.bat) и байткода .tbc.</li>
+              <li><strong>Аппаратный доступ</strong>: GPS, камера, фонарик, синтез речи TTS, датчики движения, SQLite.</li>
+              <li><strong>Сетевой стек SecOps</strong>: сканер портов, ping, аудит Wi-Fi, прямое управление Modbus TCP и UDP.</li>
+              <li><strong>Пакет TUI-игр</strong>: 14 встроенных терминальных классических игр (Тетрис, Змейка, Сапер, Сокобан, Шахматы и др.).</li>
+            </ul>
+          </div>
+        </div>
+
+        <h3 style="margin-top: 2rem;">📸 Галерея интерфейса Tdroid Pro</h3>
+        <div class="gallery">
+          <div class="gallery-item">
+            <img src="screenshots/tdroid_home.png" alt="Рабочий стол Tdroid Pro">
+            <span>Главный экран (Turbo Vision)</span>
+          </div>
+          <div class="gallery-item">
+            <img src="screenshots/tdroid_desktop_editor.png" alt="Конструктор рабочего стола">
+            <span>Конструктор рабочего стола & Меню</span>
+          </div>
+          <div class="gallery-item">
+            <img src="screenshots/tdroid_apps.png" alt="Каталог приложений без приставок">
+            <span>Чистый каталог приложений [⚙]</span>
+          </div>
+          <div class="gallery-item">
+            <img src="screenshots/tdroid_clipboard.png" alt="Менеджер буфера обмена">
+            <span>Менеджер буфера обмена с историей</span>
+          </div>
+        </div>
+
+        <!-- БЛОК ЗАГРУЗКИ ДЛЯ СТАРЫХ УСТРОЙСТВ ANDROID 5-6 -->
+        <div id="legacy-download" style="margin-top: 2.2rem; background: rgba(0, 255, 65, 0.05); border: 2px solid var(--green); padding: 22px; border-radius: 10px;">
+          <h3 style="margin-top:0; color: var(--green);">📱 Tdroid Pro Legacy — Версия для старых смартфонов (Android 5.0 – 6.0+)</h3>
+          <p>Вторая жизнь для старых, медленных и архивных телефонов. Благодаря архитектуре без тяжелых графических библиотек Tdroid потребляет всего <strong>15–25 МБ ОЗУ</strong> и плавно работает даже на старых одно- и двухъядерных процессорах MediaTek и Snapdragon без нагрева и подтормаживаний.</p>
+          <p style="background: rgba(52, 211, 153, 0.12); border-left: 4px solid var(--green); padding: 10px 14px; margin: 12px 0; border-radius: 4px; font-size: 0.98em;">
+            🧠 <strong>Нейросети и искусственный интеллект на старых устройствах:</strong> Большинство современных приложений с ИИ требуют новейшие версии Android и мощное железо. Благодаря Tdroid владельцы раритетных смартфонов наконец-то получают <strong>полноценный доступ к современным LLM (нейросетям)</strong> — встроенный ИИ-чат и быстрые команды работают даже на устройствах десятилетней давности без устаревших ограничений веб-браузеров!
+          </p>
+          <ul style="margin: 10px 0 15px 20px;">
+            <li><strong>Искусственный интеллект (LLM):</strong> Интегрированный ИИ-чат и команда <code>ai &lt;вопрос&gt;</code> прямо из терминала на смартфонах с Android 5.0+.</li>
+            <li><strong>Все включено:</strong> Двухпанельный Т-Командер (T-Commander с поддержкой SD-карт, FTP, WebDAV), Заметки, Ридер TXT, Задачи, Оффлайн калькулятор, IDE TDScript и 14 TUI-игр.</li>
+            <li><strong>Полная автономность:</strong> Работает 100% оффлайн без Google Play Services и сервисов Google.</li>
+            <li><strong>Максимальное энергосбережение:</strong> Монохромный чёрный фон экономит до 40% батареи.</li>
+            <li><strong>Совместимость:</strong> Android 5.0–5.1 Lollipop / Android 6.0 Marshmallow и новее (API 21+).</li>
+          </ul>
+          <div style="text-align: center; margin: 25px 0 15px 0;">
+            <a href="downloads/Tdroid-Pro-Legacy.apk" download style="display: inline-block; background: #34d399; color: #000; font-weight: bold; padding: 14px 30px; border-radius: 6px; text-decoration: none; font-size: 1.15em; box-shadow: 0 4px 15px rgba(52,211,153,0.35);">
+              ⬇️ Скачать Tdroid Pro APK для Android 5–6 (~3.4 МБ)
+            </a>
+          </div>
+
+          <h4 style="margin-top: 1.5rem; color: #f3f4f6;">📖 Инструкция по установке на старый смартфон:</h4>
+          <ol style="margin-left: 20px; line-height: 1.8;">
+            <li>Нажмите зеленую кнопку <strong>«Скачать Tdroid Pro APK для Android 5–6»</strong> выше прямо со смартфона (или скачайте на ПК и скопируйте в телефон через USB).</li>
+            <li>Откройте встроенный «Проводник» / «Файлы» на телефоне и перейдите в папку <strong>Download</strong> (Загрузки).</li>
+            <li>Нажмите на загруженный файл <code>Tdroid-Pro-Legacy.apk</code>.</li>
+            <li>Если система предупредит об установке: нажмите <em>«Настройки»</em> → активируйте <em>«Неизвестные источники»</em> (Разрешить установку приложений не из Play Market).</li>
+            <li>Нажмите <strong>«Установить»</strong>. После установки нажмите кнопку «Домой» и выберите Tdroid в качестве основного лаунчера <em>«Всегда»</em>.</li>
+          </ol>
+        </div>
+      </section>
+    </div>
+    <div class="footer">
+      &copy; 2026 Anton Mykhailov. Все права защищены. | Гальберштадт, Германия | <a href="legal.html" style="color: #94a3b8;">Impressum &amp; Datenschutz</a>
+    </div>
+  </div>
+  <div id="view-en" class="lang-view">
+    <header>
+      <h1>Engineering TUI Systems, Programming Languages & Games</h1>
+      <p>Official developer portal: Tdroid text-based OS & launcher, embedded TDScript language, .tbc bytecode compiler, and desktop strategy card games.</p>
+      <nav class="nav-bar">
+        <a href="index.html">🏠 Home</a>
+        <a href="unitest.html">📝 UniTest</a>
+        <a href="network-audit.html">🛡️ Network Audit</a>
+        <a href="tdroid.html" style="background: rgba(56, 189, 248, 0.25); border-color: #38bdf8; color: #fff;">📱 Tdroid</a>
+        <a href="tdscript.html">⚡ TDscript</a>
+        <a href="sevens.html">🃏 Sevens & Nines</a>
+        <a href="tcm.html">☯️ TCM Canons</a>
+        <a href="legal.html">⚖️ Legal & Privacy</a>
+      </nav>
+    </header>
+    <div class="container">
+<section class="card" id="tdroid-free">
+        <h2>📱 TextDroid Free — Lightweight Retro Launcher <span class="badge badge-green">Free • 3.1 MB</span></h2>
+        <p>
+          TextDroid Free is a completely free, distraction-free edition of our text launcher built for daily use. Designed to eliminate digital noise, maximize smartphone battery life, and deliver an instantaneous, ad-free mobile experience.
+        </p>
+
+        <div class="feature-grid">
+          <div class="feature-box">
+            <h4>⚡ Included in Free Edition</h4>
+            <ul>
+              <li><strong>Minimalist text interface</strong>: zero GPU load (0 KB VRAM consumption).</li>
+              <li><strong>Instant application launcher</strong>: lightning-fast search and alphabetical app drawer.</li>
+              <li><strong>Custom ASCII & Unicode icons</strong>: clean presentation without graphical clutter.</li>
+              <li><strong>Essential widgets</strong>: precision clock, battery percentage monitor, fast scratchpad notes.</li>
+              <li><strong>100% Privacy</strong>: zero analytics, zero ads, zero background network calls.</li>
+            </ul>
+          </div>
+          <div class="feature-box">
+            <h4>🔒 Exclusive Tdroid Pro Capabilities</h4>
+            <p style="margin-bottom:0.6rem; color:var(--text-muted);">Features available exclusively in the commercial Pro edition:</p>
+            <ul>
+              <li><strong>TDscript CLI Integration</strong>: Execute automation scripts via the embedded TDscript v1.0.1 (Legacy) engine directly from the terminal console. (For comprehensive development, use the standalone <a href="#tdscript">TDscript Studio IDE</a>).</li>
+              <li><strong>Full Android Hardware API access</strong>: GPS, Text-to-Speech (TTS), camera flash, sensors, vibration.</li>
+              <li><strong>Relational SQLite Database</strong>: store persistent structured tables with native SQL queries.</li>
+              <li><strong>SecOps Network Toolkit</strong>: active port scanner, network ping, Wi-Fi auditing tools.</li>
+              <li><strong>Industrial Automation Protocols</strong>: SCADA Modbus/TCP, Cisco network sockets, raw UDP datagrams.</li>
+              <li><strong>Advanced IDE Tools</strong>: .tbc bytecode compilation, syntax minifier/obfuscator, and author license verification.</li>
+            </ul>
+          </div>
+        </div>
+      </section>
+<section class="card" id="tdroid">
+        <h2>📟 Tdroid Pro — Text-based TUI OS & Launcher for Android <span class="badge badge-green">v1.0.8 • 3.1–3.4 MB</span></h2>
+        <p>
+          Tdroid Pro is a retro-console operating environment and launcher for Android inspired by Turbo Vision / DOS / VT100 terminals. Weighing only 3.1 MB with an ultra-low 9-15 MB RAM footprint (15-20x less than conventional graphic launchers), it turns any Android phone into a high-efficiency terminal for developers, sysadmins, and tech enthusiasts.
+        </p>
+
+        <div class="feature-grid">
+          <div class="feature-box">
+            <h4>🎨 Clean UI & Deep Personalization</h4>
+            <p>
+              Clean app drawer with zero awkward prefixes. Freely assign custom pseudographic and Unicode icons (60+ presets), configure the 3x3 desktop grid, quick-access dock, and adjust symbol scale (0.85x - 1.5x).
+            </p>
+          </div>
+          <div class="feature-box">
+            <h4>🛠️ Engineer Utility Suite</h4>
+            <p>
+              Dual-panel T-Commander file manager, clipboard history manager with quick paste, SecOps network diagnostic tools (Ping, Port Scan, SSL, Wi-Fi), embedded AI terminal, TXT reader, and round smartwatch display calibration.
+            </p>
+          </div>
+        </div>
+
+        <h3>Tdroid Pro Interface Screenshots</h3>
+        <div class="gallery">
+          <div class="gallery-item">
+            <img src="screenshots/tdroid_home.png" alt="Tdroid Pro Home Screen">
+            <span>Home Desktop (Turbo Vision)</span>
+          </div>
+          <div class="gallery-item">
+            <img src="screenshots/tdroid_desktop_editor.png" alt="Desktop Builder">
+            <span>Desktop Builder & Actions Menu</span>
+          </div>
+          <div class="gallery-item">
+            <img src="screenshots/tdroid_apps.png" alt="Clean App Drawer">
+            <span>Clean App Drawer [⚙]</span>
+          </div>
+          <div class="gallery-item">
+            <img src="screenshots/tdroid_clipboard.png" alt="Clipboard Manager">
+            <span>Clipboard History Manager</span>
+          </div>
+        </div>
+      </section>
+    </div>
+    <div class="footer">
+      &copy; 2026 Anton Mykhailov. All rights reserved. | Halberstadt, Germany | <a href="legal.html" style="color: #94a3b8;">Impressum &amp; Datenschutz</a>
+    </div>
+  </div>
+  <div id="view-de" class="lang-view">
+    <header>
+      <h1>Ingenieur-TUI-Systeme, Programmiersprachen & Spiele</h1>
+      <p>Offizielles Entwicklerportal: Tdroid TUI-Betriebsumgebung & Launcher, integrierte TDScript-Sprache, .tbc-Bytecode-Compiler und Strategiespiele.</p>
+      <nav class="nav-bar">
+        <a href="index.html">🏠 Startseite</a>
+        <a href="unitest.html">📝 UniTest</a>
+        <a href="network-audit.html">🛡️ Network Audit</a>
+        <a href="tdroid.html" style="background: rgba(56, 189, 248, 0.25); border-color: #38bdf8; color: #fff;">📱 Tdroid</a>
+        <a href="tdscript.html">⚡ TDscript</a>
+        <a href="sevens.html">🃏 Siebener & Neuner</a>
+        <a href="tcm.html">☯️ TCM-Kanons</a>
+        <a href="legal.html">⚖️ Impressum & Datenschutz</a>
+      </nav>
+    </header>
+    <div class="container">
+<section class="card" id="tdroid-free">
+        <h2>📱 TextDroid Free — Schlanker Retro-Launcher <span class="badge badge-green">Kostenlos • 3.1 MB</span></h2>
+        <p>
+          TextDroid Free ist eine vollkommen kostenlose, auf das Wesentliche reduzierte Edition unseres textbasierten Launchers für den Alltag. Entwickelt, um digitale Reizüberflutung zu minimieren, den Akku zu schonen und sofortige Reaktionszeiten ohne Werbung zu liefern.
+        </p>
+
+        <div class="feature-grid">
+          <div class="feature-box">
+            <h4>⚡ Enthalten in der Free-Edition</h4>
+            <ul>
+              <li><strong>Minimalistische Benutzeroberfläche</strong>: Null VRAM-Belastung (0 KB GPU-Speicher).</li>
+              <li><strong>Sofortiger App-Start</strong>: Blitzschnelle Suche und alphabetische Anwendungsliste.</li>
+              <li><strong>Pseudografik- & Unicode-Symbole</strong>: Übersichtliches Design ohne grafischen Ballast.</li>
+              <li><strong>Wesentliche Widgets</strong>: Präzise Uhr, Akkuanzeige in Prozent, Schnellnotizen.</li>
+              <li><strong>100% Privatsphäre</strong>: Keine Analysen, keine Werbung, keine Hintergrundverbindungen.</li>
+            </ul>
+          </div>
+          <div class="feature-box">
+            <h4>🔒 Exklusive Funktionen in Tdroid Pro</h4>
+            <p style="margin-bottom:0.6rem; color:var(--text-muted);">Funktionen exklusiv in der kommerziellen Pro-Edition:</p>
+            <ul>
+              <li><strong>TDscript CLI-Integration</strong>: Ausführung von Automatisierungsskripten über die integrierte TDscript v1.0.1 (Legacy)-Engine direkt im Terminal (zur vollständigen Entwicklung steht die separate <a href="#tdscript">TDscript Studio IDE</a> bereit).</li>
+              <li><strong>Voller Zugriff auf Android-Hardware</strong>: GPS, Sprachausgabe (TTS), Kamera-Blitzlicht, Sensoren, Vibration.</li>
+              <li><strong>Relationale SQLite-Datenbank</strong>: Lokale strukturierte Datenspeicherung mit nativen SQL-Abfragen.</li>
+              <li><strong>SecOps-Netzwerkwerkzeuge</strong>: Portscanner, Ping-Dienstprogramme, WLAN-Auditing.</li>
+              <li><strong>Industrieprotokolle</strong>: SCADA Modbus/TCP, Cisco-Netzwerksockets, direkte UDP-Datagramme.</li>
+              <li><strong>Erweiterte IDE-Tools</strong>: .tbc-Bytecode-Kompilierung, Code-Verschleierung und Autoren-Lizenzierung.</li>
+            </ul>
+          </div>
+        </div>
+      </section>
+<section class="card" id="tdroid">
+        <h2>📟 Tdroid Pro — Textbasierte TUI OS & Launcher für Android <span class="badge badge-green">v1.0.8 • 3.1–3.4 MB</span></h2>
+        <p>
+          Tdroid Pro ist eine textbasierte Konsolen-Betriebsumgebung und Launcher für Android im Stil von Turbo Vision / DOS / VT100. Das Paket wiegt lediglich 3.1 MB und verbraucht nur 9-15 MB RAM (15- bis 20-mal weniger als herkömmliche Launcher). Es verwandelt Smartphones in hocheffiziente Arbeitsstationen für Entwickler, Administratoren und Technik-Enthusiasten.
+        </p>
+
+        <div class="feature-grid">
+          <div class="feature-box">
+            <h4>🎨 Aufgeräumte UI & Personalisierung</h4>
+            <p>
+              Saubere Anwendungsliste ohne störende Präfixe. Zuweisung von über 60 Pseudografik- und Unicode-Icons, anpassbares 3x3 Desktop-Raster, Schnellstart-Dock und skalierbare Symbole (0.85x - 1.5x).
+            </p>
+          </div>
+          <div class="feature-box">
+            <h4>🛠️ Werkzeuge für Ingenieure</h4>
+            <p>
+              Zweispaltiger T-Commander Dateimanager, Zwischenablage-Verlauf mit Schnellzugriff, SecOps-Netzwerktools (Ping, Port-Scan, SSL, Wi-Fi), KI-Terminal, TXT-Reader und Display-Kalibrierung für runde Smartwatches.
+            </p>
+          </div>
+        </div>
+
+        <h3>Screenshots der Tdroid Pro Oberfläche</h3>
+        <div class="gallery">
+          <div class="gallery-item">
+            <img src="screenshots/tdroid_home.png" alt="Tdroid Pro Hauptbildschirm">
+            <span>Hauptbildschirm (Turbo Vision)</span>
+          </div>
+          <div class="gallery-item">
+            <img src="screenshots/tdroid_desktop_editor.png" alt="Desktop-Konfigurator">
+            <span>Desktop-Konfigurator & Menü</span>
+          </div>
+          <div class="gallery-item">
+            <img src="screenshots/tdroid_apps.png" alt="Saubere App-Übersicht">
+            <span>Aufgeräumte App-Liste [⚙]</span>
+          </div>
+          <div class="gallery-item">
+            <img src="screenshots/tdroid_clipboard.png" alt="Zwischenablage-Manager">
+            <span>Zwischenablage-Verlauf & Manager</span>
+          </div>
+        </div>
+      </section>
+    </div>
+    <div class="footer">
+      &copy; 2026 Anton Mykhailov. Alle Rechte vorbehalten. | Halberstadt, Deutschland | <a href="legal.html" style="color: #94a3b8;">Impressum &amp; Datenschutz</a>
+    </div>
+  </div>
+  <div id="view-uk" class="lang-view">
+    <header>
+      <h1>Інженерні TUI-системи, Мови програмування & Ігри</h1>
+      <p>Офіційний портал розробника: текстове операційне середовище Tdroid, вбудована мова TDScript, компілятор байткоду .tbc та настільні ігри.</p>
+      <nav class="nav-bar">
+        <a href="index.html">🏠 Головна</a>
+        <a href="unitest.html">📝 UniTest</a>
+        <a href="network-audit.html">🛡️ Network Audit</a>
+        <a href="tdroid.html" style="background: rgba(56, 189, 248, 0.25); border-color: #38bdf8; color: #fff;">📱 Tdroid</a>
+        <a href="tdscript.html">⚡ TDscript</a>
+        <a href="sevens.html">🃏 Сімки та Дев'ятки</a>
+        <a href="tcm.html">☯️ Канони ТКМ</a>
+        <a href="legal.html">⚖️ Impressum & Datenschutz</a>
+      </nav>
+    </header>
+    <div class="container">
+<section class="card" id="tdroid-free">
+        <h2>📱 TextDroid Free — Легковажний ретро-лаунчер <span class="badge badge-green">Безкоштовно • 3.1 МБ</span></h2>
+        <p>
+          TextDroid Free — це повністю безкоштовна, не перевантажена зайвим редакція текстового лаунчера для щоденного використання. Вона створена без реклами та зайвого фонового шуму для максимальної економії заряду батареї смартфона та миттєвого доступу до додатків.
+        </p>
+
+        <div class="feature-grid">
+          <div class="feature-box">
+            <h4>⚡ Доступно у безкоштовній версії</h4>
+            <ul>
+              <li><strong>Мінімалістичний текстовий інтерфейс</strong>: нульове навантаження на графічний чіп (0 КБ VRAM).</li>
+              <li><strong>Миттєвий запуск програм</strong>: швидкий пошук та алфавітний каталог додатків.</li>
+              <li><strong>Підтримка псевдографіки та іконок</strong>: акуратне оформлення без графічного сміття.</li>
+              <li><strong>Віджети першої необхідності</strong>: точний годинник, монітор заряду батареї, швидкі нотатки.</li>
+              <li><strong>100% приватність</strong>: відсутність аналітики, реклами та мережевих фонових запитів.</li>
+            </ul>
+          </div>
+          <div class="feature-box">
+            <h4>🔒 Ексклюзивні можливості Tdroid Pro</h4>
+            <p style="margin-bottom:0.6rem; color:var(--text-muted);">Можливості, доступні лише у комерційній редакції Pro:</p>
+            <ul>
+              <li><strong>Інтеграція з TDscript</strong>: виконання автоматизаційних сценаріїв ядра TDscript v1.0.1 (Legacy) безпосередньо з консолі лаунчера (для повноцінної розробки створено окрему IDE <a href="#tdscript">TDscript Studio</a>).</li>
+              <li><strong>Повний доступ до датчиків та апаратури Android</strong>: GPS, синтез мови (TTS), ліхтарик, сенсори, вібрація.</li>
+              <li><strong>Реляційна база даних SQLite</strong>: структуроване зберігання локальних таблиць з SQL-запитами.</li>
+              <li><strong>Інструменти безпеки SecOps</strong>: сканер відкритих портів, мережевий ping, аудит Wi-Fi.</li>
+              <li><strong>Промислові протоколи</strong>: SCADA Modbus/TCP, сокети Cisco, прямі датаграми UDP.</li>
+              <li><strong>Розширена IDE TDroid Studio</strong>: компіляція байткоду .tbc, обфускатор коду та комерційне ліцензування.</li>
+            </ul>
+          </div>
+        </div>
+      </section>
+<section class="card" id="tdroid">
+        <h2>📟 Tdroid Pro — Текстове TUI середовище та Лаунчер для Android <span class="badge badge-green">v1.0.8 • 3.1–3.4 МБ</span></h2>
+        <p>
+          Tdroid Pro — це текстова консольна операційна система та лаунчер для Android у стилі Turbo Vision / DOS / VT100. Додаток важить лише 3.1 МБ та споживає рекордні 9-15 МБ оперативної пам'яті (у 15-20 разів менше стандартних графічних оболонок). Перетворює смартфон на швидкий робочий термінал інженера, системного адміністратора чи ентузіаста.
+        </p>
+
+        <div class="feature-grid">
+          <div class="feature-box">
+            <h4>🎨 Чистий інтерфейс та Персоналізація</h4>
+            <p>
+              Зручний список додатків без громіздких приставок. Призначення будь-яких псевдографічних символів (60+ пресетів), конфігурація робочої сітки 3x3, швидкого доку та масштабу іконок (0.85x - 1.5x).
+            </p>
+          </div>
+          <div class="feature-box">
+            <h4>🛠️ Набір інструментів інженера</h4>
+            <p>
+              Двопанельний Т-Командер (T-Commander), менеджер історії буфера обміну, мережеві утиліти SecOps (Ping, Port Scan, SSL, Wi-Fi), вбудований ШІ-термінал, читач TXT та калібрування круглих екранів розумних годинників.
+            </p>
+          </div>
+        </div>
+
+        <h3>Скріншоти інтерфейсу Tdroid Pro</h3>
+        <div class="gallery">
+          <div class="gallery-item">
+            <img src="screenshots/tdroid_home.png" alt="Головний екран Tdroid Pro">
+            <span>Головний екран (Turbo Vision)</span>
+          </div>
+          <div class="gallery-item">
+            <img src="screenshots/tdroid_desktop_editor.png" alt="Конструктор робочого столу">
+            <span>Конструктор робочого столу & Меню</span>
+          </div>
+          <div class="gallery-item">
+            <img src="screenshots/tdroid_apps.png" alt="Каталог додатків без приставок">
+            <span>Чистий каталог додатків [⚙]</span>
+          </div>
+          <div class="gallery-item">
+            <img src="screenshots/tdroid_clipboard.png" alt="Менеджер буфера обміну">
+            <span>Менеджер історії буфера обміну</span>
+          </div>
+        </div>
+      </section>
+    </div>
+    <div class="footer">
+      &copy; 2026 Anton Mykhailov. Всі права захищені. | Гальберштадт, Німеччина | <a href="legal.html" style="color: #94a3b8;">Impressum &amp; Datenschutz</a>
+    </div>
+  </div>
+
+  <script src="js/site.js"></script>
+</body>
+</html>

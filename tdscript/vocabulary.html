@@ -241,7 +241,6 @@
       <a href="grammar.gbnf" target="_blank">📐 GBNF-грамматика</a>
       <a href="examples.html">💡 10 задач автоматизации</a>
       <a href="studio.html">📦 Студия и Загрузки</a>
-      <a href="benchmark.html">📊 ИИ-Бенчмарк</a>
       <a href="../index.html">← На главную</a>
     </nav>
   </header>
@@ -11641,5 +11640,127 @@
       }
     }
   </script>
+
+  <script>
+    (function() {
+      const VOCAB_I18N = {
+        th: {
+          "Английский (Canonical)": { en: "English (Canonical)", de: "Englisch (Kanonisch)", uk: "Англійська (Canonical)" },
+          "Основное слово (Primary)": { en: "Primary Keyword", de: "Primäres Schlüsselwort", uk: "Основне слово (Primary)" },
+          "Синонимы (Aliases)": { en: "Aliases", de: "Synonyme (Aliase)", uk: "Синоніми (Aliases)" },
+          "Назначение (Role / Semantics)": { en: "Role / Semantics", de: "Rolle / Semantik", uk: "Призначення (Role / Semantics)" }
+        },
+        backToTop: { ru: "↑ Наверх", en: "↑ Top", de: "↑ Nach oben", uk: "↑ Вгору" },
+        roles: {
+          "Алиас Bluetooth Low Energy подсистемы": {
+            en: "Bluetooth Low Energy subsystem alias",
+            de: "Alias des Bluetooth-Low-Energy-Subsystems",
+            uk: "Аліас підсистеми Bluetooth Low Energy"
+          },
+          "Альтернативная ветвь (иначе)": {
+            en: "Alternative conditional branch (else)",
+            de: "Alternative Verzweigungsbedingung (sonst)",
+            uk: "Альтернативна гілка (інакше)"
+          },
+          "Диагностический вывод в консоль": {
+            en: "Diagnostic console output function",
+            de: "Diagnostische Konsolenausgabe",
+            uk: "Діагностичне виведення в консоль"
+          },
+          "Логическая истина (булево значение)": {
+            en: "Boolean literal: true",
+            de: "Boolescher Wahrheitswert (wahr)",
+            uk: "Логічна істина (булеве значення)"
+          },
+          "Логическая ложь (булево значение)": {
+            en: "Boolean literal: false",
+            de: "Boolescher Falschwert (falsch)",
+            uk: "Логічна хибність (булеве значення)"
+          },
+          "Немедленное прерывание цикла": {
+            en: "Immediate loop break / exit",
+            de: "Sofortiger Schleifenabbruch",
+            uk: "Негайне переривання циклу"
+          },
+          "Неявное объявление переменной без let/var": {
+            en: "Implicit variable declaration without let/var",
+            de: "Implizite Variablendeklaration ohne let/var",
+            uk: "Неявне оголошення змінної без let/var"
+          },
+          "Объявление изменяемой переменной": {
+            en: "Mutable variable declaration",
+            de: "Deklaration einer veränderlichen Variable",
+            uk: "Оголошення змінної"
+          },
+          "Объявление неизменяемой переменной (константы)": {
+            en: "Immutable variable / constant declaration",
+            de: "Deklaration einer unveränderlichen Variable (Konstante)",
+            uk: "Оголошення незмінної змінної (константи)"
+          },
+          "Переход к следующей итерации цикла": {
+            en: "Skip to next loop iteration",
+            de: "Sprung zur nächsten Schleifeniteration",
+            uk: "Перехід до наступної ітерації циклу"
+          },
+          "Пустое значение / отсутствие объекта": {
+            en: "Null / empty reference literal",
+            de: "Nullwert / fehlendes Objekt",
+            uk: "Порожнє значення / відсутність об'єкта"
+          },
+          "Составные операторы присваивания (мутация без дублирования)": {
+            en: "Compound assignment operators (in-place mutation)",
+            de: "Zusammengesetzte Zuweisungsoperatoren",
+            uk: "Складені оператори присвоєння"
+          },
+          "Тернарный условный оператор (компактное ветвление)": {
+            en: "Ternary conditional operator (compact branching)",
+            de: "Ternärer Bedingungsoperator (kompakte Verzweigung)",
+            uk: "Тернарний умовний оператор (компактне розгалуження)"
+          },
+          "Условный оператор ветвления (если)": {
+            en: "Conditional branching statement (if)",
+            de: "Bedingte Verzweigung (wenn)",
+            uk: "Умовний оператор розгалуження (якщо)"
+          },
+          "Цикл с предусловием (пока)": {
+            en: "Loop statement with pre-condition (while)",
+            de: "Kopfgesteuerte Schleife (solange)",
+            uk: "Цикл з передумовою (поки)"
+          }
+        }
+      };
+
+      function applyVocabLang(lang) {
+        document.querySelectorAll("th").forEach(th => {
+          if (!th.dataset.ru) th.dataset.ru = th.textContent.trim();
+          const ru = th.dataset.ru;
+          if (lang === "ru") th.textContent = ru;
+          else if (VOCAB_I18N.th[ru] && VOCAB_I18N.th[ru][lang]) th.textContent = VOCAB_I18N.th[ru][lang];
+        });
+        document.querySelectorAll(".back-to-top").forEach(a => {
+          if (VOCAB_I18N.backToTop[lang]) a.textContent = VOCAB_I18N.backToTop[lang];
+        });
+        document.querySelectorAll('td span[style*="color:#cbd5e1"]').forEach(sp => {
+          if (!sp.dataset.ru) sp.dataset.ru = sp.textContent.trim();
+          const ru = sp.dataset.ru;
+          if (lang === "ru") sp.textContent = ru;
+          else if (VOCAB_I18N.roles[ru] && VOCAB_I18N.roles[ru][lang]) sp.textContent = VOCAB_I18N.roles[ru][lang];
+        });
+      }
+
+      const origSetLang = window.setLang;
+      window.setLang = function(lang) {
+        if (typeof origSetLang === "function") origSetLang(lang);
+        applyVocabLang(lang);
+      };
+
+      document.addEventListener("DOMContentLoaded", () => {
+        const activeBtn = document.querySelector(".lang-btn.active");
+        const initialLang = activeBtn ? activeBtn.id.replace("btn-", "") : "ru";
+        if (initialLang !== "ru") applyVocabLang(initialLang);
+      });
+    })();
+  </script>
 </body>
+
 </html>

@@ -1,0 +1,31 @@
+TDlinux End-User Evaluation License & Commercial Terms
+Copyright (c) 2026 Anton Mykhailov <drmykhailov@gmail.com>
+All rights reserved.
+
+1. EVALUATION AND NON-COMMERCIAL USE
+   TDlinux binary distributions provided free of charge are licensed strictly
+   for technical evaluation, personal testing, and non-commercial use.
+
+2. RESTRICTIONS
+   Without a separate written commercial license agreement with the author,
+   you may NOT:
+   - deploy TDlinux in commercial production environments;
+   - bundle, pre-install, or redistribute TDlinux as part of any hardware
+     device, firmware, VM image, container, or commercial software product (OEM);
+   - modify, reverse engineer, decompile, or create derivative works from the
+     binary distributions, except as expressly permitted by applicable law.
+
+3. COMMERCIAL & OEM LICENSING
+   Commercial deployment, OEM integration, custom architecture builds, and
+   technical support are available under separate commercial agreements.
+   Contact: drmykhailov@gmail.com
+
+4. INTELLECTUAL PROPERTY
+   All intellectual property rights in TDlinux remain exclusively with
+   Anton Mykhailov unless explicitly transferred under a separate written
+   agreement.
+
+5. THIRD-PARTY NOTICES
+   - Static Linux binaries are linked against musl libc (MIT License).
+   - Optional container images (e.g., Siemens Industrial Edge) reference
+     Alpine Linux and ttyd (MIT License) during image build.

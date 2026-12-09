@@ -54,18 +54,24 @@
           <h3 style="margin-top:0; color:#34d399;">⬇️ Скачать бесплатную версию для Linux (x86_64)</h3>
           <p style="margin-bottom: 0.9rem;">Полный автономный комплект: основная оболочка (<strong>123 КБ</strong>), 24 встроенные утилиты, 14 игр и 4 языка интерфейса (RU / EN / DE / UK). Без установки зависимостей и без исходного кода.</p>
           <div style="display:flex; flex-wrap:wrap; gap:0.8rem; margin-bottom:0.5rem;">
-            <a href="downloads/tdlinux-free-linux-x64.tar.gz" class="btn-download" download style="display:inline-block; padding: 0.75rem 1.4rem; background: #10b981; color: #042f2e; font-weight: 700; border-radius: 8px; text-decoration: none;">📦 Linux x86_64 (64-бит ПК • 1.1 МБ .tar.gz)</a>
-            <a href="downloads/tdlinux-free-linux-x86-32bit.tar.gz" class="btn-download" download style="display:inline-block; padding: 0.75rem 1.4rem; background: #f59e0b; color: #451a03; font-weight: 700; border-radius: 8px; text-decoration: none;">💾 Linux x86 32-bit (i486 / Pentium I–IV • 900 КБ .tar.gz)</a>
-            <a href="downloads/tdlinux-free-linux-arm-universal.tar.gz" class="btn-download" download style="display:inline-block; padding: 0.75rem 1.4rem; background: #38bdf8; color: #082f49; font-weight: 700; border-radius: 8px; text-decoration: none;">🍓 ARM Universal (Raspberry Pi 1–5, Zero, Orange Pi, Banana Pi • 980 КБ .tar.gz)</a>
+            <a href="downloads/tdlinux-free_1.0.0_amd64.deb" class="btn-download" download style="display:inline-block; padding: 0.75rem 1.3rem; background: #10b981; color: #042f2e; font-weight: 700; border-radius: 8px; text-decoration: none;">🐧 Ubuntu / Debian / Mint (.deb • 262 КБ)</a>
+            <a href="downloads/tdlinux-free-1.0.0-1.x86_64.rpm" class="btn-download" download style="display:inline-block; padding: 0.75rem 1.3rem; background: #6366f1; color: #fff; font-weight: 700; border-radius: 8px; text-decoration: none;">🎩 Fedora / RHEL / openSUSE (.rpm • 1.1 МБ)</a>
+            <a href="downloads/tdlinux-free-linux-x64.tar.gz" class="btn-download" download style="display:inline-block; padding: 0.75rem 1.3rem; background: #0ea5e9; color: #082f49; font-weight: 700; border-radius: 8px; text-decoration: none;">📦 Portable x86_64 (Arch / Alpine / любой Linux • 1.1 МБ)</a>
+            <a href="downloads/tdlinux-free-linux-arm64.tar.gz" class="btn-download" download style="display:inline-block; padding: 0.75rem 1.3rem; background: #14b8a6; color: #042f2e; font-weight: 700; border-radius: 8px; text-decoration: none;">🚀 ARM64 / aarch64 (Серверы / Pi 4–5 64-bit • 1.2 МБ)</a>
+            <a href="downloads/tdlinux-free-linux-arm-universal.tar.gz" class="btn-download" download style="display:inline-block; padding: 0.75rem 1.3rem; background: #38bdf8; color: #082f49; font-weight: 700; border-radius: 8px; text-decoration: none;">🍓 ARM Universal (Pi 1–5, Zero, Orange Pi • 980 КБ)</a>
+            <a href="downloads/tdlinux-free-linux-x86-32bit.tar.gz" class="btn-download" download style="display:inline-block; padding: 0.75rem 1.3rem; background: #f59e0b; color: #451a03; font-weight: 700; border-radius: 8px; text-decoration: none;">💾 32-bit x86 (i486 / Pentium I–IV • 900 КБ)</a>
           </div>
-          <pre style="margin-top: 1rem; padding: 0.85rem; background: rgba(15, 23, 42, 0.85); border-radius: 8px; overflow-x: auto; font-size: 0.9rem;"># Для современных 64-битных ПК (x86_64):
-tar -xzf tdlinux-free-linux-x64.tar.gz &amp;&amp; cd tdlinux-free &amp;&amp; ./tdlinux
+          <pre style="margin-top: 1rem; padding: 0.85rem; background: rgba(15, 23, 42, 0.85); border-radius: 8px; overflow-x: auto; font-size: 0.88rem;"># Ubuntu / Debian / Linux Mint / Pop!_OS / Kali:
+sudo apt install ./tdlinux-free_1.0.0_amd64.deb &amp;&amp; tdlinux
 
-# Для старых 32-битных ПК (i486 / Pentium I–IV, 32-bit Linux):
-tar -xzf tdlinux-free-linux-x86-32bit.tar.gz &amp;&amp; cd tdlinux-free-32bit &amp;&amp; ./start.sh
+# Fedora / RHEL / Rocky / AlmaLinux:
+sudo dnf install ./tdlinux-free-1.0.0-1.x86_64.rpm &amp;&amp; tdlinux
 
-# Для одноплатников (Raspberry Pi 1–5, Orange Pi, Banana Pi):
-tar -xzf tdlinux-free-linux-arm-universal.tar.gz &amp;&amp; cd tdlinux-free-arm &amp;&amp; ./start.sh</pre>
+# openSUSE:
+sudo zypper install --allow-unsigned-rpm ./tdlinux-free-1.0.0-1.x86_64.rpm &amp;&amp; tdlinux
+
+# Arch Linux / Manjaro / Alpine / Gentoo / Portable x86_64 и ARM64:
+tar -xzf tdlinux-free-linux-*.tar.gz &amp;&amp; cd tdlinux-free* &amp;&amp; ./tdlinux</pre>
         </div>
 
         <h3>⚡ Рекордная экономия памяти и работа на любом «железе»</h3>
@@ -227,15 +233,21 @@ fi</pre>
           <h3 style="margin-top:0; color:#34d399;">⬇️ Download Free Linux Edition (x86_64)</h3>
           <p style="margin-bottom: 0.9rem;">Complete standalone binary bundle: core desktop (<strong>123 KB</strong>), 24 utilities, 14 games, and 4 UI languages (EN / RU / DE / UK). Zero external dependencies.</p>
           <div style="display:flex; flex-wrap:wrap; gap:0.8rem; margin-bottom:0.5rem;">
-            <a href="downloads/tdlinux-free-linux-x64.tar.gz" class="btn-download" download style="display:inline-block; padding: 0.75rem 1.4rem; background: #10b981; color: #042f2e; font-weight: 700; border-radius: 8px; text-decoration: none;">📦 Linux x86_64 (64-bit PC • 1.1 MB .tar.gz)</a>
-            <a href="downloads/tdlinux-free-linux-x86-32bit.tar.gz" class="btn-download" download style="display:inline-block; padding: 0.75rem 1.4rem; background: #f59e0b; color: #451a03; font-weight: 700; border-radius: 8px; text-decoration: none;">💾 Linux x86 32-bit (i486 / Pentium I–IV • 900 KB .tar.gz)</a>
-            <a href="downloads/tdlinux-free-linux-arm-universal.tar.gz" class="btn-download" download style="display:inline-block; padding: 0.75rem 1.4rem; background: #38bdf8; color: #082f49; font-weight: 700; border-radius: 8px; text-decoration: none;">🍓 ARM Universal (Raspberry Pi 1–5, Zero, Orange Pi, Banana Pi • 980 KB .tar.gz)</a>
+            <a href="downloads/tdlinux-free_1.0.0_amd64.deb" class="btn-download" download style="display:inline-block; padding: 0.75rem 1.3rem; background: #10b981; color: #042f2e; font-weight: 700; border-radius: 8px; text-decoration: none;">🐧 Ubuntu / Debian / Mint (.deb • 262 KB)</a>
+            <a href="downloads/tdlinux-free-1.0.0-1.x86_64.rpm" class="btn-download" download style="display:inline-block; padding: 0.75rem 1.3rem; background: #6366f1; color: #fff; font-weight: 700; border-radius: 8px; text-decoration: none;">🎩 Fedora / RHEL / openSUSE (.rpm • 1.1 MB)</a>
+            <a href="downloads/tdlinux-free-linux-x64.tar.gz" class="btn-download" download style="display:inline-block; padding: 0.75rem 1.3rem; background: #0ea5e9; color: #082f49; font-weight: 700; border-radius: 8px; text-decoration: none;">📦 Portable x86_64 (Arch / Alpine • 1.1 MB)</a>
+            <a href="downloads/tdlinux-free-linux-arm64.tar.gz" class="btn-download" download style="display:inline-block; padding: 0.75rem 1.3rem; background: #14b8a6; color: #042f2e; font-weight: 700; border-radius: 8px; text-decoration: none;">🚀 ARM64 / aarch64 (1.2 MB)</a>
+            <a href="downloads/tdlinux-free-linux-arm-universal.tar.gz" class="btn-download" download style="display:inline-block; padding: 0.75rem 1.3rem; background: #38bdf8; color: #082f49; font-weight: 700; border-radius: 8px; text-decoration: none;">🍓 ARM Universal (Pi 1–5, Orange Pi • 980 KB)</a>
+            <a href="downloads/tdlinux-free-linux-x86-32bit.tar.gz" class="btn-download" download style="display:inline-block; padding: 0.75rem 1.3rem; background: #f59e0b; color: #451a03; font-weight: 700; border-radius: 8px; text-decoration: none;">💾 32-bit x86 (i486 / Pentium • 900 KB)</a>
           </div>
-          <pre style="margin-top: 1rem; padding: 0.85rem; background: rgba(15, 23, 42, 0.85); border-radius: 8px; overflow-x: auto; font-size: 0.9rem;"># PC (x86_64):
-tar -xzf tdlinux-free-linux-x64.tar.gz &amp;&amp; cd tdlinux-free &amp;&amp; ./tdlinux
+          <pre style="margin-top: 1rem; padding: 0.85rem; background: rgba(15, 23, 42, 0.85); border-radius: 8px; overflow-x: auto; font-size: 0.88rem;"># Ubuntu / Debian / Mint:
+sudo apt install ./tdlinux-free_1.0.0_amd64.deb &amp;&amp; tdlinux
 
-# SBC (Raspberry Pi 1–5, Orange Pi, Banana Pi):
-tar -xzf tdlinux-free-linux-arm-universal.tar.gz &amp;&amp; cd tdlinux-free-arm &amp;&amp; ./start.sh</pre>
+# Fedora / RHEL / Rocky / AlmaLinux:
+sudo dnf install ./tdlinux-free-1.0.0-1.x86_64.rpm &amp;&amp; tdlinux
+
+# Arch / Manjaro / Alpine / Portable x86_64 &amp; ARM64:
+tar -xzf tdlinux-free-linux-*.tar.gz &amp;&amp; cd tdlinux-free* &amp;&amp; ./tdlinux</pre>
         </div>
 
         <h3>⚡ Extreme Memory Efficiency &amp; Legacy Hardware Support</h3>

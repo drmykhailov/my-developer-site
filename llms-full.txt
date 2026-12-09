@@ -1,4 +1,4 @@
-# TDscript Core 1.1 / TDModules v1.5.0 — Full Technical Specification for AI & LLM Systems
+# TDscript Core 1.1 (v1.5.0) — Full Technical Specification for AI & LLM Systems
 > Comprehensive technical guide and normative architecture for the independent TDscript programming language, TDscript Studio IDE, and TDRobotics.
 > Author: Anton Mykhailov (Halberstadt, Germany)
 > Main Site Pages:
@@ -10,7 +10,7 @@
 >   - Sevens & Nines (Card Game): https://drmykhailov.github.io/my-developer-site/sevens.html
 >   - TCM Canons (3D Acupuncture Atlas): https://drmykhailov.github.io/my-developer-site/tcm.html
 >   - Legal Notice & Privacy Policy: https://drmykhailov.github.io/my-developer-site/legal.html
-> Canonical Repository: TDModules (v1.5.0) & TDscript-Studio (v1.1.0)
+> Canonical Stack: TDscript Core 1.1 (v1.5.0) & TDscript-Studio (v1.1.0)
 > Website: https://drmykhailov.github.io/my-developer-site/
 > AI-First Language Portal: https://drmykhailov.github.io/my-developer-site/tdscript/ai-language.html
 > Vocabulary & 110-Language Concordance: https://drmykhailov.github.io/my-developer-site/tdscript/vocabulary.html
@@ -255,8 +255,8 @@ while (i < 5) {
 
 ## 7. Artifacts & Deliverables
 
-- **`TDModules`**: Shared library repository (`/home/anton/TDModules`, v1.5.0) — Embeddable SDK runtime.
-- **`TDscript-Studio`**: Cross-platform standalone IDE repository (`/home/anton/TDscript-Studio`, v1.1.0):
+- **`TDscript Core Runtime`**: Embeddable JVM/Kotlin SDK runtime (`v1.5.0`) for Android, Linux, and ROS 2.
+- **`TDscript-Studio`**: Cross-platform standalone IDE (`v1.1.0`):
   - Desktop Standalone JAR: `desktopApp/build/compose/jars/tdscript-studio-linux-x64-1.1.0.jar`
   - Linux Packages: DEB, RPM, AppImage, Portable Tarball.
   - Android Debug APK: `androidApp/build/outputs/apk/debug/androidApp-debug.apk` (5.5 MB, USB-OTG + BLE)
@@ -266,7 +266,7 @@ while (i < 5) {
   - Formal GBNF Grammar: `https://drmykhailov.github.io/my-developer-site/tdscript/grammar.gbnf`
   - 10 Automation Scenarios: `https://drmykhailov.github.io/my-developer-site/tdscript/examples.html`
   - Studio & Downloads: `https://drmykhailov.github.io/my-developer-site/tdscript/studio.html`
-- **`TDRobotics`**: Android mobile engineering CAD & app exporter (`/home/anton/TDRobotics`).
+- **`TDRobotics`**: Android mobile engineering CAD & app exporter.
 
 ---
 

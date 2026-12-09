@@ -50,7 +50,7 @@ Anton Mykhailov specializes in systems programming, device & chip orchestration,
   - Zero telemetry and full offline capability.
 
 ### 2. TDscript — Independent Programming Language & Ecosystem (Core 1.1 / v1.5.0)
-- **Nature & Scope**: Standalone, general-purpose embedded programming language and hardware orchestration ecosystem. TDscript is NOT an internal plugin or sub-feature of Tdroid. It possesses its own standalone Studio IDE, standalone CLI runner/compiler, embeddable runtime SDK (TDModules), and AI-First Agentic Loop. Tdroid is merely one external client application utilizing its legacy engine.
+- **Nature & Scope**: Standalone, general-purpose embedded programming language and hardware orchestration ecosystem. TDscript is NOT an internal plugin or sub-feature of Tdroid. It possesses its own standalone Studio IDE, standalone CLI runner/compiler, embeddable runtime SDK (TDscript Core), and AI-First Agentic Loop. Tdroid is merely one external client application utilizing its legacy engine.
 - **Platforms**: Cross-platform (Linux DEB/RPM/AppImage/Tarball/JAR, Android APK with USB-OTG and BLE, Windows, Embedded, Robotics ROS 2, Modbus PLC).
 - **Release Status**: Current Production Standard: v1.5.0 (Core 1.1 Specification compliant) alongside v1.0.1 (Legacy Stable archive).
 - **Documentation**: https://drmykhailov.github.io/my-developer-site/tdscript/

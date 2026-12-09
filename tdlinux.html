@@ -54,11 +54,15 @@
           <h3 style="margin-top:0; color:#34d399;">⬇️ Скачать бесплатную версию для Linux (x86_64)</h3>
           <p style="margin-bottom: 0.9rem;">Полный автономный комплект: основная оболочка (<strong>123 КБ</strong>), 24 встроенные утилиты, 14 игр и 4 языка интерфейса (RU / EN / DE / UK). Без установки зависимостей и без исходного кода.</p>
           <div style="display:flex; flex-wrap:wrap; gap:0.8rem; margin-bottom:0.5rem;">
-            <a href="downloads/tdlinux-free-linux-x64.tar.gz" class="btn-download" download style="display:inline-block; padding: 0.75rem 1.4rem; background: #10b981; color: #042f2e; font-weight: 700; border-radius: 8px; text-decoration: none;">📦 Linux x86_64 (ПК / Ноутбуки • 1.1 МБ .tar.gz)</a>
+            <a href="downloads/tdlinux-free-linux-x64.tar.gz" class="btn-download" download style="display:inline-block; padding: 0.75rem 1.4rem; background: #10b981; color: #042f2e; font-weight: 700; border-radius: 8px; text-decoration: none;">📦 Linux x86_64 (64-бит ПК • 1.1 МБ .tar.gz)</a>
+            <a href="downloads/tdlinux-free-linux-x86-32bit.tar.gz" class="btn-download" download style="display:inline-block; padding: 0.75rem 1.4rem; background: #f59e0b; color: #451a03; font-weight: 700; border-radius: 8px; text-decoration: none;">💾 Linux x86 32-bit (i486 / Pentium I–IV • 900 КБ .tar.gz)</a>
             <a href="downloads/tdlinux-free-linux-arm-universal.tar.gz" class="btn-download" download style="display:inline-block; padding: 0.75rem 1.4rem; background: #38bdf8; color: #082f49; font-weight: 700; border-radius: 8px; text-decoration: none;">🍓 ARM Universal (Raspberry Pi 1–5, Zero, Orange Pi, Banana Pi • 980 КБ .tar.gz)</a>
           </div>
-          <pre style="margin-top: 1rem; padding: 0.85rem; background: rgba(15, 23, 42, 0.85); border-radius: 8px; overflow-x: auto; font-size: 0.9rem;"># Для ПК (x86_64):
+          <pre style="margin-top: 1rem; padding: 0.85rem; background: rgba(15, 23, 42, 0.85); border-radius: 8px; overflow-x: auto; font-size: 0.9rem;"># Для современных 64-битных ПК (x86_64):
 tar -xzf tdlinux-free-linux-x64.tar.gz &amp;&amp; cd tdlinux-free &amp;&amp; ./tdlinux
+
+# Для старых 32-битных ПК (i486 / Pentium I–IV, 32-bit Linux):
+tar -xzf tdlinux-free-linux-x86-32bit.tar.gz &amp;&amp; cd tdlinux-free-32bit &amp;&amp; ./start.sh
 
 # Для одноплатников (Raspberry Pi 1–5, Orange Pi, Banana Pi):
 tar -xzf tdlinux-free-linux-arm-universal.tar.gz &amp;&amp; cd tdlinux-free-arm &amp;&amp; ./start.sh</pre>
@@ -83,7 +87,7 @@ tar -xzf tdlinux-free-linux-arm-universal.tar.gz &amp;&amp; cd tdlinux-free-arm 
                 <br>• <strong>Cubieboard</strong> (<code>cubieboard</code> — <code>Cortex-A8</code>)
                 <br>• <strong>Raspberry Pi 3A+ / 3B / 4B</strong> (<code>raspi3ap</code>, <code>raspi3b</code>, <code>raspi4b</code> — режим совместимости AArch32)
                 <br>• <strong>QEMU ARM Virt / Versal</strong> (<code>virt</code>, <code>Cortex-A15</code>)</li>
-              <li><strong>Вторая жизнь ретро-ПК:</strong> версия <code>x86_64</code>/<code>x86</code> работает на старых системах с минимальной ОЗУ, где современные GNOME/KDE/XFCE физически не способны загрузиться.</li>
+              <li><strong>Вторая жизнь ретро-ПК (отдельная сборка 32-bit x86):</strong> проверена в <code>qemu-i386</code> под эмуляцией процессоров <code>486</code> и <code>pentium</code> — работает на лёгких 32-битных дистрибутивах Linux (Tiny Core, Alpine x86, AntiX, Puppy Linux, Debian i386) на ПК уровня <strong>i486 / Pentium I и выше</strong>, где современные графические среды не запускаются.</li>
             </ul>
           </div>
         </div>
@@ -190,7 +194,8 @@ tar -xzf tdlinux-free-linux-arm-universal.tar.gz &amp;&amp; cd tdlinux-free-arm 
           <h3 style="margin-top:0; color:#34d399;">⬇️ Download Free Linux Edition (x86_64)</h3>
           <p style="margin-bottom: 0.9rem;">Complete standalone binary bundle: core desktop (<strong>123 KB</strong>), 24 utilities, 14 games, and 4 UI languages (EN / RU / DE / UK). Zero external dependencies.</p>
           <div style="display:flex; flex-wrap:wrap; gap:0.8rem; margin-bottom:0.5rem;">
-            <a href="downloads/tdlinux-free-linux-x64.tar.gz" class="btn-download" download style="display:inline-block; padding: 0.75rem 1.4rem; background: #10b981; color: #042f2e; font-weight: 700; border-radius: 8px; text-decoration: none;">📦 Linux x86_64 (PC / Laptop • 1.1 MB .tar.gz)</a>
+            <a href="downloads/tdlinux-free-linux-x64.tar.gz" class="btn-download" download style="display:inline-block; padding: 0.75rem 1.4rem; background: #10b981; color: #042f2e; font-weight: 700; border-radius: 8px; text-decoration: none;">📦 Linux x86_64 (64-bit PC • 1.1 MB .tar.gz)</a>
+            <a href="downloads/tdlinux-free-linux-x86-32bit.tar.gz" class="btn-download" download style="display:inline-block; padding: 0.75rem 1.4rem; background: #f59e0b; color: #451a03; font-weight: 700; border-radius: 8px; text-decoration: none;">💾 Linux x86 32-bit (i486 / Pentium I–IV • 900 KB .tar.gz)</a>
             <a href="downloads/tdlinux-free-linux-arm-universal.tar.gz" class="btn-download" download style="display:inline-block; padding: 0.75rem 1.4rem; background: #38bdf8; color: #082f49; font-weight: 700; border-radius: 8px; text-decoration: none;">🍓 ARM Universal (Raspberry Pi 1–5, Zero, Orange Pi, Banana Pi • 980 KB .tar.gz)</a>
           </div>
           <pre style="margin-top: 1rem; padding: 0.85rem; background: rgba(15, 23, 42, 0.85); border-radius: 8px; overflow-x: auto; font-size: 0.9rem;"># PC (x86_64):
@@ -219,7 +224,7 @@ tar -xzf tdlinux-free-linux-arm-universal.tar.gz &amp;&amp; cd tdlinux-free-arm 
                 <br>• <strong>Cubieboard</strong> (<code>cubieboard</code> — <code>Cortex-A8</code>)
                 <br>• <strong>Raspberry Pi 3A+ / 3B / 4B</strong> (<code>raspi3ap</code>, <code>raspi3b</code>, <code>raspi4b</code> — AArch32 compat)
                 <br>• <strong>QEMU ARM Virt / Versal</strong> (<code>virt</code>, <code>Cortex-A15</code>)</li>
-              <li><strong>Revive Vintage Hardware:</strong> ideal for low-RAM PCs (Pentium I era and older) and headless SSH servers.</li>
+              <li><strong>Revive Vintage Hardware (Dedicated 32-bit x86 build):</strong> verified in <code>qemu-i386</code> under <code>486</code> and <code>pentium</code> CPU emulation — runs on lightweight 32-bit Linux distros (Tiny Core, Alpine x86, AntiX, Debian i386) on <strong>i486 / Pentium I+ PCs</strong>.</li>
             </ul>
           </div>
         </div>
@@ -301,7 +306,8 @@ cd tdlinux-free-arm &amp;&amp; ./start.sh</pre>
         <div style="margin: 1.5rem 0; padding: 1.25rem; border-radius: 12px; background: rgba(16, 185, 129, 0.08); border: 1px solid rgba(16, 185, 129, 0.35);">
           <h3 style="margin-top:0; color:#34d399;">⬇️ Kostenlose Linux-Version herunterladen (x86_64)</h3>
           <div style="display:flex; flex-wrap:wrap; gap:0.8rem; margin-bottom:0.5rem;">
-            <a href="downloads/tdlinux-free-linux-x64.tar.gz" class="btn-download" download style="display:inline-block; padding: 0.75rem 1.4rem; background: #10b981; color: #042f2e; font-weight: 700; border-radius: 8px; text-decoration: none;">📦 Linux x86_64 (PC • 1,1 MB .tar.gz)</a>
+            <a href="downloads/tdlinux-free-linux-x64.tar.gz" class="btn-download" download style="display:inline-block; padding: 0.75rem 1.4rem; background: #10b981; color: #042f2e; font-weight: 700; border-radius: 8px; text-decoration: none;">📦 Linux x86_64 (64-Bit PC • 1,1 MB .tar.gz)</a>
+            <a href="downloads/tdlinux-free-linux-x86-32bit.tar.gz" class="btn-download" download style="display:inline-block; padding: 0.75rem 1.4rem; background: #f59e0b; color: #451a03; font-weight: 700; border-radius: 8px; text-decoration: none;">💾 Linux x86 32-Bit (i486 / Pentium I–IV • 900 KB .tar.gz)</a>
             <a href="downloads/tdlinux-free-linux-arm-universal.tar.gz" class="btn-download" download style="display:inline-block; padding: 0.75rem 1.4rem; background: #38bdf8; color: #082f49; font-weight: 700; border-radius: 8px; text-decoration: none;">🍓 ARM Universal (Raspberry Pi 1–5, Zero, Orange Pi, Banana Pi • 980 KB .tar.gz)</a>
           </div>
           <pre style="margin-top: 1rem; padding: 0.85rem; background: rgba(15, 23, 42, 0.85); border-radius: 8px; overflow-x: auto; font-size: 0.9rem;">tar -xzf tdlinux-free-linux-arm-universal.tar.gz &amp;&amp; cd tdlinux-free-arm &amp;&amp; ./start.sh</pre>
@@ -358,7 +364,8 @@ cd tdlinux-free-arm &amp;&amp; ./start.sh</pre>
         <div style="margin: 1.5rem 0; padding: 1.25rem; border-radius: 12px; background: rgba(16, 185, 129, 0.08); border: 1px solid rgba(16, 185, 129, 0.35);">
           <h3 style="margin-top:0; color:#34d399;">⬇️ Завантажити безкоштовну версію для Linux (x86_64)</h3>
           <div style="display:flex; flex-wrap:wrap; gap:0.8rem; margin-bottom:0.5rem;">
-            <a href="downloads/tdlinux-free-linux-x64.tar.gz" class="btn-download" download style="display:inline-block; padding: 0.75rem 1.4rem; background: #10b981; color: #042f2e; font-weight: 700; border-radius: 8px; text-decoration: none;">📦 Linux x86_64 (ПК • 1.1 МБ .tar.gz)</a>
+            <a href="downloads/tdlinux-free-linux-x64.tar.gz" class="btn-download" download style="display:inline-block; padding: 0.75rem 1.4rem; background: #10b981; color: #042f2e; font-weight: 700; border-radius: 8px; text-decoration: none;">📦 Linux x86_64 (64-біт ПК • 1.1 МБ .tar.gz)</a>
+            <a href="downloads/tdlinux-free-linux-x86-32bit.tar.gz" class="btn-download" download style="display:inline-block; padding: 0.75rem 1.4rem; background: #f59e0b; color: #451a03; font-weight: 700; border-radius: 8px; text-decoration: none;">💾 Linux x86 32-bit (i486 / Pentium I–IV • 900 КБ .tar.gz)</a>
             <a href="downloads/tdlinux-free-linux-arm-universal.tar.gz" class="btn-download" download style="display:inline-block; padding: 0.75rem 1.4rem; background: #38bdf8; color: #082f49; font-weight: 700; border-radius: 8px; text-decoration: none;">🍓 ARM Universal (Raspberry Pi 1–5, Zero, Orange Pi, Banana Pi • 980 КБ .tar.gz)</a>
           </div>
           <pre style="margin-top: 1rem; padding: 0.85rem; background: rgba(15, 23, 42, 0.85); border-radius: 8px; overflow-x: auto; font-size: 0.9rem;">tar -xzf tdlinux-free-linux-arm-universal.tar.gz &amp;&amp; cd tdlinux-free-arm &amp;&amp; ./start.sh</pre>

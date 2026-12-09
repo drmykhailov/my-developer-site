@@ -159,6 +159,33 @@ tar -xzf tdlinux-free-linux-arm-universal.tar.gz &amp;&amp; cd tdlinux-free-arm 
             </ul>
           </div>
         </div>
+
+        <h3 style="margin-top: 2rem;">🧭 Готовый алгоритм: какой Linux выбрать и как всё установить с нуля</h3>
+        <div class="feature-grid">
+          <div class="feature-box">
+            <h4>Шаг 1. Выберите лёгкий Linux под ваше железо</h4>
+            <ul>
+              <li><strong>i486 / Pentium I–III (32–128 МБ ОЗУ):</strong> <a href="http://tinycorelinux.net/downloads.html" target="_blank" rel="noopener" style="color:#38bdf8;">Tiny Core Linux (Core 32-bit, ~17 МБ)</a> или <a href="https://alpinelinux.org/downloads/" target="_blank" rel="noopener" style="color:#38bdf8;">Alpine Linux x86 (32-bit)</a> + сборка <strong>TDlinux 32-bit</strong>.</li>
+              <li><strong>Pentium III / IV / старые ноутбуки (256+ МБ ОЗУ):</strong> <a href="https://antixlinux.com/download/" target="_blank" rel="noopener" style="color:#38bdf8;">antiX Linux (32-bit base/core)</a> или <a href="https://www.debian.org/distrib/" target="_blank" rel="noopener" style="color:#38bdf8;">Debian i386</a> + сборка <strong>TDlinux 32-bit</strong>.</li>
+              <li><strong>Raspberry Pi 1–5 / Zero:</strong> <a href="https://www.raspberrypi.com/software/operating-systems/" target="_blank" rel="noopener" style="color:#38bdf8;">Raspberry Pi OS Lite</a> + <strong>TDlinux ARM Universal</strong>.</li>
+              <li><strong>Orange Pi / Cubieboard / Banana Pi:</strong> <a href="https://www.armbian.com/download/" target="_blank" rel="noopener" style="color:#38bdf8;">Armbian CLI</a> + <strong>TDlinux ARM Universal</strong>.</li>
+              <li><strong>Современный ПК / сервер (64-bit):</strong> любой Linux (Ubuntu, Debian, Mint, Arch, Alpine) + <strong>TDlinux x86_64</strong>.</li>
+            </ul>
+          </div>
+          <div class="feature-box">
+            <h4>Шаг 2 и 3. Запись носителя, установка и автозапуск</h4>
+            <ol style="padding-left: 1.2rem; line-height: 1.65;">
+              <li>Запишите выбранный образ Linux на флешку/SD-карту (через <strong>BalenaEtcher</strong>, <strong>Rufus</strong> или <code>dd</code>) и скопируйте туда же нужный архив <code>tdlinux-free-*.tar.gz</code>.<br><em>(Если старый Pentium I / 486 не умеет грузиться с USB — запишите образ на CD-R или используйте Plop Boot Manager.)</em></li>
+              <li>Загрузите Linux, откройте консоль и установите TDlinux в систему:
+                <pre style="margin: 0.4rem 0; padding: 0.6rem; background: rgba(15, 23, 42, 0.85); border-radius: 6px; overflow-x: auto;">sudo mkdir -p /opt/tdlinux
+sudo tar -xzf tdlinux-free-*.tar.gz -C /opt/tdlinux --strip-components=1
+sudo chmod +x /opt/tdlinux/tdlinux /opt/tdlinux/bin/*
+sudo ln -sf /opt/tdlinux/tdlinux /usr/local/bin/tdlinux</pre>
+              </li>
+              <li><strong>Запуск:</strong> просто введите <code>tdlinux</code>. Для автоматического старта рабочего стола при входе в консоль добавьте в <code>~/.profile</code> строку: <code>[ -z "$TDLINUX_STARTED" ] &amp;&amp; export TDLINUX_STARTED=1 &amp;&amp; tdlinux</code>.</li>
+            </ol>
+          </div>
+        </div>
       </section>
     </div>
     <div class="footer">
@@ -270,6 +297,32 @@ cd tdlinux-free-arm &amp;&amp; ./start.sh</pre>
               <li><strong>Direct download on the board:</strong> <code>wget https://drmykhailov.github.io/my-developer-site/downloads/tdlinux-free-linux-arm-universal.tar.gz</code></li>
               <li><strong>Supported OS:</strong> Raspberry Pi OS (32/64-bit), Armbian, Debian, Ubuntu, DietPi, Kali ARM. <em>(64-bit kernels require standard 32-bit <code>CONFIG_COMPAT</code> support, enabled by default in Raspberry Pi OS &amp; Armbian.)</em></li>
             </ul>
+          </div>
+        </div>
+
+        <h3 style="margin-top: 2rem;">🧭 Complete Step-by-Step Setup: Lightweight Linux + TDlinux</h3>
+        <div class="feature-grid">
+          <div class="feature-box">
+            <h4>Step 1. Pick a Lightweight Linux for Your Hardware</h4>
+            <ul>
+              <li><strong>i486 / Pentium I–III (32–128 MB RAM):</strong> <a href="http://tinycorelinux.net/downloads.html" target="_blank" rel="noopener" style="color:#38bdf8;">Tiny Core Linux (32-bit, ~17 MB)</a> or <a href="https://alpinelinux.org/downloads/" target="_blank" rel="noopener" style="color:#38bdf8;">Alpine Linux x86 (32-bit)</a> + <strong>TDlinux 32-bit</strong>.</li>
+              <li><strong>Pentium III/IV (256+ MB RAM):</strong> <a href="https://antixlinux.com/download/" target="_blank" rel="noopener" style="color:#38bdf8;">antiX Linux (32-bit)</a> or Debian i386 + <strong>TDlinux 32-bit</strong>.</li>
+              <li><strong>Raspberry Pi / Orange Pi / Cubieboard:</strong> Raspberry Pi OS Lite or Armbian CLI + <strong>TDlinux ARM Universal</strong>.</li>
+              <li><strong>Modern 64-bit PC / Server:</strong> Any 64-bit Linux + <strong>TDlinux x86_64</strong>.</li>
+            </ul>
+          </div>
+          <div class="feature-box">
+            <h4>Step 2 &amp; 3. Flash, Install &amp; Auto-Start</h4>
+            <ol style="padding-left: 1.2rem; line-height: 1.65;">
+              <li>Flash your chosen Linux image to USB/SD (with BalenaEtcher, Rufus, or <code>dd</code>) and copy the matching <code>tdlinux-free-*.tar.gz</code> archive.</li>
+              <li>Boot Linux and install TDlinux system-wide:
+                <pre style="margin: 0.4rem 0; padding: 0.6rem; background: rgba(15, 23, 42, 0.85); border-radius: 6px; overflow-x: auto;">sudo mkdir -p /opt/tdlinux
+sudo tar -xzf tdlinux-free-*.tar.gz -C /opt/tdlinux --strip-components=1
+sudo chmod +x /opt/tdlinux/tdlinux /opt/tdlinux/bin/*
+sudo ln -sf /opt/tdlinux/tdlinux /usr/local/bin/tdlinux</pre>
+              </li>
+              <li>Run <code>tdlinux</code> anywhere (or add it to <code>~/.profile</code> for automatic launch on console login).</li>
+            </ol>
           </div>
         </div>
       </section>

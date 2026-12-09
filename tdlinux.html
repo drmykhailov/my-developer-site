@@ -87,12 +87,9 @@ tar -xzf tdlinux-free-linux-*.tar.gz &amp;&amp; cd tdlinux-free* &amp;&amp; ./td
           <div class="feature-box">
             <h4>🍓 Raspberry Pi, Orange Pi, Cubieboard и старые ПК (Pentium I и старше)</h4>
             <ul>
-              <li><strong>Проверено в QEMU для всей линейки ARM-плат:</strong>
-                <br>• <strong>Raspberry Pi Zero / A+</strong> (<code>raspi0</code>, <code>raspi1ap</code> — <code>ARM1176</code> / <code>ARMv6Z</code>)
-                <br>• <strong>Orange Pi PC / Raspberry Pi 2B</strong> (<code>orangepi-pc</code>, <code>raspi2b</code> — <code>Cortex-A7</code>)
-                <br>• <strong>Cubieboard</strong> (<code>cubieboard</code> — <code>Cortex-A8</code>)
-                <br>• <strong>Raspberry Pi 3A+ / 3B / 4B</strong> (<code>raspi3ap</code>, <code>raspi3b</code>, <code>raspi4b</code> — режим совместимости AArch32)
-                <br>• <strong>QEMU ARM Virt / Versal</strong> (<code>virt</code>, <code>Cortex-A15</code>)</li>
+              <li><strong>Проверено на реальном оборудовании и в QEMU:</strong>
+                <br>• <strong>Qualcomm Dragonwing™ RB3 Gen 2 (QCS6490)</strong> — <em>реальная плата в Qualcomm Device Cloud</em>: <strong>Qualcomm Linux 1.6</strong> (ядро <code>6.6.97</code>, <code>aarch64</code>) — запуск с первого раза без зависимостей, бинарник <strong>122.8 КБ</strong>, физическая память <strong>220 КБ</strong> (<code>Private_Dirty / Pss</code>), <code>VmSize 972 КБ</code>.
+                <br>• <strong>QEMU ARM (user-mode):</strong> <strong>Raspberry Pi Zero / A+</strong> (<code>raspi0</code>, <code>raspi1ap</code> — <code>ARM1176</code>), <strong>Orange Pi PC / Pi 2B</strong> (<code>cortex-a7</code>), <strong>Cubieboard</strong> (<code>cortex-a8</code>), <strong>Pi 3A+ / 3B / 4B</strong> (AArch32 compat), <strong>QEMU ARM Virt</strong> (<code>cortex-a15</code>).</li>
               <li><strong>Вторая жизнь ретро-ПК (отдельная сборка 32-bit x86):</strong> проверена в <code>qemu-i386</code> под эмуляцией процессоров <code>486</code> и <code>pentium</code> — работает на лёгких 32-битных ОС (MicroCore / Tiny Core на <code>i486DX</code> / <code>Pentium I</code>; antiX / Debian 12 i386 на <code>Pentium III/IV</code> с 512+ МБ ОЗУ). <em>(Важно: совместимость бинарника TDlinux (<code>i486</code>) и требования самой базовой ОС — это разные вещи; например, Debian 13 больше не поддерживает <code>i486</code>/<code>Pentium I–III</code>.)</em></li>
             </ul>
           </div>
@@ -263,12 +260,9 @@ tar -xzf tdlinux-free-linux-*.tar.gz &amp;&amp; cd tdlinux-free* &amp;&amp; ./td
           <div class="feature-box">
             <h4>🍓 Raspberry Pi, Orange Pi, Cubieboard &amp; Legacy PCs</h4>
             <ul>
-              <li><strong>Verified in QEMU across ARM CPU families:</strong>
-                <br>• <strong>Raspberry Pi Zero / A+</strong> (<code>raspi0</code>, <code>raspi1ap</code> — <code>ARM1176</code> / <code>ARMv6Z</code>)
-                <br>• <strong>Orange Pi PC / Raspberry Pi 2B</strong> (<code>orangepi-pc</code>, <code>raspi2b</code> — <code>Cortex-A7</code>)
-                <br>• <strong>Cubieboard</strong> (<code>cubieboard</code> — <code>Cortex-A8</code>)
-                <br>• <strong>Raspberry Pi 3A+ / 3B / 4B</strong> (<code>raspi3ap</code>, <code>raspi3b</code>, <code>raspi4b</code> — AArch32 compat)
-                <br>• <strong>QEMU ARM Virt / Versal</strong> (<code>virt</code>, <code>Cortex-A15</code>)</li>
+              <li><strong>Verified on Real Hardware &amp; in QEMU:</strong>
+                <br>• <strong>Qualcomm Dragonwing™ RB3 Gen 2 (QCS6490)</strong> — <em>real board in Qualcomm Device Cloud</em>: <strong>Qualcomm Linux 1.6</strong> (Kernel <code>6.6.97</code>, <code>aarch64</code>) — zero-dependency first-run boot, <strong>122.8 KB</strong> binary, <strong>220 KB</strong> physical RAM (<code>Private_Dirty / Pss</code>), <code>VmSize 972 KB</code>.
+                <br>• <strong>QEMU ARM:</strong> <strong>Raspberry Pi Zero / A+</strong> (<code>ARM1176</code>), <strong>Orange Pi PC / Pi 2B</strong> (<code>Cortex-A7</code>), <strong>Cubieboard</strong> (<code>Cortex-A8</code>), <strong>Pi 3A+ / 3B / 4B</strong> (AArch32 compat), <strong>QEMU ARM Virt</strong> (<code>Cortex-A15</code>).</li>
               <li><strong>Revive Vintage Hardware (Dedicated 32-bit x86 build):</strong> verified in <code>qemu-i386</code> under <code>486</code> and <code>pentium</code> CPU emulation — runs on MicroCore/Tiny Core (<code>i486DX</code> / <code>Pentium I</code>) or antiX / Debian 12 i386 (<code>Pentium III/IV</code>, 512+ MB RAM).</li>
             </ul>
           </div>

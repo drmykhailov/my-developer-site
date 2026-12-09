@@ -123,6 +123,38 @@ tar -xzf tdlinux-free-linux-arm-universal.tar.gz &amp;&amp; cd tdlinux-free-arm 
             </ul>
           </div>
         </div>
+
+        <h3 style="margin-top: 2rem;">🔌 Как перенести на флешку и запустить на мини-ПК (Raspberry Pi / Orange Pi)</h3>
+        <div class="feature-grid">
+          <div class="feature-box">
+            <h4>1️⃣ Через обычную USB-флешку</h4>
+            <ol style="padding-left: 1.2rem; line-height: 1.65;">
+              <li>Скачайте <code>tdlinux-free-linux-arm-universal.tar.gz</code> (980 КБ) на компьютер и скопируйте файл на USB-флешку (FAT32 / exFAT / ext4).</li>
+              <li>Вставьте флешку в мини-ПК с Linux (Raspberry Pi OS, Armbian, Debian, DietPi и т.д.).</li>
+              <li>Если вы в голой консоли без авто-монтирования, найдите флешку командой <code>lsblk</code> (обычно <code>/dev/sda1</code>) и подключите её:
+                <pre style="margin: 0.4rem 0; padding: 0.6rem; background: rgba(15, 23, 42, 0.85); border-radius: 6px; overflow-x: auto;">sudo mkdir -p /mnt/usb &amp;&amp; sudo mount /dev/sda1 /mnt/usb</pre>
+              </li>
+              <li>Скопируйте архив, распакуйте и запустите:
+                <pre style="margin: 0.4rem 0; padding: 0.6rem; background: rgba(15, 23, 42, 0.85); border-radius: 6px; overflow-x: auto;">cp /mnt/usb/tdlinux-free-linux-arm-universal.tar.gz ~/
+cd ~ &amp;&amp; tar -xzf tdlinux-free-linux-arm-universal.tar.gz
+cd tdlinux-free-arm &amp;&amp; ./start.sh</pre>
+              </li>
+            </ol>
+          </div>
+          <div class="feature-box">
+            <h4>2️⃣ По сети (SSH) или прямо на SD-карту</h4>
+            <ul>
+              <li><strong>Напрямую с интернета на плате:</strong>
+                <pre style="margin: 0.4rem 0; padding: 0.6rem; background: rgba(15, 23, 42, 0.85); border-radius: 6px; overflow-x: auto;">wget https://drmykhailov.github.io/my-developer-site/downloads/tdlinux-free-linux-arm-universal.tar.gz
+tar -xzf tdlinux-free-linux-arm-universal.tar.gz &amp;&amp; cd tdlinux-free-arm &amp;&amp; ./start.sh</pre>
+              </li>
+              <li><strong>С ПК на плату по SSH (без флешки):</strong>
+                <pre style="margin: 0.4rem 0; padding: 0.6rem; background: rgba(15, 23, 42, 0.85); border-radius: 6px; overflow-x: auto;">scp tdlinux-free-linux-arm-universal.tar.gz pi@IP_ПЛАТЫ:~/</pre>
+              </li>
+              <li><strong>Совместимость ОС:</strong> работает на Raspberry Pi OS (32-bit и 64-bit), Armbian, Debian, Ubuntu, DietPi, Kali ARM. <em>(На 64-битных ОС требуется стандартная поддержка 32-битных бинарников <code>CONFIG_COMPAT</code> в ядре — в Raspberry Pi OS 64-bit и Armbian она включена по умолчанию.)</em></li>
+            </ul>
+          </div>
+        </div>
       </section>
     </div>
     <div class="footer">
@@ -208,6 +240,30 @@ tar -xzf tdlinux-free-linux-arm-universal.tar.gz &amp;&amp; cd tdlinux-free-arm 
               <li>Dual-pane File Manager, Notes, To-Do (10,000 tasks), Calendar, Book Reader, Clipboard History, Calculator, Audio Recorder, Clock/Timer/NTP, Weather, Web Browser, AI Chat, Quiz Generator, Studio IDE, Top &amp; 8 Linux system tools (Network, Traffic, Bluetooth, Audio, Disks, GPU, Power, Services).</li>
               <li><strong>Encrypted TDlink Phone Sync (Tdroid):</strong> QR pairing, clipboard, notifications &amp; battery, file/photo/contacts (<code>.vcf</code>) transfer, URL opening, and notes/tasks/calendar sync.</li>
               <li><strong>14 Built-in Games:</strong> Snake, Tetris, 2048, Minesweeper, Sokoban, Pong, Space Invaders, Roguelike, 15-Puzzle, Sea Battle, Bulls &amp; Cows, Mafia, Alias, Truth or Dare.</li>
+            </ul>
+          </div>
+        </div>
+
+        <h3 style="margin-top: 2rem;">🔌 How to Copy to USB Flash &amp; Run on Mini-PCs (Raspberry Pi / Orange Pi)</h3>
+        <div class="feature-grid">
+          <div class="feature-box">
+            <h4>1️⃣ Via USB Flash Drive</h4>
+            <ol style="padding-left: 1.2rem; line-height: 1.65;">
+              <li>Download <code>tdlinux-free-linux-arm-universal.tar.gz</code> (980 KB) and copy it onto a USB stick.</li>
+              <li>Plug the USB stick into your Raspberry Pi / Orange Pi running Linux (Raspberry Pi OS, Armbian, Debian, DietPi).</li>
+              <li>Mount the stick in TTY/SSH (check device with <code>lsblk</code>, e.g. <code>/dev/sda1</code>):
+                <pre style="margin: 0.4rem 0; padding: 0.6rem; background: rgba(15, 23, 42, 0.85); border-radius: 6px; overflow-x: auto;">sudo mkdir -p /mnt/usb &amp;&amp; sudo mount /dev/sda1 /mnt/usb
+cp /mnt/usb/tdlinux-free-linux-arm-universal.tar.gz ~/
+cd ~ &amp;&amp; tar -xzf tdlinux-free-linux-arm-universal.tar.gz
+cd tdlinux-free-arm &amp;&amp; ./start.sh</pre>
+              </li>
+            </ol>
+          </div>
+          <div class="feature-box">
+            <h4>2️⃣ Direct Download / SSH &amp; OS Compatibility</h4>
+            <ul>
+              <li><strong>Direct download on the board:</strong> <code>wget https://drmykhailov.github.io/my-developer-site/downloads/tdlinux-free-linux-arm-universal.tar.gz</code></li>
+              <li><strong>Supported OS:</strong> Raspberry Pi OS (32/64-bit), Armbian, Debian, Ubuntu, DietPi, Kali ARM. <em>(64-bit kernels require standard 32-bit <code>CONFIG_COMPAT</code> support, enabled by default in Raspberry Pi OS &amp; Armbian.)</em></li>
             </ul>
           </div>
         </div>

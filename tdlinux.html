@@ -1,0 +1,314 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta name="google-site-verification" content="google4e4f37c09313d2cf" />
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>TDlinux — Сверхлёгкая текстовая среда рабочего стола для Linux | Anton Mykhailov</title>
+  <meta name="description" content="TDlinux Free — сверхлёгкая оконная TUI-оболочка для Linux: ~324 КБ ОЗУ, ~2.1 МБ на диске, 24+ встроенных программ, 14 игр, синхронизация со смартфоном Tdroid. Работает на Raspberry Pi, Orange Pi и ПК уровня Pentium I." />
+  <meta property="og:title" content="TDlinux — Ultra-Lightweight Linux TUI Desktop" />
+  <meta property="og:description" content="Windowed Linux desktop using ~324 KB RAM and 2.1 MB disk. Runs on Raspberry Pi, Orange Pi, and Pentium I systems." />
+  <meta property="og:url" content="https://drmykhailov.github.io/my-developer-site/tdlinux.html" />
+  <meta property="og:type" content="website" />
+  <link rel="help" type="text/plain" href="llms.txt" title="LLM context file" />
+  <link rel="help" type="text/plain" href="llms-full.txt" title="Full LLM technical specification" />
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+  <div class="top-bar">
+    <div class="logo">⚡ Anton Mykhailov — Systems & TUI Development</div>
+    <div class="lang-switcher">
+      <button class="lang-btn active" id="btn-ru" onclick="setLang('ru')">RU</button>
+      <button class="lang-btn" id="btn-en" onclick="setLang('en')">EN</button>
+      <button class="lang-btn" id="btn-de" onclick="setLang('de')">DE</button>
+      <button class="lang-btn" id="btn-uk" onclick="setLang('uk')">UK</button>
+    </div>
+  </div>
+
+  <!-- ==================== RUSSIAN ==================== -->
+  <div id="view-ru" class="lang-view active">
+    <header>
+      <h1>🖥️ TDlinux — Сверхлёгкая оконная среда для Linux</h1>
+      <p>Полноценный рабочий стол прямо в терминале или системной консоли без X11 и Wayland: ~324 КБ ОЗУ, 24+ утилит, 14 игр и связь со смартфоном Tdroid.</p>
+      <nav class="nav-bar">
+        <a href="index.html">🏠 Главная</a>
+        <a href="unitest.html">📝 UniTest</a>
+        <a href="network-audit.html">🛡️ Network Audit</a>
+        <a href="tdroid.html">📱 Tdroid</a>
+        <a href="tdlinux.html" style="background: rgba(56, 189, 248, 0.25); border-color: #38bdf8; color: #fff;">🖥️ TDlinux</a>
+        <a href="tdscript.html">⚡ TDscript</a>
+        <a href="sevens.html">🃏 Семёрки и Девятки</a>
+        <a href="tcm.html">☯️ Каноны ТКМ</a>
+        <a href="legal.html">⚖️ Impressum & Datenschutz</a>
+      </nav>
+    </header>
+    <div class="container">
+      <section class="card" id="tdlinux-ru">
+        <h2>🖥️ TDlinux Free <span class="badge badge-green">Бесплатно • 1.1 МБ архив • ~324 КБ ОЗУ</span></h2>
+        <p>
+          <strong>TDlinux</strong> — это автономная оконная среда рабочего стола для Linux в классическом стиле Turbo Vision / Norton, созданная Антоном Михайловым. Оболочка работает <strong>напрямую в терминале, голой консоли (TTY) или по SSH</strong> — ей не требуются графические серверы (X11/Wayland), тяжёлые библиотеки (GTK/Qt) и видеопамять.
+        </p>
+
+        <div style="margin: 1.5rem 0; padding: 1.25rem; border-radius: 12px; background: rgba(16, 185, 129, 0.08); border: 1px solid rgba(16, 185, 129, 0.35);">
+          <h3 style="margin-top:0; color:#34d399;">⬇️ Скачать бесплатную версию для Linux (x86_64)</h3>
+          <p style="margin-bottom: 0.9rem;">Полный автономный комплект: основная оболочка (<strong>123 КБ</strong>), 24 встроенные утилиты, 14 игр и 4 языка интерфейса (RU / EN / DE / UK). Без установки зависимостей и без исходного кода.</p>
+          <a href="downloads/tdlinux-free-linux-x64.tar.gz" class="btn-download" download style="display:inline-block; padding: 0.75rem 1.4rem; background: #10b981; color: #042f2e; font-weight: 700; border-radius: 8px; text-decoration: none;">📦 Скачать TDlinux Free (1.1 МБ .tar.gz)</a>
+          <pre style="margin-top: 1rem; padding: 0.85rem; background: rgba(15, 23, 42, 0.85); border-radius: 8px; overflow-x: auto; font-size: 0.9rem;">tar -xzf tdlinux-free-linux-x64.tar.gz
+cd tdlinux-free
+./tdlinux</pre>
+        </div>
+
+        <h3>⚡ Рекордная экономия памяти и работа на любом «железе»</h3>
+        <div class="feature-grid">
+          <div class="feature-box">
+            <h4>💾 Минимум на диске и в ОЗУ</h4>
+            <ul>
+              <li><strong>Ядро оболочки:</strong> всего <strong>123 КБ</strong> на диске и <strong>~324 КБ ОЗУ</strong> в простое (меньше половины мегабайта!).</li>
+              <li><strong>Весь пакет из 24+ программ и 14 игр:</strong> всего <strong>~2.1 МБ</strong> в распакованном виде.</li>
+              <li><strong>Нулевая нагрузка в простое:</strong> прикладные программы загружаются только при открытии окна и мгновенно возвращают 100% памяти системе после закрытия.</li>
+            </ul>
+          </div>
+          <div class="feature-box">
+            <h4>🍓 Raspberry Pi, Orange Pi и старые ПК (Pentium I и старше)</h4>
+            <ul>
+              <li><strong>Одноплатники и IoT:</strong> идеально для <strong>Raspberry Pi, Orange Pi</strong>, роутеров, серверов и промышленных мини-ПК — работает даже без монитора по SSH.</li>
+              <li><strong>Вторая жизнь ретро-ПК:</strong> запускается на компьютерах уровня <strong>Pentium I (и даже более ранних 486/386)</strong> с минимальной оперативной памятью, где современные GNOME/KDE/XFCE физически не способны загрузиться.</li>
+            </ul>
+          </div>
+        </div>
+
+        <h3 style="margin-top: 2rem;">🧩 Все возможности и встроенные программы TDlinux</h3>
+        <div class="feature-grid">
+          <div class="feature-box">
+            <h4>🪟 Полноценный оконный интерфейс и мышь</h4>
+            <ul>
+              <li>Свободное перемещение и изменение размера окон мышью, сворачивание в 1-строчную иконку, разворачивание на весь экран, закрытие двойным кликом по угловому квадратику.</li>
+              <li>Левая панель <strong>«Задачи»</strong> (мгновенное переключение окон, сворачивается в тонкую линию) и правая панель <strong>«Монитор»</strong> (CPU, RAM, Swap, диск, сеть, температуры CPU/GPU/NVMe и обороты вентиляторов с группировкой).</li>
+              <li><strong>8 цветовых тем</strong> и мгновенное переключение языков: русский, английский, немецкий, украинский (<code>Alt+L</code>).</li>
+            </ul>
+          </div>
+          <div class="feature-box">
+            <h4>📁 Продуктивность, файлы и медиа</h4>
+            <ul>
+              <li><strong>Двухпанельный файловый менеджер (Nav):</strong> копирование, перенос, удаление, просмотр и навигация.</li>
+              <li><strong>Заметки, Календарь и Менеджер задач (To-Do):</strong> поддержка до 10 000 задач с фильтрами, приоритетами и синхронизацией.</li>
+              <li><strong>Читалка книг, Буфер обмена (с историей), Калькулятор, Диктофон, Часы/Таймер/Планировщик (с NTP и часовыми поясами), Погода и Текстовый веб-браузер.</strong></li>
+            </ul>
+          </div>
+          <div class="feature-box">
+            <h4>🛠️ Системное управление и разработка</h4>
+            <ul>
+              <li><strong>8 системных модулей:</strong> TD-Сеть (Wi-Fi/Ethernet/VPN), TD-Трафик, TD-Bluetooth, TD-Аудио, TD-Диски (флешки/разделы), TD-GPU, TD-Питание, TD-Службы.</li>
+              <li><strong>ИИ-Чат (LLM)</strong>, <strong>Генератор тестов и экзаменатор</strong>, <strong>Студия скриптов</strong>, <strong>Диспетчер процессов (Top)</strong>, <strong>SysInfo</strong> и <strong>Сканер/Менеджер программ</strong>.</li>
+              <li>В любом окне запускаются любые стандартные консольные программы Linux.</li>
+            </ul>
+          </div>
+          <div class="feature-box">
+            <h4>📱 Связь со смартфоном (TDlink ↔ Tdroid) и 14 игр</h4>
+            <ul>
+              <li><strong>Защищённая привязка по QR-коду</strong> (локальная сеть, P2P и резервный зашифрованный туннель без облачных посредников).</li>
+              <li>Передача буфера обмена, уведомления и заряд батареи смартфона, отправка файлов/фото/контактов (<code>.vcf</code>) на ПК, открытие ссылок в браузере и синхронизация заметок, задач и календаря.</li>
+              <li><strong>14 встроенных классических игр:</strong> Змейка, Тетрис, 2048, Сапёр, Сокобан, Понг, Space Invaders, Roguelike, Пятнашки, Морской бой, Быки и коровы, Мафия, Alias, Правда или действие.</li>
+            </ul>
+          </div>
+        </div>
+      </section>
+    </div>
+    <div class="footer">
+      &copy; 2026 Anton Mykhailov. Все права защищены. | Halberstadt, Germany | <a href="legal.html" style="color: #94a3b8;">Impressum &amp; Datenschutz</a>
+    </div>
+  </div>
+
+  <!-- ==================== ENGLISH ==================== -->
+  <div id="view-en" class="lang-view">
+    <header>
+      <h1>🖥️ TDlinux — Ultra-Lightweight TUI Desktop for Linux</h1>
+      <p>Full windowed desktop directly in your terminal or TTY console without X11 or Wayland: ~324 KB RAM, 24+ built-in apps, 14 games, and encrypted Tdroid phone sync.</p>
+      <nav class="nav-bar">
+        <a href="index.html">🏠 Home</a>
+        <a href="unitest.html">📝 UniTest</a>
+        <a href="network-audit.html">🛡️ Network Audit</a>
+        <a href="tdroid.html">📱 Tdroid</a>
+        <a href="tdlinux.html" style="background: rgba(56, 189, 248, 0.25); border-color: #38bdf8; color: #fff;">🖥️ TDlinux</a>
+        <a href="tdscript.html">⚡ TDscript</a>
+        <a href="sevens.html">🃏 Sevens &amp; Nines</a>
+        <a href="tcm.html">☯️ TCM Canons</a>
+        <a href="legal.html">⚖️ Legal</a>
+      </nav>
+    </header>
+    <div class="container">
+      <section class="card" id="tdlinux-en">
+        <h2>🖥️ TDlinux Free <span class="badge badge-green">Free • 1.1 MB Archive • ~324 KB RAM</span></h2>
+        <p>
+          <strong>TDlinux</strong> is a standalone windowed desktop environment for Linux inspired by classic Turbo Vision / Norton Commander interfaces, created by Anton Mykhailov. It runs directly inside any terminal, raw Linux TTY console, or over SSH — requiring zero X11/Wayland, zero GTK/Qt, and zero GPU memory.
+        </p>
+
+        <div style="margin: 1.5rem 0; padding: 1.25rem; border-radius: 12px; background: rgba(16, 185, 129, 0.08); border: 1px solid rgba(16, 185, 129, 0.35);">
+          <h3 style="margin-top:0; color:#34d399;">⬇️ Download Free Linux Edition (x86_64)</h3>
+          <p style="margin-bottom: 0.9rem;">Complete standalone binary bundle: core desktop (<strong>123 KB</strong>), 24 utilities, 14 games, and 4 UI languages (EN / RU / DE / UK). Zero external dependencies.</p>
+          <a href="downloads/tdlinux-free-linux-x64.tar.gz" class="btn-download" download style="display:inline-block; padding: 0.75rem 1.4rem; background: #10b981; color: #042f2e; font-weight: 700; border-radius: 8px; text-decoration: none;">📦 Download TDlinux Free (1.1 MB .tar.gz)</a>
+          <pre style="margin-top: 1rem; padding: 0.85rem; background: rgba(15, 23, 42, 0.85); border-radius: 8px; overflow-x: auto; font-size: 0.9rem;">tar -xzf tdlinux-free-linux-x64.tar.gz
+cd tdlinux-free
+./tdlinux</pre>
+        </div>
+
+        <h3>⚡ Extreme Memory Efficiency &amp; Legacy Hardware Support</h3>
+        <div class="feature-grid">
+          <div class="feature-box">
+            <h4>💾 Tiny Disk &amp; RAM Footprint</h4>
+            <ul>
+              <li><strong>Desktop Core:</strong> only <strong>123 KB</strong> on disk and <strong>~324 KB RAM</strong> at idle (under half a megabyte!).</li>
+              <li><strong>Full Suite (24+ apps &amp; 14 games):</strong> only <strong>~2.1 MB</strong> unpacked.</li>
+              <li><strong>On-Demand Execution:</strong> apps load only when opened and return 100% of their RAM to the OS immediately upon closing.</li>
+            </ul>
+          </div>
+          <div class="feature-box">
+            <h4>🍓 Raspberry Pi, Orange Pi &amp; Pentium I Era PCs</h4>
+            <ul>
+              <li><strong>Single-Board Computers:</strong> ideal for <strong>Raspberry Pi, Orange Pi</strong>, home servers, and headless machines over SSH.</li>
+              <li><strong>Revive Vintage Hardware:</strong> runs smoothly on <strong>Pentium I and even older systems</strong> where modern graphical desktops cannot boot.</li>
+            </ul>
+          </div>
+        </div>
+
+        <h3 style="margin-top: 2rem;">🧩 Full Feature Set</h3>
+        <div class="feature-grid">
+          <div class="feature-box">
+            <h4>🪟 Window Manager &amp; Hardware Monitor</h4>
+            <ul>
+              <li>Full mouse support: drag/resize windows, minimize to 1-line floating icon, maximize, double-click corner box to close.</li>
+              <li>Collapsible left <strong>Tasks</strong> panel and right <strong>Monitor</strong> panel (CPU, RAM, Swap, Disk, Network, grouped CPU/GPU/NVMe temperatures &amp; fan RPMs).</li>
+              <li>8 themes &amp; instant 4-language switching (<code>Alt+L</code>).</li>
+            </ul>
+          </div>
+          <div class="feature-box">
+            <h4>📁 Productivity, System, Phone Sync &amp; 14 Games</h4>
+            <ul>
+              <li>Dual-pane File Manager, Notes, To-Do (10,000 tasks), Calendar, Book Reader, Clipboard History, Calculator, Audio Recorder, Clock/Timer/NTP, Weather, Web Browser, AI Chat, Quiz Generator, Studio IDE, Top &amp; 8 Linux system tools (Network, Traffic, Bluetooth, Audio, Disks, GPU, Power, Services).</li>
+              <li><strong>Encrypted TDlink Phone Sync (Tdroid):</strong> QR pairing, clipboard, notifications &amp; battery, file/photo/contacts (<code>.vcf</code>) transfer, URL opening, and notes/tasks/calendar sync.</li>
+              <li><strong>14 Built-in Games:</strong> Snake, Tetris, 2048, Minesweeper, Sokoban, Pong, Space Invaders, Roguelike, 15-Puzzle, Sea Battle, Bulls &amp; Cows, Mafia, Alias, Truth or Dare.</li>
+            </ul>
+          </div>
+        </div>
+      </section>
+    </div>
+    <div class="footer">
+      &copy; 2026 Anton Mykhailov. All rights reserved. | Halberstadt, Germany | <a href="legal.html" style="color: #94a3b8;">Impressum &amp; Datenschutz</a>
+    </div>
+  </div>
+
+  <!-- ==================== GERMAN ==================== -->
+  <div id="view-de" class="lang-view">
+    <header>
+      <h1>🖥️ TDlinux — Ultraleichte TUI-Desktop-Umgebung für Linux</h1>
+      <p>Vollständiger Fenster-Desktop direkt im Terminal oder auf der TTY-Konsole ohne X11/Wayland: ~324 KB RAM, 24+ Programme, 14 Spiele und verschlüsselte Smartphone-Synchronisation.</p>
+      <nav class="nav-bar">
+        <a href="index.html">🏠 Startseite</a>
+        <a href="unitest.html">📝 UniTest</a>
+        <a href="network-audit.html">🛡️ Network Audit</a>
+        <a href="tdroid.html">📱 Tdroid</a>
+        <a href="tdlinux.html" style="background: rgba(56, 189, 248, 0.25); border-color: #38bdf8; color: #fff;">🖥️ TDlinux</a>
+        <a href="tdscript.html">⚡ TDscript</a>
+        <a href="sevens.html">🃏 Siebener &amp; Neuner</a>
+        <a href="tcm.html">☯️ TCM-Kanons</a>
+        <a href="legal.html">⚖️ Impressum &amp; Datenschutz</a>
+      </nav>
+    </header>
+    <div class="container">
+      <section class="card" id="tdlinux-de">
+        <h2>🖥️ TDlinux Free <span class="badge badge-green">Kostenlos • 1,1 MB Archiv • ~324 KB RAM</span></h2>
+        <p>
+          <strong>TDlinux</strong> ist eine eigenständige Fenster-Desktop-Umgebung für Linux im klassischen Turbo-Vision-Stil von Anton Mykhailov. Sie läuft direkt im Terminal, in der Linux-Konsole (TTY) oder über SSH — ganz ohne X11, Wayland, GTK oder Qt.
+        </p>
+
+        <div style="margin: 1.5rem 0; padding: 1.25rem; border-radius: 12px; background: rgba(16, 185, 129, 0.08); border: 1px solid rgba(16, 185, 129, 0.35);">
+          <h3 style="margin-top:0; color:#34d399;">⬇️ Kostenlose Linux-Version herunterladen (x86_64)</h3>
+          <a href="downloads/tdlinux-free-linux-x64.tar.gz" class="btn-download" download style="display:inline-block; padding: 0.75rem 1.4rem; background: #10b981; color: #042f2e; font-weight: 700; border-radius: 8px; text-decoration: none;">📦 TDlinux Free herunterladen (1,1 MB .tar.gz)</a>
+          <pre style="margin-top: 1rem; padding: 0.85rem; background: rgba(15, 23, 42, 0.85); border-radius: 8px; overflow-x: auto; font-size: 0.9rem;">tar -xzf tdlinux-free-linux-x64.tar.gz
+cd tdlinux-free
+./tdlinux</pre>
+        </div>
+
+        <div class="feature-grid">
+          <div class="feature-box">
+            <h4>💾 Minimaler Speicherbedarf &amp; Hardware-Kompatibilität</h4>
+            <ul>
+              <li><strong>Kern:</strong> nur <strong>123 KB</strong> auf der Festplatte und <strong>~324 KB RAM</strong> im Leerlauf; komplettes Paket ~2,1 MB.</li>
+              <li>Läuft mühelos auf <strong>Raspberry Pi, Orange Pi</strong> sowie auf historischen Rechnern der <strong>Pentium-I-Klasse und älter</strong>.</li>
+            </ul>
+          </div>
+          <div class="feature-box">
+            <h4>🧩 Funktionen, Systemtools, Tdroid-Sync &amp; 14 Spiele</h4>
+            <ul>
+              <li>Mausbedienung, Aufgaben- &amp; Hardware-Monitor (CPU/GPU/NVMe-Temperaturen &amp; Lüfter), 8 Themen, 4 Sprachen (DE/EN/RU/UK).</li>
+              <li>Dateimanager, Notizen, Aufgaben (bis 10.000), Kalender, E-Book-Reader, Zwischenablage, Taschenrechner, Rekorder, Uhr/Timer/NTP, Wetter, Webbrowser, KI-Chat, Quiz-Generator, Studio &amp; 8 Systemmodule.</li>
+              <li>Verschlüsselte Smartphone-Kopplung per QR-Code (Zwischenablage, Akku/Benachrichtigungen, Dateien, Kontakte <code>.vcf</code>, Fotos, URLs) + 14 klassische TUI-Spiele.</li>
+            </ul>
+          </div>
+        </div>
+      </section>
+    </div>
+    <div class="footer">
+      &copy; 2026 Anton Mykhailov. Alle Rechte vorbehalten. | Halberstadt, Deutschland | <a href="legal.html" style="color: #94a3b8;">Impressum &amp; Datenschutz</a>
+    </div>
+  </div>
+
+  <!-- ==================== UKRAINIAN ==================== -->
+  <div id="view-uk" class="lang-view">
+    <header>
+      <h1>🖥️ TDlinux — Надлегке віконне середовище для Linux</h1>
+      <p>Повноцінний робочий стіл прямо в терміналі або консолі без X11 і Wayland: ~324 КБ ОЗП, 24+ програм, 14 ігор та шифрована синхронізація зі смартфоном Tdroid.</p>
+      <nav class="nav-bar">
+        <a href="index.html">🏠 Головна</a>
+        <a href="unitest.html">📝 UniTest</a>
+        <a href="network-audit.html">🛡️ Network Audit</a>
+        <a href="tdroid.html">📱 Tdroid</a>
+        <a href="tdlinux.html" style="background: rgba(56, 189, 248, 0.25); border-color: #38bdf8; color: #fff;">🖥️ TDlinux</a>
+        <a href="tdscript.html">⚡ TDscript</a>
+        <a href="sevens.html">🃏 Сімки та Дев'ятки</a>
+        <a href="tcm.html">☯️ Канони ТКМ</a>
+        <a href="legal.html">⚖️ Impressum &amp; Datenschutz</a>
+      </nav>
+    </header>
+    <div class="container">
+      <section class="card" id="tdlinux-uk">
+        <h2>🖥️ TDlinux Free <span class="badge badge-green">Безкоштовно • 1.1 МБ архів • ~324 КБ ОЗП</span></h2>
+        <p>
+          <strong>TDlinux</strong> — це автономне віконне середовище робочого столу для Linux у класичному стилі Turbo Vision від Антона Михайлова. Працює безпосередньо в терміналі, консолі TTY або через SSH без X11, Wayland, GTK чи Qt.
+        </p>
+
+        <div style="margin: 1.5rem 0; padding: 1.25rem; border-radius: 12px; background: rgba(16, 185, 129, 0.08); border: 1px solid rgba(16, 185, 129, 0.35);">
+          <h3 style="margin-top:0; color:#34d399;">⬇️ Завантажити безкоштовну версію для Linux (x86_64)</h3>
+          <a href="downloads/tdlinux-free-linux-x64.tar.gz" class="btn-download" download style="display:inline-block; padding: 0.75rem 1.4rem; background: #10b981; color: #042f2e; font-weight: 700; border-radius: 8px; text-decoration: none;">📦 Завантажити TDlinux Free (1.1 МБ .tar.gz)</a>
+          <pre style="margin-top: 1rem; padding: 0.85rem; background: rgba(15, 23, 42, 0.85); border-radius: 8px; overflow-x: auto; font-size: 0.9rem;">tar -xzf tdlinux-free-linux-x64.tar.gz
+cd tdlinux-free
+./tdlinux</pre>
+        </div>
+
+        <div class="feature-grid">
+          <div class="feature-box">
+            <h4>💾 Рекордна економія пам'яті</h4>
+            <ul>
+              <li><strong>Ядро оболонки:</strong> лише <strong>123 КБ</strong> на диску та <strong>~324 КБ ОЗП</strong> у режимі очікування; весь пакет із 24+ програм та 14 ігор — ~2.1 МБ.</li>
+              <li>Працює на <strong>Raspberry Pi, Orange Pi</strong> та старих ПК рівня <strong>Pentium I і навіть старіших</strong>.</li>
+            </ul>
+          </div>
+          <div class="feature-box">
+            <h4>🧩 Усі функції та синхронізація Tdroid</h4>
+            <ul>
+              <li>Підтримка миші, монітор сенсорів/вентиляторів, 8 тем, 4 мови (UK/RU/EN/DE), двопанельний файловий менеджер, нотатки, задачі (до 10 000), календар, читалка, диктофон, браузер, ШІ-чат, 8 системних модулів та 14 ігор.</li>
+              <li>Шифрована прив'язка до <strong>Tdroid</strong> за QR-кодом: буфер обміну, заряд батареї, файли, фото, контакти (<code>.vcf</code>), URL та синхронізація нотаток, задач і календаря.</li>
+            </ul>
+          </div>
+        </div>
+      </section>
+    </div>
+    <div class="footer">
+      &copy; 2026 Anton Mykhailov. Всі права захищено. | Halberstadt, Germany | <a href="legal.html" style="color: #94a3b8;">Impressum &amp; Datenschutz</a>
+    </div>
+  </div>
+
+  <script src="js/site.js"></script>
+</body>
+</html>

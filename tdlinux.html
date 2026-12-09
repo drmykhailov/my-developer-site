@@ -62,6 +62,8 @@
             <a href="downloads/tdlinux-free-linux-x86-32bit.tar.gz" class="btn-download" download style="display:inline-block; padding: 0.75rem 1.3rem; background: #f59e0b; color: #451a03; font-weight: 700; border-radius: 8px; text-decoration: none;">💾 32-bit x86 (i486 / Pentium I–IV • 900 КБ)</a>
             <a href="downloads/tdlinux-free_1.0.0_amd64.snap" class="btn-download" download style="display:inline-block; padding: 0.75rem 1.3rem; background: #ec4899; color: #fff; font-weight: 700; border-radius: 8px; text-decoration: none;">🏭 Ubuntu Core / ctrlX OS (.snap amd64 • 968 КБ)</a>
             <a href="downloads/tdlinux-free_1.0.0_arm64.snap" class="btn-download" download style="display:inline-block; padding: 0.75rem 1.3rem; background: #a855f7; color: #fff; font-weight: 700; border-radius: 8px; text-decoration: none;">🏭 ctrlX CORE (.snap arm64 • 968 КБ)</a>
+            <a href="downloads/tdlinux-siemens-industrial-edge-x64.tar.gz" class="btn-download" download style="display:inline-block; padding: 0.75rem 1.3rem; background: #06b6d4; color: #083344; font-weight: 700; border-radius: 8px; text-decoration: none;">🐳 Siemens Industrial Edge (Docker + ttyd • 1.1 МБ)</a>
+            <a href="downloads/tdlinux-phoenix-plcnext-universal.tar.gz" class="btn-download" download style="display:inline-block; padding: 0.75rem 1.3rem; background: #22c55e; color: #052e16; font-weight: 700; border-radius: 8px; text-decoration: none;">⚡ Phoenix PLCnext (AXC F / Virtual OCI • 3.4 МБ)</a>
           </div>
           <pre style="margin-top: 1rem; padding: 0.85rem; background: rgba(15, 23, 42, 0.85); border-radius: 8px; overflow-x: auto; font-size: 0.88rem;"># Ubuntu / Debian / Linux Mint / Pop!_OS / Kali:
 sudo apt install ./tdlinux-free_1.0.0_amd64.deb &amp;&amp; tdlinux
@@ -78,7 +80,15 @@ sudo snap connect tdlinux-free:system-observe
 tdlinux-free
 
 # Arch Linux / Manjaro / Alpine / Gentoo / Portable x86_64 и ARM64:
-tar -xzf tdlinux-free-linux-*.tar.gz &amp;&amp; cd tdlinux-free* &amp;&amp; ./tdlinux</pre>
+tar -xzf tdlinux-free-linux-*.tar.gz &amp;&amp; cd tdlinux-free* &amp;&amp; ./tdlinux
+
+# Siemens Industrial Edge (Docker + ttyd на порту 7681):
+tar -xzf tdlinux-siemens-industrial-edge-x64.tar.gz &amp;&amp; cd tdlinux-siemens-industrial-edge
+docker build -t tdlinux-industrial-edge:1.0.0 . &amp;&amp; docker run -d -p 7681:7681 tdlinux-industrial-edge:1.0.0
+
+# Phoenix Contact PLCnext (физический AXC F по SSH или Virtual PLCnext OCI):
+tar -xzf tdlinux-phoenix-plcnext-universal.tar.gz &amp;&amp; cd tdlinux-phoenix-plcnext
+./deploy-plcnext-ssh.sh &lt;IP_КОНТРОЛЛЕРА&gt; arm   # или docker build -t tdlinux-plcnext:1.0.0 .</pre>
         </div>
 
         <h3>⚡ Рекордная экономия памяти и работа на любом «железе»</h3>
@@ -96,6 +106,7 @@ tar -xzf tdlinux-free-linux-*.tar.gz &amp;&amp; cd tdlinux-free* &amp;&amp; ./td
             <ul>
               <li><strong>Проверено на реальном оборудовании и в QEMU:</strong>
                 <br>• <strong>Qualcomm Dragonwing™ RB3 Gen 2 (QCS6490)</strong> — <em>реальная плата в Qualcomm Device Cloud</em>: <strong>Qualcomm Linux 1.6</strong> (ядро <code>6.6.97</code>, <code>aarch64</code>) — запуск с первого раза без зависимостей, бинарник <strong>122.8 КБ</strong>, физическая память <strong>220 КБ</strong> (<code>Private_Dirty / Pss</code>), <code>VmSize 972 КБ</code>.
+                <br>• <strong>Siemens Industrial Edge &amp; Phoenix PLCnext (OCI / Podman):</strong> проверено в контейнерах — <code>tdlinux-industrial-edge</code> (Alpine + <code>ttyd</code>, образ <strong>13.7 МБ</strong>, HTTP 200 OK на порту 7681) и <code>tdlinux-plcnext</code> (<code>FROM scratch</code>, образ всего <strong>2.31 МБ</strong>).
                 <br>• <strong>QEMU ARM (user-mode):</strong> <strong>Raspberry Pi Zero / A+</strong> (<code>raspi0</code>, <code>raspi1ap</code> — <code>ARM1176</code>), <strong>Orange Pi PC / Pi 2B</strong> (<code>cortex-a7</code>), <strong>Cubieboard</strong> (<code>cortex-a8</code>), <strong>Pi 3A+ / 3B / 4B</strong> (AArch32 compat), <strong>QEMU ARM Virt</strong> (<code>cortex-a15</code>).</li>
               <li><strong>Вторая жизнь ретро-ПК (отдельная сборка 32-bit x86):</strong> проверена в <code>qemu-i386</code> под эмуляцией процессоров <code>486</code> и <code>pentium</code> — работает на лёгких 32-битных ОС (MicroCore / Tiny Core на <code>i486DX</code> / <code>Pentium I</code>; antiX / Debian 12 i386 на <code>Pentium III/IV</code> с 512+ МБ ОЗУ). <em>(Важно: совместимость бинарника TDlinux (<code>i486</code>) и требования самой базовой ОС — это разные вещи; например, Debian 13 больше не поддерживает <code>i486</code>/<code>Pentium I–III</code>.)</em></li>
             </ul>
@@ -245,6 +256,8 @@ fi</pre>
             <a href="downloads/tdlinux-free-linux-x86-32bit.tar.gz" class="btn-download" download style="display:inline-block; padding: 0.75rem 1.3rem; background: #f59e0b; color: #451a03; font-weight: 700; border-radius: 8px; text-decoration: none;">💾 32-bit x86 (i486 / Pentium • 900 KB)</a>
             <a href="downloads/tdlinux-free_1.0.0_amd64.snap" class="btn-download" download style="display:inline-block; padding: 0.75rem 1.3rem; background: #ec4899; color: #fff; font-weight: 700; border-radius: 8px; text-decoration: none;">🏭 Ubuntu Core / ctrlX OS (.snap amd64 • 968 KB)</a>
             <a href="downloads/tdlinux-free_1.0.0_arm64.snap" class="btn-download" download style="display:inline-block; padding: 0.75rem 1.3rem; background: #a855f7; color: #fff; font-weight: 700; border-radius: 8px; text-decoration: none;">🏭 ctrlX CORE (.snap arm64 • 968 KB)</a>
+            <a href="downloads/tdlinux-siemens-industrial-edge-x64.tar.gz" class="btn-download" download style="display:inline-block; padding: 0.75rem 1.3rem; background: #06b6d4; color: #083344; font-weight: 700; border-radius: 8px; text-decoration: none;">🐳 Siemens Industrial Edge (Docker + ttyd • 1.1 MB)</a>
+            <a href="downloads/tdlinux-phoenix-plcnext-universal.tar.gz" class="btn-download" download style="display:inline-block; padding: 0.75rem 1.3rem; background: #22c55e; color: #052e16; font-weight: 700; border-radius: 8px; text-decoration: none;">⚡ Phoenix PLCnext (AXC F / Virtual OCI • 3.4 MB)</a>
           </div>
           <pre style="margin-top: 1rem; padding: 0.85rem; background: rgba(15, 23, 42, 0.85); border-radius: 8px; overflow-x: auto; font-size: 0.88rem;"># Ubuntu / Debian / Mint:
 sudo apt install ./tdlinux-free_1.0.0_amd64.deb &amp;&amp; tdlinux
@@ -253,7 +266,15 @@ sudo apt install ./tdlinux-free_1.0.0_amd64.deb &amp;&amp; tdlinux
 sudo dnf install ./tdlinux-free-1.0.0-1.x86_64.rpm &amp;&amp; tdlinux
 
 # Arch / Manjaro / Alpine / Portable x86_64 &amp; ARM64:
-tar -xzf tdlinux-free-linux-*.tar.gz &amp;&amp; cd tdlinux-free* &amp;&amp; ./tdlinux</pre>
+tar -xzf tdlinux-free-linux-*.tar.gz &amp;&amp; cd tdlinux-free* &amp;&amp; ./tdlinux
+
+# Siemens Industrial Edge (Docker + ttyd on port 7681):
+tar -xzf tdlinux-siemens-industrial-edge-x64.tar.gz &amp;&amp; cd tdlinux-siemens-industrial-edge
+docker build -t tdlinux-industrial-edge:1.0.0 . &amp;&amp; docker run -d -p 7681:7681 tdlinux-industrial-edge:1.0.0
+
+# Phoenix Contact PLCnext (AXC F via SSH or Virtual PLCnext OCI):
+tar -xzf tdlinux-phoenix-plcnext-universal.tar.gz &amp;&amp; cd tdlinux-phoenix-plcnext
+./deploy-plcnext-ssh.sh &lt;CONTROLLER_IP&gt; arm   # or docker build -t tdlinux-plcnext:1.0.0 .</pre>
         </div>
 
         <h3>⚡ Extreme Memory Efficiency &amp; Legacy Hardware Support</h3>
@@ -271,6 +292,7 @@ tar -xzf tdlinux-free-linux-*.tar.gz &amp;&amp; cd tdlinux-free* &amp;&amp; ./td
             <ul>
               <li><strong>Verified on Real Hardware &amp; in QEMU:</strong>
                 <br>• <strong>Qualcomm Dragonwing™ RB3 Gen 2 (QCS6490)</strong> — <em>real board in Qualcomm Device Cloud</em>: <strong>Qualcomm Linux 1.6</strong> (Kernel <code>6.6.97</code>, <code>aarch64</code>) — zero-dependency first-run boot, <strong>122.8 KB</strong> binary, <strong>220 KB</strong> physical RAM (<code>Private_Dirty / Pss</code>), <code>VmSize 972 KB</code>.
+                <br>• <strong>Siemens Industrial Edge &amp; Phoenix PLCnext (OCI / Podman):</strong> verified in containers — <code>tdlinux-industrial-edge</code> (Alpine + <code>ttyd</code>, <strong>13.7 MB</strong> image, HTTP 200 OK on port 7681) and <code>tdlinux-plcnext</code> (<code>FROM scratch</code>, only <strong>2.31 MB</strong> image).
                 <br>• <strong>QEMU ARM:</strong> <strong>Raspberry Pi Zero / A+</strong> (<code>ARM1176</code>), <strong>Orange Pi PC / Pi 2B</strong> (<code>Cortex-A7</code>), <strong>Cubieboard</strong> (<code>Cortex-A8</code>), <strong>Pi 3A+ / 3B / 4B</strong> (AArch32 compat), <strong>QEMU ARM Virt</strong> (<code>Cortex-A15</code>).</li>
               <li><strong>Revive Vintage Hardware (Dedicated 32-bit x86 build):</strong> verified in <code>qemu-i386</code> under <code>486</code> and <code>pentium</code> CPU emulation — runs on MicroCore/Tiny Core (<code>i486DX</code> / <code>Pentium I</code>) or antiX / Debian 12 i386 (<code>Pentium III/IV</code>, 512+ MB RAM).</li>
             </ul>
@@ -388,6 +410,8 @@ fi</pre>
             <a href="downloads/tdlinux-free-linux-x64.tar.gz" class="btn-download" download style="display:inline-block; padding: 0.75rem 1.4rem; background: #10b981; color: #042f2e; font-weight: 700; border-radius: 8px; text-decoration: none;">📦 Linux x86_64 (64-Bit PC • 1,1 MB .tar.gz)</a>
             <a href="downloads/tdlinux-free-linux-x86-32bit.tar.gz" class="btn-download" download style="display:inline-block; padding: 0.75rem 1.4rem; background: #f59e0b; color: #451a03; font-weight: 700; border-radius: 8px; text-decoration: none;">💾 Linux x86 32-Bit (i486 / Pentium I–IV • 900 KB .tar.gz)</a>
             <a href="downloads/tdlinux-free-linux-arm-universal.tar.gz" class="btn-download" download style="display:inline-block; padding: 0.75rem 1.4rem; background: #38bdf8; color: #082f49; font-weight: 700; border-radius: 8px; text-decoration: none;">🍓 ARM Universal (Raspberry Pi 1–5, Zero, Orange Pi, Banana Pi • 980 KB .tar.gz)</a>
+            <a href="downloads/tdlinux-siemens-industrial-edge-x64.tar.gz" class="btn-download" download style="display:inline-block; padding: 0.75rem 1.4rem; background: #06b6d4; color: #083344; font-weight: 700; border-radius: 8px; text-decoration: none;">🐳 Siemens Industrial Edge (Docker + ttyd • 1,1 MB)</a>
+            <a href="downloads/tdlinux-phoenix-plcnext-universal.tar.gz" class="btn-download" download style="display:inline-block; padding: 0.75rem 1.4rem; background: #22c55e; color: #052e16; font-weight: 700; border-radius: 8px; text-decoration: none;">⚡ Phoenix PLCnext (AXC F / Virtual OCI • 3,4 MB)</a>
           </div>
           <pre style="margin-top: 1rem; padding: 0.85rem; background: rgba(15, 23, 42, 0.85); border-radius: 8px; overflow-x: auto; font-size: 0.9rem;">tar -xzf tdlinux-free-linux-arm-universal.tar.gz &amp;&amp; cd tdlinux-free-arm &amp;&amp; ./start.sh</pre>
         </div>
@@ -446,6 +470,8 @@ fi</pre>
             <a href="downloads/tdlinux-free-linux-x64.tar.gz" class="btn-download" download style="display:inline-block; padding: 0.75rem 1.4rem; background: #10b981; color: #042f2e; font-weight: 700; border-radius: 8px; text-decoration: none;">📦 Linux x86_64 (64-біт ПК • 1.1 МБ .tar.gz)</a>
             <a href="downloads/tdlinux-free-linux-x86-32bit.tar.gz" class="btn-download" download style="display:inline-block; padding: 0.75rem 1.4rem; background: #f59e0b; color: #451a03; font-weight: 700; border-radius: 8px; text-decoration: none;">💾 Linux x86 32-bit (i486 / Pentium I–IV • 900 КБ .tar.gz)</a>
             <a href="downloads/tdlinux-free-linux-arm-universal.tar.gz" class="btn-download" download style="display:inline-block; padding: 0.75rem 1.4rem; background: #38bdf8; color: #082f49; font-weight: 700; border-radius: 8px; text-decoration: none;">🍓 ARM Universal (Raspberry Pi 1–5, Zero, Orange Pi, Banana Pi • 980 КБ .tar.gz)</a>
+            <a href="downloads/tdlinux-siemens-industrial-edge-x64.tar.gz" class="btn-download" download style="display:inline-block; padding: 0.75rem 1.4rem; background: #06b6d4; color: #083344; font-weight: 700; border-radius: 8px; text-decoration: none;">🐳 Siemens Industrial Edge (Docker + ttyd • 1.1 МБ)</a>
+            <a href="downloads/tdlinux-phoenix-plcnext-universal.tar.gz" class="btn-download" download style="display:inline-block; padding: 0.75rem 1.4rem; background: #22c55e; color: #052e16; font-weight: 700; border-radius: 8px; text-decoration: none;">⚡ Phoenix PLCnext (AXC F / Virtual OCI • 3.4 МБ)</a>
           </div>
           <pre style="margin-top: 1rem; padding: 0.85rem; background: rgba(15, 23, 42, 0.85); border-radius: 8px; overflow-x: auto; font-size: 0.9rem;">tar -xzf tdlinux-free-linux-arm-universal.tar.gz &amp;&amp; cd tdlinux-free-arm &amp;&amp; ./start.sh</pre>
         </div>

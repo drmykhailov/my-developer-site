@@ -87,7 +87,7 @@ tar -xzf tdlinux-free-linux-arm-universal.tar.gz &amp;&amp; cd tdlinux-free-arm 
                 <br>• <strong>Cubieboard</strong> (<code>cubieboard</code> — <code>Cortex-A8</code>)
                 <br>• <strong>Raspberry Pi 3A+ / 3B / 4B</strong> (<code>raspi3ap</code>, <code>raspi3b</code>, <code>raspi4b</code> — режим совместимости AArch32)
                 <br>• <strong>QEMU ARM Virt / Versal</strong> (<code>virt</code>, <code>Cortex-A15</code>)</li>
-              <li><strong>Вторая жизнь ретро-ПК (отдельная сборка 32-bit x86):</strong> проверена в <code>qemu-i386</code> под эмуляцией процессоров <code>486</code> и <code>pentium</code> — работает на лёгких 32-битных дистрибутивах Linux (Tiny Core, Alpine x86, AntiX, Puppy Linux, Debian i386) на ПК уровня <strong>i486 / Pentium I и выше</strong>, где современные графические среды не запускаются.</li>
+              <li><strong>Вторая жизнь ретро-ПК (отдельная сборка 32-bit x86):</strong> проверена в <code>qemu-i386</code> под эмуляцией процессоров <code>486</code> и <code>pentium</code> — работает на лёгких 32-битных ОС (MicroCore / Tiny Core на <code>i486DX</code> / <code>Pentium I</code>; antiX / Debian 12 i386 на <code>Pentium III/IV</code> с 512+ МБ ОЗУ). <em>(Важно: совместимость бинарника TDlinux (<code>i486</code>) и требования самой базовой ОС — это разные вещи; например, Debian 13 больше не поддерживает <code>i486</code>/<code>Pentium I–III</code>.)</em></li>
             </ul>
           </div>
         </div>
@@ -163,26 +163,32 @@ tar -xzf tdlinux-free-linux-arm-universal.tar.gz &amp;&amp; cd tdlinux-free-arm 
         <h3 style="margin-top: 2rem;">🧭 Готовый алгоритм: какой Linux выбрать и как всё установить с нуля</h3>
         <div class="feature-grid">
           <div class="feature-box">
-            <h4>Шаг 1. Выберите лёгкий Linux под ваше железо</h4>
+            <h4>Шаг 1. Выберите базовую ОС (с учётом её требований к CPU и ОЗУ)</h4>
+            <p style="font-size:0.9rem; color:var(--text-muted); margin-bottom:0.6rem;">Бинарник <strong>TDlinux 32-bit</strong> собран под <code>i486</code>, но базовая ОС Linux должна поддерживать ваш процессор и объём памяти:</p>
             <ul>
-              <li><strong>i486 / Pentium I–III (32–128 МБ ОЗУ):</strong> <a href="http://tinycorelinux.net/downloads.html" target="_blank" rel="noopener" style="color:#38bdf8;">Tiny Core Linux (Core 32-bit, ~17 МБ)</a> или <a href="https://alpinelinux.org/downloads/" target="_blank" rel="noopener" style="color:#38bdf8;">Alpine Linux x86 (32-bit)</a> + сборка <strong>TDlinux 32-bit</strong>.</li>
-              <li><strong>Pentium III / IV / старые ноутбуки (256+ МБ ОЗУ):</strong> <a href="https://antixlinux.com/download/" target="_blank" rel="noopener" style="color:#38bdf8;">antiX Linux (32-bit base/core)</a> или <a href="https://www.debian.org/distrib/" target="_blank" rel="noopener" style="color:#38bdf8;">Debian i386</a> + сборка <strong>TDlinux 32-bit</strong>.</li>
-              <li><strong>Raspberry Pi 1–5 / Zero:</strong> <a href="https://www.raspberrypi.com/software/operating-systems/" target="_blank" rel="noopener" style="color:#38bdf8;">Raspberry Pi OS Lite</a> + <strong>TDlinux ARM Universal</strong>.</li>
-              <li><strong>Orange Pi / Cubieboard / Banana Pi:</strong> <a href="https://www.armbian.com/download/" target="_blank" rel="noopener" style="color:#38bdf8;">Armbian CLI</a> + <strong>TDlinux ARM Universal</strong>.</li>
-              <li><strong>Современный ПК / сервер (64-bit):</strong> любой Linux (Ubuntu, Debian, Mint, Arch, Alpine) + <strong>TDlinux x86_64</strong>.</li>
+              <li><strong>i486DX, 32 МБ RAM:</strong> <a href="http://tinycorelinux.net/downloads.html" target="_blank" rel="noopener" style="color:#38bdf8;">MicroCore Linux</a> (офиц. минимум 28 МБ RAM) + <strong>TDlinux 32-bit</strong>.</li>
+              <li><strong>i486DX, 64 МБ RAM / Pentium I, 128 МБ RAM:</strong> <a href="http://tinycorelinux.net/downloads.html" target="_blank" rel="noopener" style="color:#38bdf8;">Tiny Core Linux</a> (офиц. минимум 46 МБ RAM, рек. Pentium II / 128 МБ) + <strong>TDlinux 32-bit</strong>.</li>
+              <li><strong>Pentium III / IV, 512+ МБ RAM и 7+ ГБ диска:</strong> <a href="https://antixlinux.com/download/" target="_blank" rel="noopener" style="color:#38bdf8;">antiX 32-bit</a> или <strong>Debian 12 (Bookworm) i386</strong> <em>(не Debian 13 — начиная с Debian 13 требуется i686 + SSE2)</em>.</li>
+              <li><strong>Raspberry Pi / Orange Pi / Cubieboard:</strong> образ <strong>Raspberry Pi OS Lite</strong> или <strong>Armbian CLI</strong> строго под вашу модель платы + <strong>TDlinux ARM Universal</strong>.</li>
+              <li><strong>Современный 64-bit ПК / сервер:</strong> любой Linux (Ubuntu, Debian, Arch, Alpine) + <strong>TDlinux x86_64</strong>.</li>
             </ul>
           </div>
           <div class="feature-box">
-            <h4>Шаг 2 и 3. Запись носителя, установка и автозапуск</h4>
+            <h4>Шаг 2 и 3. Запись носителя, установка и безопасный автозапуск</h4>
             <ol style="padding-left: 1.2rem; line-height: 1.65;">
-              <li>Запишите выбранный образ Linux на флешку/SD-карту (через <strong>BalenaEtcher</strong>, <strong>Rufus</strong> или <code>dd</code>) и скопируйте туда же нужный архив <code>tdlinux-free-*.tar.gz</code>.<br><em>(Если старый Pentium I / 486 не умеет грузиться с USB — запишите образ на CD-R или используйте Plop Boot Manager.)</em></li>
+              <li>Запишите образ выбранной ОС на флешку/SD-карту (через <strong>BalenaEtcher</strong>, <strong>Rufus</strong> или <code>dd</code>) и скопируйте туда архив <code>tdlinux-free-*.tar.gz</code>.<br><em>(Для некоторых старых BIOS без USB Boot возможна загрузка с CD-R или <a href="https://www.plop.at/en/bootmanager/full.html" target="_blank" rel="noopener" style="color:#38bdf8;">Plop Boot Manager</a>, но у него есть ограничения: не поддерживаются USB-хабы и не все контроллеры.)</em></li>
               <li>Загрузите Linux, откройте консоль и установите TDlinux в систему:
                 <pre style="margin: 0.4rem 0; padding: 0.6rem; background: rgba(15, 23, 42, 0.85); border-radius: 6px; overflow-x: auto;">sudo mkdir -p /opt/tdlinux
 sudo tar -xzf tdlinux-free-*.tar.gz -C /opt/tdlinux --strip-components=1
 sudo chmod +x /opt/tdlinux/tdlinux /opt/tdlinux/bin/*
 sudo ln -sf /opt/tdlinux/tdlinux /usr/local/bin/tdlinux</pre>
               </li>
-              <li><strong>Запуск:</strong> просто введите <code>tdlinux</code>. Для автоматического старта рабочего стола при входе в консоль добавьте в <code>~/.profile</code> строку: <code>[ -z "$TDLINUX_STARTED" ] &amp;&amp; export TDLINUX_STARTED=1 &amp;&amp; tdlinux</code>.</li>
+              <li><strong>Запуск:</strong> введите <code>tdlinux</code>. Для <em>необязательного</em> автозапуска только на первой локальной консоли (не мешая SSH-сессиям) добавьте в <code>~/.profile</code>:
+                <pre style="margin: 0.4rem 0; padding: 0.6rem; background: rgba(15, 23, 42, 0.85); border-radius: 6px; overflow-x: auto;">if [ -z "${SSH_CONNECTION:-}" ] &amp;&amp; [ "$(tty 2&gt;/dev/null)" = "/dev/tty1" ]; then
+  tdlinux
+fi</pre>
+                Чтобы отключить автозапуск — просто удалите эти 3 строки из <code>~/.profile</code>.
+              </li>
             </ol>
           </div>
         </div>
@@ -251,7 +257,7 @@ tar -xzf tdlinux-free-linux-arm-universal.tar.gz &amp;&amp; cd tdlinux-free-arm 
                 <br>• <strong>Cubieboard</strong> (<code>cubieboard</code> — <code>Cortex-A8</code>)
                 <br>• <strong>Raspberry Pi 3A+ / 3B / 4B</strong> (<code>raspi3ap</code>, <code>raspi3b</code>, <code>raspi4b</code> — AArch32 compat)
                 <br>• <strong>QEMU ARM Virt / Versal</strong> (<code>virt</code>, <code>Cortex-A15</code>)</li>
-              <li><strong>Revive Vintage Hardware (Dedicated 32-bit x86 build):</strong> verified in <code>qemu-i386</code> under <code>486</code> and <code>pentium</code> CPU emulation — runs on lightweight 32-bit Linux distros (Tiny Core, Alpine x86, AntiX, Debian i386) on <strong>i486 / Pentium I+ PCs</strong>.</li>
+              <li><strong>Revive Vintage Hardware (Dedicated 32-bit x86 build):</strong> verified in <code>qemu-i386</code> under <code>486</code> and <code>pentium</code> CPU emulation — runs on MicroCore/Tiny Core (<code>i486DX</code> / <code>Pentium I</code>) or antiX / Debian 12 i386 (<code>Pentium III/IV</code>, 512+ MB RAM).</li>
             </ul>
           </div>
         </div>
@@ -300,19 +306,20 @@ cd tdlinux-free-arm &amp;&amp; ./start.sh</pre>
           </div>
         </div>
 
-        <h3 style="margin-top: 2rem;">🧭 Complete Step-by-Step Setup: Lightweight Linux + TDlinux</h3>
+        <h3 style="margin-top: 2rem;">🧭 Complete Step-by-Step Setup: Base OS Compatibility &amp; TDlinux</h3>
         <div class="feature-grid">
           <div class="feature-box">
-            <h4>Step 1. Pick a Lightweight Linux for Your Hardware</h4>
+            <h4>Step 1. Pick a Base OS Matching Your CPU &amp; RAM</h4>
             <ul>
-              <li><strong>i486 / Pentium I–III (32–128 MB RAM):</strong> <a href="http://tinycorelinux.net/downloads.html" target="_blank" rel="noopener" style="color:#38bdf8;">Tiny Core Linux (32-bit, ~17 MB)</a> or <a href="https://alpinelinux.org/downloads/" target="_blank" rel="noopener" style="color:#38bdf8;">Alpine Linux x86 (32-bit)</a> + <strong>TDlinux 32-bit</strong>.</li>
-              <li><strong>Pentium III/IV (256+ MB RAM):</strong> <a href="https://antixlinux.com/download/" target="_blank" rel="noopener" style="color:#38bdf8;">antiX Linux (32-bit)</a> or Debian i386 + <strong>TDlinux 32-bit</strong>.</li>
-              <li><strong>Raspberry Pi / Orange Pi / Cubieboard:</strong> Raspberry Pi OS Lite or Armbian CLI + <strong>TDlinux ARM Universal</strong>.</li>
+              <li><strong>i486DX, 32 MB RAM:</strong> <a href="http://tinycorelinux.net/downloads.html" target="_blank" rel="noopener" style="color:#38bdf8;">MicroCore Linux</a> (28 MB RAM min) + <strong>TDlinux 32-bit</strong>.</li>
+              <li><strong>i486DX, 64 MB RAM / Pentium I, 128 MB RAM:</strong> <a href="http://tinycorelinux.net/downloads.html" target="_blank" rel="noopener" style="color:#38bdf8;">Tiny Core Linux</a> (46 MB RAM min) + <strong>TDlinux 32-bit</strong>.</li>
+              <li><strong>Pentium III/IV, 512+ MB RAM &amp; 7+ GB disk:</strong> <a href="https://antixlinux.com/download/" target="_blank" rel="noopener" style="color:#38bdf8;">antiX 32-bit</a> or <strong>Debian 12 i386</strong> <em>(not Debian 13, which requires i686 + SSE2)</em>.</li>
+              <li><strong>Raspberry Pi / Orange Pi / Cubieboard:</strong> board-specific Raspberry Pi OS Lite or Armbian CLI image + <strong>TDlinux ARM Universal</strong>.</li>
               <li><strong>Modern 64-bit PC / Server:</strong> Any 64-bit Linux + <strong>TDlinux x86_64</strong>.</li>
             </ul>
           </div>
           <div class="feature-box">
-            <h4>Step 2 &amp; 3. Flash, Install &amp; Auto-Start</h4>
+            <h4>Step 2 &amp; 3. Flash, Install &amp; Safe Auto-Start</h4>
             <ol style="padding-left: 1.2rem; line-height: 1.65;">
               <li>Flash your chosen Linux image to USB/SD (with BalenaEtcher, Rufus, or <code>dd</code>) and copy the matching <code>tdlinux-free-*.tar.gz</code> archive.</li>
               <li>Boot Linux and install TDlinux system-wide:
@@ -321,7 +328,11 @@ sudo tar -xzf tdlinux-free-*.tar.gz -C /opt/tdlinux --strip-components=1
 sudo chmod +x /opt/tdlinux/tdlinux /opt/tdlinux/bin/*
 sudo ln -sf /opt/tdlinux/tdlinux /usr/local/bin/tdlinux</pre>
               </li>
-              <li>Run <code>tdlinux</code> anywhere (or add it to <code>~/.profile</code> for automatic launch on console login).</li>
+              <li>Run <code>tdlinux</code> anywhere. For optional auto-start on <code>/dev/tty1</code> only (leaving SSH untouched), add to <code>~/.profile</code>:
+                <pre style="margin: 0.4rem 0; padding: 0.6rem; background: rgba(15, 23, 42, 0.85); border-radius: 6px; overflow-x: auto;">if [ -z "${SSH_CONNECTION:-}" ] &amp;&amp; [ "$(tty 2&gt;/dev/null)" = "/dev/tty1" ]; then
+  tdlinux
+fi</pre>
+              </li>
             </ol>
           </div>
         </div>

@@ -1,8 +1,8 @@
 # TDscript Benchmark: 10 Hardware Automation Tasks & Reference Implementations
 # Formatted for LLMs, AI Agents, and Automated Evaluation Pipelines
-# Website: https://fido2465724100-creator.github.io/my-developer-site/tdscript/examples.html
-# Machine-readable JSON: https://fido2465724100-creator.github.io/my-developer-site/tdscript/tasks.json
-# Full context: https://fido2465724100-creator.github.io/my-developer-site/llms-full.txt
+# Website: https://drmykhailov.github.io/my-developer-site/tdscript/examples.html
+# Machine-readable JSON: https://drmykhailov.github.io/my-developer-site/tdscript/tasks.json
+# Full context: https://drmykhailov.github.io/my-developer-site/llms-full.txt
 
 ================================================================================
 OVERVIEW

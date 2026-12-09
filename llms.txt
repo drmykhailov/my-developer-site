@@ -1,33 +1,33 @@
 # Anton Mykhailov — Software, TUI Systems & Games Development
 > Official developer portal: TUI operating environments, TDscript cross-platform language & orchestration platform, bytecode compilers, and indie games.
-> Website: https://fido2465724100-creator.github.io/my-developer-site/
+> Website: https://drmykhailov.github.io/my-developer-site/
 > Developer: Anton Mykhailov (Halberstadt, Germany)
 > Contact: drmykhailov@gmail.com | Phone: +49 172 9735840
-> Full LLM Documentation: https://fido2465724100-creator.github.io/my-developer-site/llms-full.txt
+> Full LLM Documentation: https://drmykhailov.github.io/my-developer-site/llms-full.txt
 > Main Site Pages:
->   - Home & Author Hub: https://fido2465724100-creator.github.io/my-developer-site/
->   - UniTest (Quizzes, AI Generation & Live Classroom Exams): https://fido2465724100-creator.github.io/my-developer-site/unitest.html
->   - Network Audit (Network Diagnostics & OT/ICS Security): https://fido2465724100-creator.github.io/my-developer-site/network-audit.html
->   - Tdroid Pro & TextDroid Free (Android TUI Launcher): https://fido2465724100-creator.github.io/my-developer-site/tdroid.html
->   - TDscript Overview: https://fido2465724100-creator.github.io/my-developer-site/tdscript.html
->   - Sevens & Nines (Card Game): https://fido2465724100-creator.github.io/my-developer-site/sevens.html
->   - TCM Canons (3D Acupuncture Atlas): https://fido2465724100-creator.github.io/my-developer-site/tcm.html
->   - Legal Notice & Privacy Policy: https://fido2465724100-creator.github.io/my-developer-site/legal.html
+>   - Home & Author Hub: https://drmykhailov.github.io/my-developer-site/
+>   - UniTest (Quizzes, AI Generation & Live Classroom Exams): https://drmykhailov.github.io/my-developer-site/unitest.html
+>   - Network Audit (Network Diagnostics & OT/ICS Security): https://drmykhailov.github.io/my-developer-site/network-audit.html
+>   - Tdroid Pro & TextDroid Free (Android TUI Launcher): https://drmykhailov.github.io/my-developer-site/tdroid.html
+>   - TDscript Overview: https://drmykhailov.github.io/my-developer-site/tdscript.html
+>   - Sevens & Nines (Card Game): https://drmykhailov.github.io/my-developer-site/sevens.html
+>   - TCM Canons (3D Acupuncture Atlas): https://drmykhailov.github.io/my-developer-site/tcm.html
+>   - Legal Notice & Privacy Policy: https://drmykhailov.github.io/my-developer-site/legal.html
 >
 > TDscript Multi-Page Portal:
->   - Ecosystem Hub: https://fido2465724100-creator.github.io/my-developer-site/tdscript/
->   - AI-First Language (Architecture & Manifesto): https://fido2465724100-creator.github.io/my-developer-site/tdscript/ai-language.html
->   - Language Specification (v1.5.0 & v1.0.1): https://fido2465724100-creator.github.io/my-developer-site/tdscript/language.html
->   - Vocabulary & 110-Language Concordance: https://fido2465724100-creator.github.io/my-developer-site/tdscript/vocabulary.html
->   - Machine-Readable 110-Language Keywords (JSON): https://fido2465724100-creator.github.io/my-developer-site/tdscript/tdscript-keywords-109.json
->   - Formal GBNF Grammar (Machine-Readable): https://fido2465724100-creator.github.io/my-developer-site/tdscript/grammar.gbnf
->   - Machine-Readable API Spec (JSON): https://fido2465724100-creator.github.io/my-developer-site/tdscript/tdscript-api.json
->   - Machine-Readable Error Catalog (JSON): https://fido2465724100-creator.github.io/my-developer-site/tdscript/tdscript-errors.json
->   - Machine-Readable CapabilityScope (JSON): https://fido2465724100-creator.github.io/my-developer-site/tdscript/tdscript-capabilities.json
->   - 10 Automation Scenarios & Examples: https://fido2465724100-creator.github.io/my-developer-site/tdscript/examples.html
->   - Raw Plain-Text Tasks Dataset (for LLMs): https://fido2465724100-creator.github.io/my-developer-site/tdscript/examples.txt
->   - Machine-Readable JSON Tasks Dataset (for LLMs): https://fido2465724100-creator.github.io/my-developer-site/tdscript/tasks.json
->   - TDscript Studio IDE & Binary Packages: https://fido2465724100-creator.github.io/my-developer-site/tdscript/studio.html
+>   - Ecosystem Hub: https://drmykhailov.github.io/my-developer-site/tdscript/
+>   - AI-First Language (Architecture & Manifesto): https://drmykhailov.github.io/my-developer-site/tdscript/ai-language.html
+>   - Language Specification (v1.5.0 & v1.0.1): https://drmykhailov.github.io/my-developer-site/tdscript/language.html
+>   - Vocabulary & 110-Language Concordance: https://drmykhailov.github.io/my-developer-site/tdscript/vocabulary.html
+>   - Machine-Readable 110-Language Keywords (JSON): https://drmykhailov.github.io/my-developer-site/tdscript/tdscript-keywords-109.json
+>   - Formal GBNF Grammar (Machine-Readable): https://drmykhailov.github.io/my-developer-site/tdscript/grammar.gbnf
+>   - Machine-Readable API Spec (JSON): https://drmykhailov.github.io/my-developer-site/tdscript/tdscript-api.json
+>   - Machine-Readable Error Catalog (JSON): https://drmykhailov.github.io/my-developer-site/tdscript/tdscript-errors.json
+>   - Machine-Readable CapabilityScope (JSON): https://drmykhailov.github.io/my-developer-site/tdscript/tdscript-capabilities.json
+>   - 10 Automation Scenarios & Examples: https://drmykhailov.github.io/my-developer-site/tdscript/examples.html
+>   - Raw Plain-Text Tasks Dataset (for LLMs): https://drmykhailov.github.io/my-developer-site/tdscript/examples.txt
+>   - Machine-Readable JSON Tasks Dataset (for LLMs): https://drmykhailov.github.io/my-developer-site/tdscript/tasks.json
+>   - TDscript Studio IDE & Binary Packages: https://drmykhailov.github.io/my-developer-site/tdscript/studio.html
 
 ## Overview & Core Philosophy
 Anton Mykhailov specializes in systems programming, device & chip orchestration, and high-efficiency architectures:
@@ -53,7 +53,7 @@ Anton Mykhailov specializes in systems programming, device & chip orchestration,
 - **Nature & Scope**: Standalone, general-purpose embedded programming language and hardware orchestration ecosystem. TDscript is NOT an internal plugin or sub-feature of Tdroid. It possesses its own standalone Studio IDE, standalone CLI runner/compiler, embeddable runtime SDK (TDModules), and AI-First Agentic Loop. Tdroid is merely one external client application utilizing its legacy engine.
 - **Platforms**: Cross-platform (Linux DEB/RPM/AppImage/Tarball/JAR, Android APK with USB-OTG and BLE, Windows, Embedded, Robotics ROS 2, Modbus PLC).
 - **Release Status**: Current Production Standard: v1.5.0 (Core 1.1 Specification compliant) alongside v1.0.1 (Legacy Stable archive).
-- **Documentation**: https://fido2465724100-creator.github.io/my-developer-site/tdscript/
+- **Documentation**: https://drmykhailov.github.io/my-developer-site/tdscript/
 - **Two Coexisting Generations**:
   1. **TDscript v1.5.0 / Core 1.1 (Current Production Standard / Studio / AI-First)**:
      - Control flow: `break` and `continue` statements for loop termination without extra flag variables
@@ -96,7 +96,7 @@ Anton Mykhailov specializes in systems programming, device & chip orchestration,
 
 ### 4. TDscript Studio IDE & Autonomous AI Agentic Loop
 - **Platforms**: Desktop (Linux / Windows) & Android (Mobile App)
-- **Downloads Hub**: https://fido2465724100-creator.github.io/my-developer-site/tdscript/studio.html
+- **Downloads Hub**: https://drmykhailov.github.io/my-developer-site/tdscript/studio.html
 - **Official Packages (v1.1.0)**:
   - Debian/Ubuntu: `downloads/tdscript-studio_1.1.0-1_amd64.deb` (47 MB)
   - Fedora/RHEL/openSUSE: `downloads/tdscript-studio-1.1.0-1.x86_64.rpm` (47 MB)
@@ -137,11 +137,11 @@ Anton Mykhailov specializes in systems programming, device & chip orchestration,
 - **Privacy Policy (GDPR / DSGVO)**: All apps require zero registration and collect zero personal data. Databases (SQLite) remain strictly on the user's physical device.
 
 ### 9. UniTest — Quizzes, AI Generation & Live Classroom Exams (v1.2.3)
-- **Page**: https://fido2465724100-creator.github.io/my-developer-site/unitest.html
+- **Page**: https://drmykhailov.github.io/my-developer-site/unitest.html
 - **Platform**: Android (Google Play)
 - **Description**: Android app for creating and taking quizzes. Supports importing questions from files or photos of handwritten/printed notes via on-device ML Kit text recognition, AI-powered quiz generation by topic, a pair-matching game mode, and a live classroom exam mode where students join via QR code and the teacher tracks results in real time. Interface available in 109 languages.
 
 ### 10. Network Audit — Professional Network Diagnostics & Security (v1.0.1)
-- **Page**: https://fido2465724100-creator.github.io/my-developer-site/network-audit.html
+- **Page**: https://drmykhailov.github.io/my-developer-site/network-audit.html
 - **Platform**: Android 16 (Google Play Open Testing)
 - **Description**: All-in-one engineering suite for network topology mapping, asynchronous TCP/UDP port scanning, MAC OUI vendor identification, service banner analysis, vulnerability auditing, and IT & OT/ICS infrastructure diagnostics directly from Android.

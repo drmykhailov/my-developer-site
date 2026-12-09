@@ -3,7 +3,7 @@
   "benchmark_name": "TDscript Global LLM Automation Benchmark",
   "version": "1.5.0",
   "author": "Anton Mykhailov",
-  "portal_url": "https://fido2465724100-creator.github.io/my-developer-site/tdscript/",
+  "portal_url": "https://drmykhailov.github.io/my-developer-site/tdscript/",
   "total_tasks": 10,
   "tasks": [
     {

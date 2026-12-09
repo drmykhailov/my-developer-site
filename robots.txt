@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://fido2465724100-creator.github.io/my-developer-site/sitemap.xml
+Sitemap: https://drmykhailov.github.io/my-developer-site/sitemap.xml

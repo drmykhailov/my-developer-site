@@ -33,7 +33,6 @@
       <a href="grammar.gbnf" target="_blank">📐 GBNF-грамматика</a>
       <a href="examples.html">💡 10 задач автоматизации</a>
       <a href="studio.html">📦 Студия и Загрузки</a>
-      <a href="benchmark.html">📊 ИИ-Бенчмарк</a>
       <a href="../index.html">← На главную</a>
     </nav>
   </header>
@@ -240,6 +239,16 @@ let str = safeAddr.toString(16);
                   <td><code>WATCHDOG.feed()</code><br><code>WATCHDOG.emergencyStop()</code></td>
                   <td>Подпитка сторожевого таймера либо программный аварийный останов с отключением питания приводов.</td>
                 </tr>
+                <tr>
+                  <td><code>CAN</code></td>
+                  <td><code>CAN.read(id, timeoutMs) -&gt; ByteArray</code><br><code>CAN.send(id, data) -&gt; Boolean</code></td>
+                  <td>Чтение и отправка кадров автомобильной CAN-шины (SocketCAN, ELM327, Android Automotive) с изоляцией по белому списку <code>allowedCanIds</code>.</td>
+                </tr>
+                <tr>
+                  <td><code>OBD</code></td>
+                  <td><code>OBD.readPid(mode, pid) -&gt; Int</code><br><code>OBD.readDtc() -&gt; List</code><br><code>OBD.clearDtc() -&gt; Boolean</code></td>
+                  <td>Автодиагностика OBD-II: чтение параметров двигателя (обороты, температура ОЖ, скорость), чтение и сброс кодов неисправностей (DTC).</td>
+                </tr>
               </tbody>
             </table>
           </div>
@@ -253,7 +262,10 @@ let str = safeAddr.toString(16);
 let res = I2C.read(0x68, 0x00, 1); 
 
 // РЕЗУЛЬТАТ: Возвращает null и фиксирует в диагностике:
-// SecurityException: SCOPE_VIOLATION: Address 0x68 not in I2C scope [0x76]</code></pre>
+// SecurityException: SCOPE_VIOLATION: Address 0x68 not in I2C scope [0x76]
+
+// Аналогично для автомобильной CAN-шины (allowedCanIds = [0x7E8, 0x7DF]):
+let blocked = CAN.send(0x100, 0xFF); // Заблокировано: SCOPE_VIOLATION (CAN ID 0x100)</code></pre>
         </div>
 
         <!-- ТАБ 2: v1.0.1 -->

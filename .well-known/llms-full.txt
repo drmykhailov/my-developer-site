@@ -2,12 +2,11 @@
 > Comprehensive technical guide and normative architecture for the independent TDscript programming language, TDscript Studio IDE, and TDRobotics.
 > Author: Anton Mykhailov (Halberstadt, Germany)
 > Canonical Repository: TDModules (v1.5.0) & TDscript-Studio (v1.1.0)
-> Website: https://fido2465724100-creator.github.io/my-developer-site/
-> AI-First Language Portal: https://fido2465724100-creator.github.io/my-developer-site/tdscript/ai-language.html
-> Vocabulary & 110-Language Concordance: https://fido2465724100-creator.github.io/my-developer-site/tdscript/vocabulary.html
-> Machine-Readable 110-Language Keywords (JSON): https://fido2465724100-creator.github.io/my-developer-site/tdscript/tdscript-keywords-109.json
-> Formal GBNF Grammar: https://fido2465724100-creator.github.io/my-developer-site/tdscript/grammar.gbnf
-> Benchmark (Tests #3–#6): https://fido2465724100-creator.github.io/my-developer-site/tdscript/benchmark.html
+> Website: https://drmykhailov.github.io/my-developer-site/
+> AI-First Language Portal: https://drmykhailov.github.io/my-developer-site/tdscript/ai-language.html
+> Vocabulary & 110-Language Concordance: https://drmykhailov.github.io/my-developer-site/tdscript/vocabulary.html
+> Machine-Readable 110-Language Keywords (JSON): https://drmykhailov.github.io/my-developer-site/tdscript/tdscript-keywords-109.json
+> Formal GBNF Grammar: https://drmykhailov.github.io/my-developer-site/tdscript/grammar.gbnf
 
 ---
 
@@ -253,19 +252,18 @@ while (i < 5) {
   - Linux Packages: DEB, RPM, AppImage, Portable Tarball.
   - Android Debug APK: `androidApp/build/outputs/apk/debug/androidApp-debug.apk` (5.5 MB, USB-OTG + BLE)
 - **Multi-Page Web Portal**:
-  - Main Ecosystem Hub: `https://fido2465724100-creator.github.io/my-developer-site/tdscript/`
-  - Language Reference: `https://fido2465724100-creator.github.io/my-developer-site/tdscript/language.html`
-  - Formal GBNF Grammar: `https://fido2465724100-creator.github.io/my-developer-site/tdscript/grammar.gbnf`
-  - 10 Automation Scenarios: `https://fido2465724100-creator.github.io/my-developer-site/tdscript/examples.html`
-  - Studio & Downloads: `https://fido2465724100-creator.github.io/my-developer-site/tdscript/studio.html`
-  - Global AI Benchmark: `https://fido2465724100-creator.github.io/my-developer-site/tdscript/benchmark.html`
+  - Main Ecosystem Hub: `https://drmykhailov.github.io/my-developer-site/tdscript/`
+  - Language Reference: `https://drmykhailov.github.io/my-developer-site/tdscript/language.html`
+  - Formal GBNF Grammar: `https://drmykhailov.github.io/my-developer-site/tdscript/grammar.gbnf`
+  - 10 Automation Scenarios: `https://drmykhailov.github.io/my-developer-site/tdscript/examples.html`
+  - Studio & Downloads: `https://drmykhailov.github.io/my-developer-site/tdscript/studio.html`
 - **`TDRobotics`**: Android mobile engineering CAD & app exporter (`/home/anton/TDRobotics`).
 
 ---
 
 ## 8. Benchmark Tasks & Reference Implementations Dataset (10 Hardware Scenarios)
-> Raw Plain-Text: https://fido2465724100-creator.github.io/my-developer-site/tdscript/examples.txt
-> JSON Dataset: https://fido2465724100-creator.github.io/my-developer-site/tdscript/tasks.json
+> Raw Plain-Text: https://drmykhailov.github.io/my-developer-site/tdscript/examples.txt
+> JSON Dataset: https://drmykhailov.github.io/my-developer-site/tdscript/tasks.json
 
 ### Task 1: BME280 Chip ID Read
 - **Bus**: I2C (Address: `0x76` / 118, Register: `0xD0` / 208, Length: 1)

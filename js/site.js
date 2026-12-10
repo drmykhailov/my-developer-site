@@ -110,3 +110,54 @@ function openCodeTab(evt, tabId) {
   });
 })();
 
+// Live download counters via GitHub Releases API (v1.0.0)
+(function() {
+  var API_URL = 'https://api.github.com/repos/drmykhailov/my-developer-site/releases/tags/v1.0.0';
+  var CACHE_KEY = 'td_gh_dl_stats_v1';
+
+  function applyCounts(counts) {
+    document.querySelectorAll('a[href*="/releases/download/v1.0.0/"]').forEach(function(link) {
+      var file = link.href.split('/').pop().split('?')[0];
+      if (!(file in counts)) return;
+      var badge = link.querySelector('.dl-count-badge');
+      if (!badge) {
+        badge = document.createElement('span');
+        badge.className = 'dl-count-badge';
+        badge.style.cssText = 'display:inline-block;margin-left:0.45rem;padding:0.1rem 0.45rem;border-radius:999px;background:rgba(15,23,42,0.28);font-size:0.8em;font-weight:700;vertical-align:middle;';
+        link.appendChild(badge);
+        link.addEventListener('click', function() {
+          counts[file] = (counts[file] || 0) + 1;
+          badge.textContent = '⬇ ' + counts[file];
+          try { sessionStorage.removeItem(CACHE_KEY); } catch(e) {}
+        });
+      }
+      badge.textContent = '⬇ ' + counts[file];
+    });
+  }
+
+  document.addEventListener('DOMContentLoaded', function() {
+    var links = document.querySelectorAll('a[href*="/releases/download/v1.0.0/"]');
+    if (!links.length) return;
+    try {
+      var raw = sessionStorage.getItem(CACHE_KEY);
+      if (raw) {
+        var cached = JSON.parse(raw);
+        if (Date.now() - cached.ts < 120000 && cached.counts) {
+          applyCounts(cached.counts);
+          return;
+        }
+      }
+    } catch(e) {}
+    fetch(API_URL)
+      .then(function(r) { return r.ok ? r.json() : null; })
+      .then(function(data) {
+        if (!data || !Array.isArray(data.assets)) return;
+        var counts = {};
+        data.assets.forEach(function(a) { counts[a.name] = a.download_count || 0; });
+        try { sessionStorage.setItem(CACHE_KEY, JSON.stringify({ ts: Date.now(), counts: counts })); } catch(e) {}
+        applyCounts(counts);
+      })
+      .catch(function() {});
+  });
+})();
+

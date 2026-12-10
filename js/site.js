@@ -75,3 +75,38 @@ function openCodeTab(evt, tabId) {
   }
 }
 
+// Click-to-zoom lightbox for all gallery screenshots
+(function() {
+  var overlay = null;
+  function closeLightbox() {
+    if (overlay) overlay.style.display = 'none';
+  }
+  function openLightbox(src, alt) {
+    if (!overlay) {
+      overlay = document.createElement('div');
+      overlay.style.cssText = 'position:fixed;inset:0;z-index:9999;background:rgba(2,6,23,0.92);display:none;flex-direction:column;align-items:center;justify-content:center;padding:1.5rem;cursor:zoom-out;';
+      overlay.innerHTML =
+        '<button aria-label="Close" style="position:fixed;top:16px;right:22px;background:#1e293b;color:#f8fafc;border:1px solid #475569;border-radius:8px;font-size:1.2rem;padding:0.35rem 0.75rem;cursor:pointer;">✕</button>' +
+        '<img id="td-lb-img" style="max-width:96vw;max-height:88vh;border-radius:10px;border:1px solid #334155;box-shadow:0 20px 60px rgba(0,0,0,0.8);object-fit:contain;">' +
+        '<div id="td-lb-cap" style="margin-top:0.75rem;color:#cbd5e1;font-size:0.95rem;text-align:center;"></div>';
+      overlay.addEventListener('click', closeLightbox);
+      document.addEventListener('keydown', function(e) {
+        if (e.key === 'Escape') closeLightbox();
+      });
+      document.body.appendChild(overlay);
+    }
+    overlay.querySelector('#td-lb-img').src = src;
+    overlay.querySelector('#td-lb-cap').textContent = alt || '';
+    overlay.style.display = 'flex';
+  }
+  document.addEventListener('DOMContentLoaded', function() {
+    document.querySelectorAll('.gallery-item img').forEach(function(img) {
+      img.style.cursor = 'zoom-in';
+      img.addEventListener('click', function() {
+        var cap = img.parentElement && img.parentElement.querySelector('span');
+        openLightbox(img.src, cap ? cap.textContent : img.alt);
+      });
+    });
+  });
+})();
+

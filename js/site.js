@@ -110,15 +110,29 @@ function openCodeTab(evt, tabId) {
   });
 })();
 
-// Live download counters via GitHub Releases API (v1.0.0)
+// Cumulative live download counters across all GitHub Releases
 (function() {
-  var API_URL = 'https://api.github.com/repos/drmykhailov/my-developer-site/releases/tags/v1.0.0';
-  var CACHE_KEY = 'td_gh_dl_stats_v1';
+  var API_URL = 'https://api.github.com/repos/drmykhailov/my-developer-site/releases?per_page=100';
+  var CACHE_KEY = 'td_gh_dl_stats_all_v2';
+  // Carry-over counts from initial v1.0.0 before switching to immutable versioned releases
+  var BASE_COUNTS = {
+    'tdlinux-free_1.0.0_amd64.deb': 2,
+    'tdlinux-free-1.0.0-1.x86_64.rpm': 2,
+    'tdlinux-free-linux-x64.tar.gz': 2,
+    'tdlinux-free-linux-arm64.tar.gz': 2,
+    'tdlinux-free-linux-arm-universal.tar.gz': 2,
+    'tdlinux-free-linux-x86-32bit.tar.gz': 2,
+    'tdlinux-free_1.0.0_amd64.snap': 1,
+    'tdlinux-free_1.0.0_arm64.snap': 1,
+    'tdlinux-siemens-industrial-edge-x64.tar.gz': 2,
+    'tdlinux-phoenix-plcnext-universal.tar.gz': 2
+  };
 
   function applyCounts(counts) {
-    document.querySelectorAll('a[href*="/releases/download/v1.0.0/"]').forEach(function(link) {
+    document.querySelectorAll('a[href*="/releases/latest/download/"], a[href*="/releases/download/"]').forEach(function(link) {
       var file = link.href.split('/').pop().split('?')[0];
-      if (!(file in counts)) return;
+      var val = counts[file];
+      if (typeof val !== 'number') return;
       var badge = link.querySelector('.dl-count-badge');
       if (!badge) {
         badge = document.createElement('span');
@@ -131,12 +145,12 @@ function openCodeTab(evt, tabId) {
           try { sessionStorage.removeItem(CACHE_KEY); } catch(e) {}
         });
       }
-      badge.textContent = '⬇ ' + counts[file];
+      badge.textContent = '⬇ ' + val;
     });
   }
 
   document.addEventListener('DOMContentLoaded', function() {
-    var links = document.querySelectorAll('a[href*="/releases/download/v1.0.0/"]');
+    var links = document.querySelectorAll('a[href*="/releases/latest/download/"], a[href*="/releases/download/"]');
     if (!links.length) return;
     try {
       var raw = sessionStorage.getItem(CACHE_KEY);
@@ -150,10 +164,15 @@ function openCodeTab(evt, tabId) {
     } catch(e) {}
     fetch(API_URL)
       .then(function(r) { return r.ok ? r.json() : null; })
-      .then(function(data) {
-        if (!data || !Array.isArray(data.assets)) return;
-        var counts = {};
-        data.assets.forEach(function(a) { counts[a.name] = a.download_count || 0; });
+      .then(function(releases) {
+        if (!Array.isArray(releases)) return;
+        var counts = Object.assign({}, BASE_COUNTS);
+        releases.forEach(function(rel) {
+          if (!Array.isArray(rel.assets)) return;
+          rel.assets.forEach(function(a) {
+            counts[a.name] = (counts[a.name] || 0) + (a.download_count || 0);
+          });
+        });
         try { sessionStorage.setItem(CACHE_KEY, JSON.stringify({ ts: Date.now(), counts: counts })); } catch(e) {}
         applyCounts(counts);
       })

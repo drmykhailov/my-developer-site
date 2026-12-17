@@ -1,0 +1,232 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta name="google-site-verification" content="google4e4f37c09313d2cf" />
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>TDTV — 10-foot Pseudographics OS for TV | Anton Mykhailov</title>
+  <meta name="description" content="Official developer portal of Anton Mykhailov: Tdroid TUI launcher, TDscript cross-platform language & device orchestration platform, bytecode VM, and games." />
+  <meta property="og:title" content="Anton Mykhailov — Systems & TUI Development" />
+  <meta property="og:description" content="Tdroid Android TUI environment, TDscript cross-platform language & orchestration platform, Sevens & Nines games." />
+  <meta property="og:url" content="https://drmykhailov.github.io/my-developer-site/" />
+  <meta property="og:type" content="website" />
+  <link rel="help" type="text/plain" href="llms.txt" title="LLM context file" />
+  <link rel="help" type="text/plain" href="llms-full.txt" title="Full LLM technical specification" />
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+  <div class="top-bar">
+    <div class="logo">⚡ Anton Mykhailov — Systems & TUI Development</div>
+    <div class="lang-switcher">
+      <button class="lang-btn active" id="btn-ru" onclick="setLang('ru')">RU</button>
+      <button class="lang-btn" id="btn-en" onclick="setLang('en')">EN</button>
+      <button class="lang-btn" id="btn-de" onclick="setLang('de')">DE</button>
+      <button class="lang-btn" id="btn-uk" onclick="setLang('uk')">UK</button>
+    </div>
+  </div>
+
+  <div id="view-ru" class="lang-view active">
+    <header>
+      <h1>📺 TDTV — 10-foot Pseudographics OS для ТВ</h1>
+      <p>Сверхлёгкая оконная TUI-оболочка для ТВ-приставок (Linux STB, Raspberry Pi, Armbian, Android TV): ~200–300 КБ ОЗУ, 0 KB VRAM на интерфейс, 4K/HDR, IPTV, HDMI-CEC и пульт с Tdroid.</p>
+      <nav class="nav-bar">
+        <a href="index.html">🏠 Главная</a>
+        <a href="tdlinux.html">🖥️ TDlinux</a>
+        <a href="tdtv.html" style="background: rgba(56, 189, 248, 0.25); border-color: #38bdf8; color: #fff;">📺 TDTV</a>
+        <a href="tdroid.html">📱 Tdroid</a>
+        <a href="tdscript.html">⚡ TDscript</a>
+        <a href="unitest.html">📝 UniTest</a>
+        <a href="legal.html">⚖️ Impressum</a>
+      </nav>
+    </header>
+    <div class="container">
+      <section class="card" id="tdtv">
+        <h2>📺 TDTV — Сверхлёгкая TUI-система для ТВ-приставок <span class="badge badge-accent">0 KB VRAM • ~250 KB RAM • Linux STB & Android TV</span></h2>
+        <p>TDTV — это операционная среда для телевизоров и ТВ-приставок, построенная целиком на текстовой псевдографике (TUI / Turbo Vision) без тяжёлых графических библиотек. Каждое встроенное приложение запускается по требованию (spawn-on-demand) как отдельный микро-бинарник и полностью освобождает память после закрытия.</p>
+        <div class="feature-grid">
+          <div class="feature-item">
+            <h3>📺 ТВ и Эфир (Live TV & PVR)</h3>
+            <p>Каналы, EPG (телепрограмма), архив (Catch-up), запись эфира, плейлисты M3U / Xtream / Stalker и родительский контроль.</p>
+          </div>
+          <div class="feature-item">
+            <h3>🎬 Кино и Медиа (Media Hub)</h3>
+            <p>Фильмы и сериалы (Jellyfin / TMDB), YouTube без рекламы, USB-диски, сетевые папки NAS (SMB/NFS/FTP/WebDAV), музыка и радио.</p>
+          </div>
+          <div class="feature-item">
+            <h3>🎮 Игры и Стриминг</h3>
+            <p>14 встроенных TD-игр, Party-игры для компании, эмуляторы RetroArch (NES/SNES/Sega/PS1) и стриминг с ПК через Moonlight.</p>
+          </div>
+          <div class="feature-item">
+            <h3>📱 Пульт ДУ, HDMI-CEC и TDlink</h3>
+            <p>Управление обычным ИК/BLE-пультом, через HDMI-CEC (/dev/cec0) или с экрана смартфона Tdroid по протоколу TDlink.</p>
+          </div>
+          <div class="feature-item">
+            <h3>🤖 ИИ-ассистент и Утилиты</h3>
+            <p>Встроенный TD-ИИ Чат, файловый менеджер T-Commander, браузер td-browser, TDscript & TDstudio прямо на экране ТВ.</p>
+          </div>
+          <div class="feature-item">
+            <h3>⚡ Hardware Decode On-Demand</h3>
+            <p>4K/HDR видео воспроизводится через аппаратный декодер (mpv/DRM/V4L2), а после нажатия Stop плеер выгружается до 0 байт.</p>
+          </div>
+        </div>
+      </section>
+    </div>
+    <div class="footer">
+      &copy; 2026 Anton Mykhailov. Все права защищены. | Гальберштадт, Германия | <a href="legal.html" style="color: #94a3b8;">Impressum &amp; Datenschutz</a>
+    </div>
+  </div>
+  <div id="view-en" class="lang-view">
+    <header>
+      <h1>📺 TDTV — 10-foot Pseudographics OS for TV</h1>
+      <p>Ultra-lightweight TUI shell for TV boxes (Linux STB, Raspberry Pi, Armbian, Android TV): ~200–300 KB RAM, 0 KB VRAM for UI, 4K/HDR, IPTV, HDMI-CEC & Tdroid remote.</p>
+      <nav class="nav-bar">
+        <a href="index.html">🏠 Home</a>
+        <a href="tdlinux.html">🖥️ TDlinux</a>
+        <a href="tdtv.html" style="background: rgba(56, 189, 248, 0.25); border-color: #38bdf8; color: #fff;">📺 TDTV</a>
+        <a href="tdroid.html">📱 Tdroid</a>
+        <a href="tdscript.html">⚡ TDscript</a>
+        <a href="unitest.html">📝 UniTest</a>
+        <a href="legal.html">⚖️ Impressum</a>
+      </nav>
+    </header>
+    <div class="container">
+      <section class="card" id="tdtv">
+        <h2>📺 TDTV — Ultra-Lightweight TUI OS for TV & Set-Top Boxes <span class="badge badge-accent">0 KB VRAM • ~250 KB RAM • Linux STB & Android TV</span></h2>
+        <p>TDTV is a 10-foot operating environment for TVs and set-top boxes built entirely on pseudographics (TUI / Turbo Vision) with zero heavy GUI libraries. Every built-in app runs on-demand as a micro-binary and frees 100% of its memory upon exit.</p>
+        <div class="feature-grid">
+          <div class="feature-item">
+            <h3>📺 Live TV & PVR</h3>
+            <p>Channels, EPG TV guide, Catch-up archive, PVR recording, M3U / Xtream / Stalker playlists, and parental PIN.</p>
+          </div>
+          <div class="feature-item">
+            <h3>🎬 Cinema & Media Hub</h3>
+            <p>Movies & series (Jellyfin / TMDB), ad-free YouTube, USB drives, NAS network shares (SMB/NFS/FTP/WebDAV), music & radio.</p>
+          </div>
+          <div class="feature-item">
+            <h3>🎮 Games & PC Streaming</h3>
+            <p>14 built-in TD-Games, TV party games, RetroArch (NES/SNES/Sega/PS1), and PC game streaming via Moonlight.</p>
+          </div>
+          <div class="feature-item">
+            <h3>📱 Remote, HDMI-CEC & TDlink</h3>
+            <p>Control via IR/BLE remotes, HDMI-CEC (/dev/cec0), or virtual remote & keyboard from your Tdroid smartphone via TDlink.</p>
+          </div>
+          <div class="feature-item">
+            <h3>🤖 AI Assistant & Tools</h3>
+            <p>Built-in TD-AI Chat, T-Commander file manager, td-browser, and TDscript & TDstudio right on your TV.</p>
+          </div>
+          <div class="feature-item">
+            <h3>⚡ Hardware Decode On-Demand</h3>
+            <p>4K/HDR video plays via hardware decoder (mpv/DRM/V4L2), unloading to 0 bytes as soon as you press Stop.</p>
+          </div>
+        </div>
+      </section>
+    </div>
+    <div class="footer">
+      &copy; 2026 Anton Mykhailov. All rights reserved. | Halberstadt, Germany | <a href="legal.html" style="color: #94a3b8;">Impressum &amp; Datenschutz</a>
+    </div>
+  </div>
+  <div id="view-de" class="lang-view">
+    <header>
+      <h1>📺 TDTV — 10-foot Pseudografik-OS für TV</h1>
+      <p>Ultraleichte TUI-Oberfläche für TV-Boxen (Linux STB, Raspberry Pi, Armbian, Android TV): ~200–300 KB RAM, 0 KB VRAM für UI, 4K/HDR, IPTV, HDMI-CEC & Tdroid-Fernbedienung.</p>
+      <nav class="nav-bar">
+        <a href="index.html">🏠 Startseite</a>
+        <a href="tdlinux.html">🖥️ TDlinux</a>
+        <a href="tdtv.html" style="background: rgba(56, 189, 248, 0.25); border-color: #38bdf8; color: #fff;">📺 TDTV</a>
+        <a href="tdroid.html">📱 Tdroid</a>
+        <a href="tdscript.html">⚡ TDscript</a>
+        <a href="unitest.html">📝 UniTest</a>
+        <a href="legal.html">⚖️ Impressum</a>
+      </nav>
+    </header>
+    <div class="container">
+      <section class="card" id="tdtv">
+        <h2>📺 TDTV — Ultraleichtes TUI-System für TV-Boxen <span class="badge badge-accent">0 KB VRAM • ~250 KB RAM • Linux STB & Android TV</span></h2>
+        <p>TDTV ist eine 10-foot-Betriebsumgebung für Fernseher und Set-Top-Boxen, die vollständig auf Text-Pseudografik (TUI / Turbo Vision) ohne schwere GUI-Bibliotheken basiert. Jede App startet bei Bedarf (spawn-on-demand) als Mikro-Binary und gibt den Speicher beim Beenden vollständig frei.</p>
+        <div class="feature-grid">
+          <div class="feature-item">
+            <h3>📺 Live TV & PVR</h3>
+            <p>Sender, EPG-Programmführer, Catch-up-Archiv, PVR-Aufnahmen, M3U / Xtream / Stalker-Playlists und Jugendschutz.</p>
+          </div>
+          <div class="feature-item">
+            <h3>🎬 Kino & Media Hub</h3>
+            <p>Filme & Serien (Jellyfin / TMDB), werbefreies YouTube, USB-Laufwerke, NAS-Freigaben (SMB/NFS/FTP/WebDAV), Musik & Radio.</p>
+          </div>
+          <div class="feature-item">
+            <h3>🎮 Spiele & PC-Streaming</h3>
+            <p>14 integrierte TD-Spiele, Party-Spiele, RetroArch (NES/SNES/Sega/PS1) und PC-Streaming über Moonlight.</p>
+          </div>
+          <div class="feature-item">
+            <h3>📱 Fernbedienung, HDMI-CEC & TDlink</h3>
+            <p>Steuerung per IR/BLE-Fernbedienung, HDMI-CEC (/dev/cec0) oder virtuell vom Tdroid-Smartphone über TDlink.</p>
+          </div>
+          <div class="feature-item">
+            <h3>🤖 KI-Assistent & Werkzeuge</h3>
+            <p>Integrierter TD-KI-Chat, Dateimanager T-Commander, td-browser sowie TDscript & TDstudio direkt auf dem TV.</p>
+          </div>
+          <div class="feature-item">
+            <h3>⚡ Hardware Decode On-Demand</h3>
+            <p>4K/HDR-Video über Hardware-Decoder (mpv/DRM/V4L2); nach Stop wird der Player komplett entladen (0 Byte).</p>
+          </div>
+        </div>
+      </section>
+    </div>
+    <div class="footer">
+      &copy; 2026 Anton Mykhailov. Alle Rechte vorbehalten. | Halberstadt, Deutschland | <a href="legal.html" style="color: #94a3b8;">Impressum &amp; Datenschutz</a>
+    </div>
+  </div>
+  <div id="view-uk" class="lang-view">
+    <header>
+      <h1>📺 TDTV — 10-foot Pseudographics OS для ТВ</h1>
+      <p>Надлегка віконна TUI-оболонка для ТВ-приставок (Linux STB, Raspberry Pi, Armbian, Android TV): ~200–300 КБ ОЗП, 0 KB VRAM на інтерфейс, 4K/HDR, IPTV, HDMI-CEC та пульт з Tdroid.</p>
+      <nav class="nav-bar">
+        <a href="index.html">🏠 Головна</a>
+        <a href="tdlinux.html">🖥️ TDlinux</a>
+        <a href="tdtv.html" style="background: rgba(56, 189, 248, 0.25); border-color: #38bdf8; color: #fff;">📺 TDTV</a>
+        <a href="tdroid.html">📱 Tdroid</a>
+        <a href="tdscript.html">⚡ TDscript</a>
+        <a href="unitest.html">📝 UniTest</a>
+        <a href="legal.html">⚖️ Impressum</a>
+      </nav>
+    </header>
+    <div class="container">
+      <section class="card" id="tdtv">
+        <h2>📺 TDTV — Надлегка TUI-система для ТВ-приставок <span class="badge badge-accent">0 KB VRAM • ~250 KB RAM • Linux STB & Android TV</span></h2>
+        <p>TDTV — це операційне середовище для телевізорів і ТВ-приставок, побудоване повністю на текстовій псевдографіці (TUI / Turbo Vision) без важких графічних бібліотек. Кожен вбудований додаток запускається за вимогою (spawn-on-demand) як окремий мікро-бінарник і повністю звільняє пам'ять після закриття.</p>
+        <div class="feature-grid">
+          <div class="feature-item">
+            <h3>📺 ТБ та Ефір (Live TV & PVR)</h3>
+            <p>Канали, EPG (телепрограма), архів (Catch-up), запис ефіру, плейлисти M3U / Xtream / Stalker та батьківський контроль.</p>
+          </div>
+          <div class="feature-item">
+            <h3>🎬 Кіно та Медіа (Media Hub)</h3>
+            <p>Фільми та серіали (Jellyfin / TMDB), YouTube без реклами, USB-диски, мережеві папки NAS (SMB/NFS/FTP/WebDAV), музика та радіо.</p>
+          </div>
+          <div class="feature-item">
+            <h3>🎮 Ігри та Стрімінг</h3>
+            <p>14 вбудованих TD-ігор, Party-ігри для компанії, емулятори RetroArch (NES/SNES/Sega/PS1) та стрімінг з ПК через Moonlight.</p>
+          </div>
+          <div class="feature-item">
+            <h3>📱 Пульт ДК, HDMI-CEC та TDlink</h3>
+            <p>Керування звичайним ІЧ/BLE-пультом, через HDMI-CEC (/dev/cec0) або з екрана смартфона Tdroid по протоколу TDlink.</p>
+          </div>
+          <div class="feature-item">
+            <h3>🤖 ШІ-асистент та Інструменти</h3>
+            <p>Вбудований TD-ШІ Чат, файловий менеджер T-Commander, браузер td-browser, TDscript & TDstudio прямо на екрані ТВ.</p>
+          </div>
+          <div class="feature-item">
+            <h3>⚡ Hardware Decode On-Demand</h3>
+            <p>4K/HDR відео відтворюється через апаратний декодер (mpv/DRM/V4L2), а після натискання Stop плеєр вивантажується до 0 байт.</p>
+          </div>
+        </div>
+      </section>
+    </div>
+    <div class="footer">
+      &copy; 2026 Anton Mykhailov. Всі права захищені. | Гальберштадт, Німеччина | <a href="legal.html" style="color: #94a3b8;">Impressum &amp; Datenschutz</a>
+    </div>
+  </div>
+
+  <script src="js/site.js"></script>
+</body>
+</html>

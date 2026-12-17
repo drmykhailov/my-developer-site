@@ -95,19 +95,17 @@ Anton Mykhailov specializes in systems programming, device & chip orchestration,
   `{"name":"execute_tdscript","description":"Execute deterministic TDscript Core 1.1 code in a sandboxed hardware runtime with CapabilityScope protection.","parameters":{"type":"object","properties":{"code":{"type":"string","description":"Valid TDscript script"},"timeout_ms":{"type":"integer","default":5000}},"required":["code"]}}`
 
 ### 4. TDscript Studio IDE & Autonomous AI Agentic Loop
-- **Platforms**: Desktop (Linux / Windows) & Android (Mobile App)
+- **Platforms**: Desktop (Linux / Windows / macOS / Unix) & Android (Mobile App)
 - **Downloads Hub**: https://drmykhailov.github.io/my-developer-site/tdscript/studio.html
 - **Official Packages (v1.1.0)**:
-  - Debian/Ubuntu: `downloads/tdscript-studio_1.1.0-1_amd64.deb` (47 MB)
-  - Fedora/RHEL/openSUSE: `downloads/tdscript-studio-1.1.0-1.x86_64.rpm` (47 MB)
-  - Universal AppImage: `downloads/tdscript-studio-1.1.0-x86_64.AppImage` (54 MB)
-  - Portable Tarball: `downloads/tdscript-studio-1.1.0-linux-x64-portable.tar.gz` (56 MB)
-  - Universal Fat JAR: `downloads/tdscript-studio-linux-x64-1.1.0.jar` (31 MB)
+  - Debian/Ubuntu: `tdscript/downloads/tdscript-studio_1.1.0-1_amd64.deb` (47 MB)
+  - Windows / macOS / Unix (Cross-platform JAR): `tdscript/downloads/tdscript-studio-1.1.0.jar` (31 MB, `java -jar tdscript-studio-1.1.0.jar`)
   - Android APK: `downloads/tdscript-studio-1.1.0.apk` (5.5 MB, USB-OTG + BLE)
 - **Key Architecture & Features**:
   - Autonomous Agentic Loop: *Hardware Discovery (`probe()`) ➔ Prompt Construction with JSON environment ➔ Code Generation ➔ Execution in `AiHardwareSandbox` ➔ Machine-readable error capture (`CompilerErrorDiagnostic`) ➔ Automated code fix (up to 3–5 iterations)*.
   - Zero-Dependency `LlmClient` for local LLMs (Ollama: `http://127.0.0.1:11434/v1`, LM Studio: `http://127.0.0.1:1234/v1`) and cloud APIs.
-  - Live language projection switcher (RU/EN/DE) without touching string literals or comments.
+  - **Command Palette (`⚡ Команда`)**: Quick-insert menu with ready-made grammar and example arguments (`I2C`, `PLC`, `CAN`, `OBD`, `BLE`, `NET`, `WATCHDOG`, `try/catch`, `print`).
+  - Live language projection switcher for **109+ natural languages** (`RU/EN/DE` + full `TDscriptLocales`) without touching string literals or comments.
 
 ### 5. Global LLM Benchmark (3B–9B Models, Tests #3–#6)
 - **Models Tested**: Qwen 3.5 9B & Qwen 3.5 4B Unloop on `llama-server` (CUDA GTX 1070).

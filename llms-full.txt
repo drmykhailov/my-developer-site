@@ -257,8 +257,9 @@ while (i < 5) {
 
 - **`TDscript Core Runtime`**: Embeddable JVM/Kotlin SDK runtime (`v1.5.0`) for Android, Linux, and ROS 2.
 - **`TDscript-Studio`**: Cross-platform standalone IDE (`v1.1.0`):
-  - Desktop Standalone JAR: `desktopApp/build/compose/jars/tdscript-studio-linux-x64-1.1.0.jar`
-  - Linux Packages: DEB, RPM, AppImage, Portable Tarball.
+  - Cross-platform Standalone JAR (Windows / macOS / Unix): `tdscript/downloads/tdscript-studio-1.1.0.jar`
+  - Linux Native Package (DEB): `tdscript/downloads/tdscript-studio_1.1.0-1_amd64.deb`
+  - Features: `⚡ Команда` quick-insert template menu (`I2C`, `PLC`, `CAN`, `OBD`, `BLE`, `NET`, `WATCHDOG`) & live projection across **109+ natural languages** (`TDscriptLocales`).
   - Android Debug APK: `androidApp/build/outputs/apk/debug/androidApp-debug.apk` (5.5 MB, USB-OTG + BLE)
 - **Multi-Page Web Portal**:
   - Main Ecosystem Hub: `https://drmykhailov.github.io/my-developer-site/tdscript/`

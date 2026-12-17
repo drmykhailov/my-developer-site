@@ -1,6 +1,15 @@
 # TDscript Core 1.1 (v1.5.0) — Full Technical Specification for AI & LLM Systems
 > Comprehensive technical guide and normative architecture for the independent TDscript programming language, TDscript Studio IDE, and TDRobotics.
 > Author: Anton Mykhailov (Halberstadt, Germany)
+> Main Site Pages:
+>   - Home & Author Hub: https://drmykhailov.github.io/my-developer-site/
+>   - UniTest (Quizzes, AI Generation & Live Classroom Exams): https://drmykhailov.github.io/my-developer-site/unitest.html
+>   - Network Audit (Network Diagnostics & OT/ICS Security): https://drmykhailov.github.io/my-developer-site/network-audit.html
+>   - Tdroid Pro & TextDroid Free (Android TUI Launcher): https://drmykhailov.github.io/my-developer-site/tdroid.html
+>   - TDscript Overview: https://drmykhailov.github.io/my-developer-site/tdscript.html
+>   - Sevens & Nines (Card Game): https://drmykhailov.github.io/my-developer-site/sevens.html
+>   - TCM Canons (3D Acupuncture Atlas): https://drmykhailov.github.io/my-developer-site/tcm.html
+>   - Legal Notice & Privacy Policy: https://drmykhailov.github.io/my-developer-site/legal.html
 > Canonical Stack: TDscript Core 1.1 (v1.5.0) & TDscript-Studio (v1.1.0)
 > Website: https://drmykhailov.github.io/my-developer-site/
 > AI-First Language Portal: https://drmykhailov.github.io/my-developer-site/tdscript/ai-language.html
@@ -248,8 +257,9 @@ while (i < 5) {
 
 - **`TDscript Core Runtime`**: Embeddable JVM/Kotlin SDK runtime (`v1.5.0`) for Android, Linux, and ROS 2.
 - **`TDscript-Studio`**: Cross-platform standalone IDE (`v1.1.0`):
-  - Desktop Standalone JAR: `desktopApp/build/compose/jars/tdscript-studio-linux-x64-1.1.0.jar`
-  - Linux Packages: DEB, RPM, AppImage, Portable Tarball.
+  - Cross-platform Standalone JAR (Windows / macOS / Unix): `tdscript/downloads/tdscript-studio-1.1.0.jar`
+  - Linux Native Package (DEB): `tdscript/downloads/tdscript-studio_1.1.0-1_amd64.deb`
+  - Features: `⚡ Команда` quick-insert template menu (`I2C`, `PLC`, `CAN`, `OBD`, `BLE`, `NET`, `WATCHDOG`) & live projection across **109+ natural languages** (`TDscriptLocales`).
   - Android Debug APK: `androidApp/build/outputs/apk/debug/androidApp-debug.apk` (5.5 MB, USB-OTG + BLE)
 - **Multi-Page Web Portal**:
   - Main Ecosystem Hub: `https://drmykhailov.github.io/my-developer-site/tdscript/`
@@ -386,4 +396,12 @@ let val = I2C.read(0x76, 0xD0, 1);
 print("Authorized 0x76: ", val);
 ```
 
+### 9. UniTest — Quizzes, AI Generation & Live Classroom Exams (v1.2.3)
+- **Page**: https://drmykhailov.github.io/my-developer-site/unitest.html
+- **Platform**: Android (Google Play)
+- **Description**: Android app for creating and taking quizzes. Supports importing questions from files or photos of handwritten/printed notes via on-device ML Kit text recognition, AI-powered quiz generation by topic, a pair-matching game mode, and a live classroom exam mode where students join via QR code and the teacher tracks results in real time. Interface available in 109 languages.
 
+### 10. Network Audit — Professional Network Diagnostics & Security (v1.0.1)
+- **Page**: https://drmykhailov.github.io/my-developer-site/network-audit.html
+- **Platform**: Android 16 (Google Play Open Testing)
+- **Description**: All-in-one engineering suite for network topology mapping, asynchronous TCP/UDP port scanning, MAC OUI vendor identification, service banner analysis, vulnerability auditing, and IT & OT/ICS infrastructure diagnostics directly from Android.

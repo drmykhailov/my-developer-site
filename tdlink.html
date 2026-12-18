@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>TDlink — Подключение к устройству через Tdroid</title>
+  <style>
+    :root { --bg: #070b14; --card: #0f172a; --green: #34d399; --accent: #38bdf8; --text: #e2e8f0; --muted: #94a3b8; }
+    body { margin: 0; font-family: 'JetBrains Mono', 'Fira Code', monospace, sans-serif; background: var(--bg); color: var(--text); display: flex; align-items: center; justify-content: center; min-height: 100vh; padding: 16px; box-sizing: border-box; }
+    .card { background: var(--card); border: 1px solid var(--green); border-radius: 12px; max-width: 460px; width: 100%; padding: 24px; box-shadow: 0 10px 30px rgba(0,0,0,0.5); text-align: center; }
+    h1 { color: var(--green); font-size: 1.35rem; margin-top: 0; }
+    p { color: var(--muted); font-size: 0.95rem; line-height: 1.5; }
+    .device-box { background: rgba(56, 189, 248, 0.08); border: 1px solid var(--accent); border-radius: 8px; padding: 12px; margin: 16px 0; font-size: 0.9rem; color: var(--text); }
+    .btn { display: block; width: 100%; box-sizing: border-box; padding: 14px 18px; border-radius: 8px; text-decoration: none; font-weight: bold; margin-top: 12px; font-size: 1rem; transition: opacity 0.2s; }
+    .btn:hover { opacity: 0.9; }
+    .btn-primary { background: var(--green); color: #000; }
+    .btn-play { background: var(--accent); color: #000; }
+    .btn-apk { background: transparent; color: var(--text); border: 1px solid var(--muted); }
+  </style>
+</head>
+<body>
+  <div class="card">
+    <h1>🔗 TDlink — Удалённое управление</h1>
+    <p>Отсканирован QR-код для подключения смартфона к вашему устройству (<strong>TDTV</strong> или <strong>TDLinux</strong>).</p>
+    <div id="device-info" class="device-box">Загрузка параметров устройства...</div>
+
+    <a id="open-app-btn" href="#" class="btn btn-primary">🚀 Открыть в Tdroid</a>
+    <a href="https://play.google.com/store/apps/details?id=tdroid.pro" class="btn btn-play">▶ Установить Tdroid Pro в Google Play</a>
+    <a href="https://play.google.com/store/apps/details?id=tdroid.free" class="btn btn-apk">📱 Установить Tdroid Free в Google Play</a>
+    <a href="downloads/Tdroid-Pro.apk" download class="btn btn-apk">⬇️ Скачать Tdroid Pro APK напрямую</a>
+  </div>
+
+  <script>
+    (function() {
+      const params = new URLSearchParams(window.location.search);
+      const id = params.get('id');
+      const psk = params.get('psk');
+      const name = params.get('name') || 'Устройство';
+      const infoEl = document.getElementById('device-info');
+      const openBtn = document.getElementById('open-app-btn');
+
+      if (id && psk) {
+        infoEl.innerHTML = 'Устройство: <strong>' + name.replace(/</g, '&lt;') + '</strong><br>NodeID: <code>' + id.replace(/</g, '&lt;') + '</code>';
+        const deepLink = 'tdlink://pair' + window.location.search;
+        openBtn.href = deepLink;
+        // Пытаемся автоматически открыть установленный Tdroid
+        setTimeout(function() {
+          window.location.href = deepLink;
+        }, 250);
+      } else {
+        infoEl.textContent = 'Установите Tdroid для управления ПК и ТВ-приставкой со смартфона.';
+        openBtn.style.display = 'none';
+      }
+    })();
+  </script>
+</body>
+</html>
